@@ -4,7 +4,7 @@
 //! `packages/shared/src/validation-fixtures.ts`.  Any change to a rule must
 //! update both files simultaneously.
 
-use scavenger_backend::validation::{validate_coordinates, validate_stellar_address, validate_waste_weight};
+use greentrace_backend::validation::{validate_coordinates, validate_stellar_address, validate_waste_weight};
 
 // ── Stellar address ─────────────────────────────────────────────────────────
 

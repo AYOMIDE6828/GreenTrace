@@ -8,7 +8,7 @@ import {
   isAppError,
   ErrorCode
 } from '../../src/errors/AppError'
-import { ErrorCode as SharedErrorCode } from '@scavngr/sdk'
+import { ErrorCode as SharedErrorCode } from '@greentrace/sdk'
 
 describe('AppError', () => {
   it('exposes the shared ErrorCode enum', () => {

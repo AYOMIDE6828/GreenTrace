@@ -2,7 +2,7 @@
 //!
 //! Re-exports transfer-approval types for domain-scoped imports.
 //!
-//! State-changing operations on `ScavengerContract` in `lib.rs`:
+//! State-changing operations on `GreenTraceContract` in `lib.rs`:
 //! - `initiate_transfer` (sender must be registered)
 //! - `approve_transfer` (recipient must sign)
 //! - `reject_transfer` (recipient must sign)

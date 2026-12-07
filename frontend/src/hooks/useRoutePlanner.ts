@@ -168,7 +168,7 @@ export function useRoutePlanner() {
     const text = stops
       .map((s, i) => `${i + 1}. ${s.label} (${s.lat.toFixed(4)}, ${s.lng.toFixed(4)})`)
       .join('\n')
-    return `Scavngr Route:\n${text}`
+    return `GreenTrace Route:\n${text}`
   }, [])
 
   return {

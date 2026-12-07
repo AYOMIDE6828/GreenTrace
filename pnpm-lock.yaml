@@ -181,6 +181,9 @@ importers:
 
   frontend:
     dependencies:
+      '@greentrace/types':
+        specifier: workspace:*
+        version: link:../packages/types
       '@hookform/resolvers':
         specifier: ^3.10.0
         version: 3.10.0(react-hook-form@7.90.0(@types/react@18.3.31)(react@18.3.1))
@@ -199,9 +202,6 @@ importers:
       '@radix-ui/react-switch':
         specifier: ^1.2.6
         version: 1.4.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@scavngr/types':
-        specifier: workspace:*
-        version: link:../packages/types
       '@stellar/freighter-api':
         specifier: ^2.0.0
         version: 2.0.0
@@ -464,7 +464,7 @@ importers:
 
   indexer:
     dependencies:
-      '@scavngr/types':
+      '@greentrace/types':
         specifier: workspace:*
         version: link:../packages/types
       '@stellar/stellar-sdk':
@@ -599,9 +599,9 @@ importers:
         specifier: ^5.1.0
         version: 5.9.3
 
-  packages/scavenger-sdk:
+  packages/greentrace-sdk:
     dependencies:
-      '@scavngr/types':
+      '@greentrace/types':
         specifier: workspace:*
         version: link:../types
       '@stellar/freighter-api':
@@ -627,7 +627,11 @@ importers:
         specifier: ^4.1.5
         version: 4.1.12(@types/node@22.15.3)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(jsdom@29.1.1)(msw@2.15.0(@types/node@22.15.3)(typescript@5.9.3))(vite@6.4.5(@types/node@22.15.3)(jiti@1.21.7)(terser@5.51.2)(yaml@2.9.1))
 
-  packages/shared: {}
+  packages/shared:
+    dependencies:
+      '@greentrace/types':
+        specifier: workspace:*
+        version: link:../types
 
   packages/test-mocks:
     dependencies:

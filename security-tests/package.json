@@ -1,7 +1,7 @@
 {
-    "name": "scavenger-security-tests",
+    "name": "greentrace-security-tests",
     "version": "1.0.0",
-    "description": "Security testing suite for Scavenger platform",
+    "description": "Security testing suite for GreenTrace platform",
     "scripts": {
         "test": "vitest run",
         "test:watch": "vitest",

@@ -1,8 +1,8 @@
-//! Shared error types for the Scavenger contract.
+//! Shared error types for the GreenTrace contract.
 // ── Issue #921: Shared error module ──────────────────────────────────────────
 //
 // This file is the **single source of truth** for all error codes in the
-// `stellar-scavngr-contract` crate.
+// `stellar-greentrace-contract` crate.
 //
 // Authoring rules:
 //   1. Every new error variant MUST be added here, not in a sub-module.
@@ -40,14 +40,14 @@ use soroban_sdk::contracterror;
 //   defined below (`Error::AlreadyInitialized`, `Error::WasteNotFound`, …).
 //   This was not part of the issue's named file list, and is a much larger
 //   change: converting it means changing the signature of every affected
-//   `pub fn` in `ScavengerContract` from `T` to `Result<T, Error>` across an
+//   `pub fn` in `GreenTraceContract` from `T` to `Result<T, Error>` across an
 //   ~8,000-line file that over 100 test files exercise, several of them via
 //   `#[should_panic(expected = "<exact string>")]` on the current panic text.
 //   At the time of that audit there was no working `cargo test` loop, so that
 //   migration was not attempted blind — it needs tests to catch signature and
 //   string-assertion breakage as it happens.
 //
-/// Typed error codes for the Scavngr contract.
+/// Typed error codes for the GreenTrace contract.
 ///
 /// Codes use reserved, non-overlapping ranges per [`ErrorCategory`]. The
 /// complete variant-to-code table is maintained in

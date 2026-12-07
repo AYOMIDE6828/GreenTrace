@@ -53,11 +53,11 @@ jobs:
         working-directory: .
 
       - name: Typecheck (strict, tsconfig.base.json)
-        run: pnpm --filter scavenger-security-tests typecheck
+        run: pnpm --filter greentrace-security-tests typecheck
         working-directory: .
 
       - name: Run security test suite
-        run: pnpm --filter scavenger-security-tests test
+        run: pnpm --filter greentrace-security-tests test
         working-directory: .
         env:
           API_URL: ${{ vars.API_URL || 'http://localhost:3000/api' }}

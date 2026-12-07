@@ -13,15 +13,15 @@ Download the latest database backup from S3, restore it into a test database,
 run a smoke query, then drop the test database.  Exits 1 on any failure.
 
 Environment:
-  BACKUP_BUCKET   S3 bucket holding backups  (default: s3://scavenger-backups)
-  TEST_DB         Name of temporary test DB  (default: scavenger_restore_test)
+  BACKUP_BUCKET   S3 bucket holding backups  (default: s3://greentrace-backups)
+  TEST_DB         Name of temporary test DB  (default: greentrace_restore_test)
   DB_HOST         PostgreSQL host             (default: localhost)
 EOF
   exit 0
 fi
 
-BACKUP_BUCKET="s3://scavenger-backups"
-TEST_DB="scavenger_restore_test"
+BACKUP_BUCKET="s3://greentrace-backups"
+TEST_DB="greentrace_restore_test"
 DB_HOST="${DB_HOST:-localhost}"
 
 echo "Starting backup restoration verification..."

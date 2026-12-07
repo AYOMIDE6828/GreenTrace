@@ -1,6 +1,6 @@
 # Smart Contract Tutorial Series
 
-Step-by-step tutorials for building, testing, and deploying Soroban smart contracts on the Scavenger platform.
+Step-by-step tutorials for building, testing, and deploying Soroban smart contracts on the GreenTrace platform.
 
 ## Prerequisites
 

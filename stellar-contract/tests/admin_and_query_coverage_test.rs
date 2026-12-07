@@ -4,11 +4,11 @@
 // get_waste_type_string, get_transfers_from/to, get_waste_by_id.
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
-    let client = ScavengerContractClient::new(env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(env, &env.register_contract(None, GreenTraceContract));
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     (client, admin)
@@ -117,7 +117,7 @@ fn test_get_metrics_tracks_waste_count_and_tokens() {
 #[test]
 fn test_get_waste_type_string_matches_all_variants() {
     let env = Env::default();
-    let client = ScavengerContractClient::new(&env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(&env, &env.register_contract(None, GreenTraceContract));
 
     assert_eq!(
         client.get_waste_type_string(&WasteType::Paper),
@@ -144,7 +144,7 @@ fn test_get_waste_type_string_matches_all_variants() {
 #[test]
 fn test_get_participant_role_string_matches_all_variants() {
     let env = Env::default();
-    let client = ScavengerContractClient::new(&env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(&env, &env.register_contract(None, GreenTraceContract));
 
     assert_eq!(
         client.get_participant_role_string(&ParticipantRole::Recycler),

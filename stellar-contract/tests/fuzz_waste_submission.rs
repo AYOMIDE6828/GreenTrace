@@ -5,8 +5,8 @@ proptest! {
     #[test]
     fn fuzz_waste_submission_valid_weights(weight in 1u128..=u128::MAX) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let submitter = Address::generate(&env);
@@ -24,8 +24,8 @@ proptest! {
     #[test]
     fn fuzz_waste_submission_all_waste_types(waste_type in 0i32..=4i32) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let submitter = Address::generate(&env);
@@ -46,8 +46,8 @@ proptest! {
         lon in -180i32..=180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let submitter = Address::generate(&env);
@@ -65,8 +65,8 @@ proptest! {
     #[test]
     fn fuzz_batch_waste_submission(batch_size in 1usize..=100usize) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let submitter = Address::generate(&env);

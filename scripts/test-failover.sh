@@ -15,7 +15,7 @@ Environment:
   PRIMARY_HOST   Primary PostgreSQL host   (default: localhost)
   REPLICA_HOST   Replica PostgreSQL host   (default: localhost)
   PRIMARY_USER   PostgreSQL user           (default: postgres)
-  PRIMARY_DB     Database name             (default: scavenger)
+  PRIMARY_DB     Database name             (default: greentrace)
 EOF
   exit 0
 fi
@@ -23,7 +23,7 @@ fi
 PRIMARY_HOST="${PRIMARY_HOST:-localhost}"
 REPLICA_HOST="${REPLICA_HOST:-localhost}"
 PRIMARY_USER="${PRIMARY_USER:-postgres}"
-PRIMARY_DB="${PRIMARY_DB:-scavenger}"
+PRIMARY_DB="${PRIMARY_DB:-greentrace}"
 
 echo "=== Database Failover Test ==="
 echo ""

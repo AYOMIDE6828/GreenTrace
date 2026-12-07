@@ -6,7 +6,7 @@
 
 ### Test Execution Environment
 
-The Scavenger workspace has a dependency manifest issue in `backend/Cargo.toml` (duplicate key for `actix-web` on line 44), which currently prevents workspace-level cargo commands from executing. This is unrelated to the analytics consolidation and should be fixed separately.
+The GreenTrace workspace has a dependency manifest issue in `backend/Cargo.toml` (duplicate key for `actix-web` on line 44), which currently prevents workspace-level cargo commands from executing. This is unrelated to the analytics consolidation and should be fixed separately.
 
 **Workaround**: Tests can be run locally by:
 

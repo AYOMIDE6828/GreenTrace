@@ -1,6 +1,6 @@
 # Rate Limiting
 
-The Scavenger backend enforces per-IP rate limits using a **sliding window** algorithm.
+The GreenTrace backend enforces per-IP rate limits using a **sliding window** algorithm.
 
 ## Tiers
 

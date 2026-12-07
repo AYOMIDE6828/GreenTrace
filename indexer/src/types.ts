@@ -1,5 +1,5 @@
 // Re-export shared types for backward compatibility
-export * from '@scavngr/types'
+export * from '@greentrace/types'
 
 // Indexer-specific types and extensions
 export interface IndexerConfig {

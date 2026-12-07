@@ -5,11 +5,11 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, IntoVal, TryIntoVal, Vec,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 
-fn setup_admin_and_charity(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup_admin_and_charity(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
 
     let admin = Address::generate(env);
     let charity = Address::generate(env);
@@ -20,7 +20,7 @@ fn setup_admin_and_charity(env: &Env) -> (ScavengerContractClient<'_>, Address, 
     (client, admin, charity)
 }
 
-fn register_and_fund_donor(client: &ScavengerContractClient<'_>, env: &Env, admin: &Address) -> Address {
+fn register_and_fund_donor(client: &GreenTraceContractClient<'_>, env: &Env, admin: &Address) -> Address {
     let token_address = Address::generate(env);
     let rewarder = Address::generate(env);
     let donor = Address::generate(env);
@@ -76,8 +76,8 @@ fn test_charity_not_set_fails() {
     let env = Env::default();
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);

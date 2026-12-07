@@ -15,7 +15,7 @@ Environment:
   BACKUP_DIR       Local directory for backups   (default: /backups)
   RETENTION_DAYS   Days of backups to keep        (default: 30)
   DB_HOST          PostgreSQL host                (default: localhost)
-  DB_NAME          Database name                  (default: scavenger)
+  DB_NAME          Database name                  (default: greentrace)
 EOF
   exit 0
 }
@@ -27,7 +27,7 @@ fi
 BACKUP_DIR="${BACKUP_DIR:-/backups}"
 RETENTION_DAYS="${RETENTION_DAYS:-30}"
 DB_HOST="${DB_HOST:-localhost}"
-DB_NAME="${DB_NAME:-scavenger}"
+DB_NAME="${DB_NAME:-greentrace}"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 BACKUP_FILE="$BACKUP_DIR/db_backup_$TIMESTAMP.sql.gz"
 
@@ -51,7 +51,7 @@ fi
 
 # Upload to S3
 echo "Uploading to S3..."
-aws s3 cp "$BACKUP_FILE" "s3://scavenger-backups/database/$TIMESTAMP/" \
+aws s3 cp "$BACKUP_FILE" "s3://greentrace-backups/database/$TIMESTAMP/" \
     --region us-east-1 \
     --sse AES256
 

@@ -18,6 +18,6 @@ RUN cargo build --release
 
 FROM debian:bookworm-slim AS runtime
 RUN apt-get update && apt-get install -y ca-certificates libssl3 curl && rm -rf /var/lib/apt/lists/*
-COPY --from=builder /app/target/release/scavenger-backend /usr/local/bin/
+COPY --from=builder /app/target/release/greentrace-backend /usr/local/bin/
 EXPOSE 8080
-CMD ["scavenger-backend"]
+CMD ["greentrace-backend"]

@@ -1,6 +1,6 @@
 # Scripts
 
-This directory contains all operational shell scripts for the Scavenger platform.
+This directory contains all operational shell scripts for the GreenTrace platform.
 
 All scripts conform to the project style guide:
 

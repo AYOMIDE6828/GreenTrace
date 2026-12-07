@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the implementation of two key features for the Scavenger recycling platform:
+This document describes the implementation of two key features for the GreenTrace recycling platform:
 
 1. **Waste Tags System** (Issue #561) - Allow tagging waste with custom metadata
 2. **Max Weight Validation** (Issue #562) - Implement maximum weight limits for waste items
@@ -263,7 +263,7 @@ Then rebuild the contract:
 ```bash
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
-soroban contract optimize --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+soroban contract optimize --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 ```
 
 ---

@@ -23,8 +23,8 @@ vi.mock('@/lib/stellar', () => ({
   getNetworkPassphrase: () => 'Test SDF Network ; September 2015'
 }))
 
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
+// ── Centralised GreenTraceClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockGreenTraceClient'
 
 const mockGetActiveMfrIncentive = vi.fn()
 const mockGetIncentives = vi.fn()
@@ -34,7 +34,7 @@ const mockCreateIncentive = vi.fn()
 const mockConfirmWasteDetails = vi.fn()
 
 vi.mock('@/api/client', () => ({
-  ScavengerClient: vi.fn().mockImplementation(() =>
+  GreenTraceClient: vi.fn().mockImplementation(() =>
     createMockClient({
       getActiveMfrIncentive: mockGetActiveMfrIncentive,
       getIncentives: mockGetIncentives,

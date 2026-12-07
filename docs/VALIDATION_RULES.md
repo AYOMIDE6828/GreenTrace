@@ -37,9 +37,9 @@ service that enforces it and must update the shared fixture file
 | Service        | File                                            | Function/Rule                                     |
 | -------------- | ----------------------------------------------- | ------------------------------------------------- |
 | Backend (Rust) | `backend/src/validation/mod.rs`                 | `validate_stellar_address()`                      |
-| Indexer (TS)   | _(uses shared package)_                         | `isValidStellarAddress()` from `@scavngr/shared`  |
+| Indexer (TS)   | _(uses shared package)_                         | `isValidStellarAddress()` from `@greentrace/shared`  |
 | Frontend (TS)  | `frontend/src/lib/validation/stellarAddress.ts` | `stellarAddressSchema`, `isValidStellarAddress()` |
-| SDK (TS)       | `packages/scavenger-sdk/src/network.ts`         | `isValidStellarAddress()`                         |
+| SDK (TS)       | `packages/greentrace-sdk/src/network.ts`         | `isValidStellarAddress()`                         |
 | Shared (TS)    | `packages/shared/src/validation.ts`             | `isValidStellarAddress()`                         |
 
 ## Geographic Coordinates

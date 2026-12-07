@@ -12,10 +12,10 @@ Usage: $(basename "$0") [image] [--help]
 Perform a blue-green deployment on Kubernetes.
 
 Arguments:
-  image   Docker image to deploy (default: scavenger:latest)
+  image   Docker image to deploy (default: greentrace:latest)
 
 Environment:
-  NAMESPACE         Kubernetes namespace           (default: scavenger-prod)
+  NAMESPACE         Kubernetes namespace           (default: greentrace-prod)
   SMOKE_TEST_URL    URL for smoke tests            (default: http://localhost/health)
   MONITOR_DURATION  Seconds to monitor after shift (default: 120)
   ERROR_THRESHOLD   Error count to trigger rollback (default: 10)
@@ -27,11 +27,11 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   usage
 fi
 
-NAMESPACE="${NAMESPACE:-scavenger-prod}"
-BLUE_DEPLOYMENT="scavenger-blue"
-GREEN_DEPLOYMENT="scavenger-green"
-SERVICE="scavenger"
-IMAGE="${1:-scavenger:latest}"
+NAMESPACE="${NAMESPACE:-greentrace-prod}"
+BLUE_DEPLOYMENT="greentrace-blue"
+GREEN_DEPLOYMENT="greentrace-green"
+SERVICE="greentrace"
+IMAGE="${1:-greentrace:latest}"
 SMOKE_TEST_URL="${SMOKE_TEST_URL:-http://localhost/health}"
 MONITOR_DURATION="${MONITOR_DURATION:-120}"
 ERROR_THRESHOLD="${ERROR_THRESHOLD:-10}"
@@ -58,7 +58,7 @@ echo ""
 # Step 1: Update green deployment with new image
 echo "Step 1: Updating green deployment with new image..."
 kubectl set image "deployment/${GREEN_DEPLOYMENT}" \
-  "scavenger=${IMAGE}" \
+  "greentrace=${IMAGE}" \
   -n "$NAMESPACE"
 
 # Step 2: Scale up green deployment to match blue

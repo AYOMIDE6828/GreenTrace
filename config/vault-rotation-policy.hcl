@@ -1,7 +1,7 @@
-# Secret rotation policies for Scavenger
+# Secret rotation policies for GreenTrace
 
 # Rotate all API secrets every 30 days
-path "secret/data/scavenger/api" {
+path "secret/data/greentrace/api" {
   capabilities = ["read", "create", "update"]
 
   min_writable_secret_id_entries = 1
@@ -17,7 +17,7 @@ path "secret/data/scavenger/api" {
 }
 
 # Rotate Stellar signing key every 90 days
-path "secret/data/scavenger/stellar" {
+path "secret/data/greentrace/stellar" {
   capabilities = ["read", "create", "update"]
 
   metadata {
@@ -31,7 +31,7 @@ path "secret/data/scavenger/stellar" {
 }
 
 # Database credentials — rotated every 7 days
-path "secret/data/scavenger/database" {
+path "secret/data/greentrace/database" {
   capabilities = ["read", "create", "update"]
 
   metadata {
@@ -45,11 +45,11 @@ path "secret/data/scavenger/database" {
 }
 
 # Read-only access for applications
-path "secret/data/scavenger/*" {
+path "secret/data/greentrace/*" {
   capabilities = ["read", "list"]
 }
 
-path "secret/metadata/scavenger/*" {
+path "secret/metadata/greentrace/*" {
   capabilities = ["list", "read"]
 }
 

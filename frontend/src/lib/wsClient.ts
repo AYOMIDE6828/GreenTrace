@@ -58,7 +58,7 @@ export type WsErrorHandler = (error: WsErrorPayload) => void
 
 // ── Client ────────────────────────────────────────────────────────────────────
 
-export interface ScavengerWsClientOptions {
+export interface GreenTraceWsClientOptions {
   /** WebSocket URL, e.g. `ws://localhost:8080/ws`. */
   url: string
   /** Bearer token — sent immediately after the connection opens. */
@@ -74,11 +74,11 @@ export interface ScavengerWsClientOptions {
 }
 
 /**
- * Minimal WebSocket client for the Scavenger backend.
+ * Minimal WebSocket client for the GreenTrace backend.
  *
  * @example
  * ```ts
- * const client = new ScavengerWsClient({
+ * const client = new GreenTraceWsClient({
  *   url: 'ws://localhost:8080/ws',
  *   token: myAuthToken,
  *   onError: (err) => {
@@ -99,11 +99,11 @@ export interface ScavengerWsClientOptions {
  * client.subscribe('waste:updates')
  * ```
  */
-export class ScavengerWsClient {
+export class GreenTraceWsClient {
   private ws: WebSocket | null = null
-  private readonly options: ScavengerWsClientOptions
+  private readonly options: GreenTraceWsClientOptions
 
-  constructor(options: ScavengerWsClientOptions) {
+  constructor(options: GreenTraceWsClientOptions) {
     this.options = options
   }
 
@@ -177,7 +177,7 @@ export type TransactionStatus = 'pending' | 'success' | 'failed'
  * Map a structured WebSocket error frame to a transaction lifecycle status.
  *
  * Backwards-compatibility: this is a new additive export; existing callers of
- * `ScavengerWsClient` are unaffected. Consumers that previously derived status
+ * `GreenTraceWsClient` are unaffected. Consumers that previously derived status
  * from `onError`/`onClose` callbacks can now delegate to this helper and the
  * shared transaction-status component.
  */

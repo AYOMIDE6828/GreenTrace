@@ -1,7 +1,7 @@
 {
-    "name": "scavngr-contract-tests",
+    "name": "greentrace-contract-tests",
     "version": "1.0.0",
-    "description": "API contract tests between the Scavngr frontend and indexer (issue #954)",
+    "description": "API contract tests between the GreenTrace frontend and indexer (issue #954)",
     "private": true,
     "scripts": {
         "test": "jest",

@@ -1,9 +1,9 @@
-# Elasticsearch Configuration for Scavenger Backend
+# Elasticsearch Configuration for GreenTrace Backend
 # This file provides example configuration for running Elasticsearch
 
 # Cluster settings
-cluster.name: scavenger-cluster
-node.name: scavenger-node-1
+cluster.name: greentrace-cluster
+node.name: greentrace-node-1
 
 # Network settings
 network.host: 0.0.0.0

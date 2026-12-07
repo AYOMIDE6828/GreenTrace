@@ -8,6 +8,7 @@ terraform {
   }
 
   backend "s3" {
+    # Existing state bucket. Change this only after migrating the remote state.
     bucket         = "scavenger-terraform-state"
     # key is supplied at init time via -backend-config
     region         = "us-east-1"
@@ -22,7 +23,7 @@ provider "aws" {
   default_tags {
     tags = {
       Environment = var.environment
-      Project     = "scavenger"
+      Project     = "greentrace"
       ManagedBy   = "terraform"
     }
   }

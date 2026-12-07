@@ -27,7 +27,7 @@ vi.mock('@/hooks/useRegisterParticipant', () => ({
 vi.mock('@/hooks/useAppTitle', () => ({ useAppTitle: vi.fn() }))
 
 vi.mock('@/lib/contract', () => ({
-  ScavengerClient: vi.fn(() => ({
+  GreenTraceClient: vi.fn(() => ({
     isParticipantRegistered: vi.fn(),
     getParticipant: vi.fn()
   }))
@@ -45,7 +45,7 @@ describe('LoginPage', () => {
 
   it('renders the welcome heading when wallet is disconnected', () => {
     render(<LoginPage />)
-    expect(screen.getByText('Welcome to Scavngr')).toBeInTheDocument()
+    expect(screen.getByText('Welcome to GreenTrace')).toBeInTheDocument()
   })
 
   it('renders a connect wallet button', () => {

@@ -1,4 +1,4 @@
-# Scavngr — Deployment Runbook
+# GreenTrace — Deployment Runbook
 
 > **Issue:** #535  
 > **Category:** Operations  
@@ -117,14 +117,14 @@ cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release 2>&1 | tee build.log
 
 # Verify binary exists
-ls -lh target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+ls -lh target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Optimize (reduces size and gas cost)
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Verify optimized binary
-ls -lh target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm
+ls -lh target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm
 ```
 
 ### Step 3 — Deploy Contract
@@ -132,7 +132,7 @@ ls -lh target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.
 ```bash
 # Deploy to testnet
 CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source testnet-deployer \
   --network testnet \
   --fee 1000000)
@@ -224,7 +224,7 @@ cat >> indexer/.env << EOF
 STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 CONTRACT_ID=$CONTRACT_ID
-DATABASE_URL=postgresql://user:pass@localhost:5432/scavngr_testnet
+DATABASE_URL=postgresql://user:pass@localhost:5432/greentrace_testnet
 REDIS_URL=redis://localhost:6379
 EOF
 ```
@@ -325,14 +325,14 @@ cargo clean
 cargo build --target wasm32-unknown-unknown --release
 
 # Record SHA256 of WASM (for audit trail)
-sha256sum target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm \
+sha256sum target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm \
   | tee wasm-sha256.txt
 
 # Optimize
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
-sha256sum target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+sha256sum target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   | tee wasm-optimized-sha256.txt
 ```
 
@@ -344,7 +344,7 @@ cat wasm-optimized-sha256.txt
 
 # Deploy (this costs real XLM — ensure deployer is funded)
 CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source mainnet-deployer \
   --network mainnet \
   --fee 10000000)
@@ -460,7 +460,7 @@ kubectl apply -f k8s/ingress.yaml
 docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 
 # Verify all pods/containers healthy
-kubectl get pods -n scavngr
+kubectl get pods -n greentrace
 # or
 docker-compose ps
 ```
@@ -527,10 +527,10 @@ curl -sf http://localhost:3001/health || echo "❌ Indexer unhealthy"
 curl -sf http://localhost:5173/ || echo "❌ Frontend unreachable"
 
 # Database connection
-docker exec scavngr-db psql -U scavngr -c "SELECT 1" || echo "❌ DB unreachable"
+docker exec greentrace-db psql -U greentrace -c "SELECT 1" || echo "❌ DB unreachable"
 
 # Redis ping
-docker exec scavngr-redis redis-cli ping || echo "❌ Redis unreachable"
+docker exec greentrace-redis redis-cli ping || echo "❌ Redis unreachable"
 ```
 
 ### End-to-End Smoke Test
@@ -585,10 +585,10 @@ git checkout <LAST_GOOD_TAG>
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 ROLLBACK_CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source admin \
   --network $NETWORK \
   --fee 10000000)
@@ -628,12 +628,12 @@ docker-compose pull       # or specify previous image tag
 docker-compose up -d
 
 # Rollback Kubernetes deployments
-kubectl rollout undo deployment/scavngr-frontend -n scavngr
-kubectl rollout undo deployment/scavngr-backend -n scavngr
-kubectl rollout undo deployment/scavngr-indexer -n scavngr
+kubectl rollout undo deployment/greentrace-frontend -n greentrace
+kubectl rollout undo deployment/greentrace-backend -n greentrace
+kubectl rollout undo deployment/greentrace-indexer -n greentrace
 
 # Monitor rollout
-kubectl rollout status deployment/scavngr-frontend -n scavngr
+kubectl rollout status deployment/greentrace-frontend -n greentrace
 ```
 
 ### Database Rollback
@@ -643,10 +643,10 @@ kubectl rollout status deployment/scavngr-frontend -n scavngr
 pg_restore \
   --host $DB_HOST \
   --user $DB_USER \
-  --dbname scavngr \
+  --dbname greentrace \
   --clean \
   --if-exists \
-  /backups/scavngr_$(date +%Y%m%d).dump
+  /backups/greentrace_$(date +%Y%m%d).dump
 
 # Verify row counts
 psql $DATABASE_URL -c "SELECT count(*) FROM participants;"
@@ -684,8 +684,8 @@ After deployment, monitor continuously for **1 hour** (testnet) / **4 hours** (m
 
 Configure alerts in your monitoring stack (Grafana/Datadog/CloudWatch) to notify:
 
-- **Email:** ops-team@scavenger.app
-- **Slack:** #scavngr-ops
+- **Email:** ops-team@greentrace.example
+- **Slack:** #greentrace-ops
 - **PagerDuty:** on-call rotation for P0/P1 incidents
 
 ---
@@ -750,7 +750,7 @@ Soroban has a maximum contract size. If your WASM exceeds limits:
 
 ```bash
 # Check size
-ls -lh target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm
+ls -lh target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm
 
 # Ensure optimization ran
 soroban contract optimize --wasm <path>

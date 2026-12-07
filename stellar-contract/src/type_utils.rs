@@ -1,7 +1,7 @@
 //! # Type Utilities — Issue #815
 //!
 //! Optimization helpers, compact representations, and validation for the
-//! Scavngr type system.
+//! GreenTrace type system.
 //!
 //! ## Key concerns addressed
 //!

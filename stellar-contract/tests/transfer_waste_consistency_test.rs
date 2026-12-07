@@ -5,11 +5,11 @@
 /// - v2: waste_id u128, lat/lon i128, returns WasteTransfer, history under ("transfer_history", id)
 /// - Both now: require registered participants, reject deactivated waste, enforce role routes
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let recycler = Address::generate(env);
     let collector = Address::generate(env);
     let manufacturer = Address::generate(env);

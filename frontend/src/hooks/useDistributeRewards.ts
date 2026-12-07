@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
 import { useToast } from '@/hooks/useToast'
@@ -45,7 +45,7 @@ export function useDistributeRewards(): UseDistributeRewardsResult {
     mutationFn: async ({ wasteId, incentiveId }: DistributeRewardsParams) => {
       if (!address) throw new Error('Wallet not connected.')
       transactionStatus.begin()
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

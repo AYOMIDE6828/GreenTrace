@@ -1,8 +1,8 @@
-# Scavngr Smart Contract Security Audit Report
+# GreenTrace Smart Contract Security Audit Report
 
 **Date**: April 27, 2026  
 **Auditor**: Security Team  
-**Contract**: Scavngr Soroban Smart Contract  
+**Contract**: GreenTrace Soroban Smart Contract\
 **Network**: Stellar Testnet / Mainnet  
 **Status**: ✅ PASSED (with recommendations)
 
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-The Scavngr smart contract has been thoroughly audited for security vulnerabilities, design flaws, and best practice compliance. The contract demonstrates solid security practices with proper access controls, input validation, and state management. Several recommendations have been identified for further hardening.
+The GreenTrace smart contract has been thoroughly audited for security vulnerabilities, design flaws, and best practice compliance. The contract demonstrates solid security practices with proper access controls, input validation, and state management. Several recommendations have been identified for further hardening.
 
 **Overall Risk Level**: 🟢 **LOW**
 
@@ -560,7 +560,7 @@ if materials.len() > 100 {
 
 ## Conclusion
 
-The Scavngr smart contract demonstrates strong security practices and has been thoroughly tested. The contract is suitable for deployment with the recommended enhancements implemented.
+The GreenTrace smart contract demonstrates strong security practices and has been thoroughly tested. The contract is suitable for deployment with the recommended enhancements implemented.
 
 ### Key Strengths
 

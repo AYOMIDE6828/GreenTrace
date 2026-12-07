@@ -17,7 +17,7 @@ import { useWallet } from '@/context/WalletContext'
 import { useParticipant } from '@/hooks/useParticipant'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { cn } from '@/lib/utils'
 import { isValidStellarAddress } from '@/lib/validation/stellarAddress'
 import { ArrowRightLeft, AlertCircle } from 'lucide-react'
@@ -99,7 +99,7 @@ export function TransferWasteModal({ waste, open, onClose, onSuccess }: Transfer
     const lat = BigInt(0)
     const lon = BigInt(0)
 
-    const client = new ScavengerClient({
+    const client = new GreenTraceClient({
       rpcUrl: config.rpcUrl,
       networkPassphrase: networkConfig.networkPassphrase,
       contractId: config.contractId

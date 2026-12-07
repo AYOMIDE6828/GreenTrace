@@ -25,15 +25,15 @@ vi.mock('@/lib/stellar', () => ({
   }
 }))
 
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
+// ── Centralised GreenTraceClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockGreenTraceClient'
 
 const mockGetStats = vi.fn()
 const mockGetMetrics = vi.fn()
 const mockGetMaterial = vi.fn()
 
 vi.mock('@/api/client', () => ({
-  ScavengerClient: vi.fn().mockImplementation(() =>
+  GreenTraceClient: vi.fn().mockImplementation(() =>
     createMockClient({
       getStats: mockGetStats,
       getMetrics: mockGetMetrics,

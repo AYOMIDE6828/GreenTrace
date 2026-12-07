@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-The Scavenger contract has two analytics modules that serve different purposes but create confusion and duplicate functionality. This document presents the detailed analysis for consolidating them.
+The GreenTrace contract has two analytics modules that serve different purposes but create confusion and duplicate functionality. This document presents the detailed analysis for consolidating them.
 
 ### Current Status
 

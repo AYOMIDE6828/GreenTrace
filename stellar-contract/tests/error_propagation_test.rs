@@ -29,8 +29,8 @@ mod common;
 
 use common::setup::{register_participant_with_role, setup_admin, setup_full_env, setup_with_recycler};
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{
-    Error, ErrorCategory, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType,
+use stellar_greentrace_contract::{
+    Error, ErrorCategory, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

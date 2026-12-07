@@ -3,13 +3,13 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, IntoVal, Vec,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_successful_confirmation() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -39,8 +39,8 @@ fn test_successful_confirmation() {
 #[should_panic(expected = "Owner cannot confirm own waste")]
 fn test_owner_cannot_confirm() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     env.mock_all_auths();
@@ -56,8 +56,8 @@ fn test_owner_cannot_confirm() {
 #[should_panic(expected = "Waste already confirmed")]
 fn test_double_confirmation_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer1 = Address::generate(&env);
@@ -89,8 +89,8 @@ fn test_double_confirmation_fails() {
 #[test]
 fn test_reset_by_owner() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -122,8 +122,8 @@ fn test_reset_by_owner() {
 #[should_panic(expected = "Caller is not the owner of this waste item")]
 fn test_reset_by_non_owner_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -150,8 +150,8 @@ fn test_reset_by_non_owner_fails() {
 #[test]
 fn test_reconfirmation_after_reset() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -188,8 +188,8 @@ fn test_reconfirmation_after_reset() {
 #[should_panic(expected = "Waste is not confirmed")]
 fn test_reset_unconfirmed_waste_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     env.mock_all_auths();
@@ -205,8 +205,8 @@ fn test_reset_unconfirmed_waste_fails() {
 #[should_panic(expected = "Cannot confirm deactivated waste")]
 fn test_confirm_deactivated_waste_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -233,8 +233,8 @@ fn test_confirm_deactivated_waste_fails() {
 #[test]
 fn test_confirmation_event_emission() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -265,8 +265,8 @@ fn test_confirmation_event_emission() {
 #[test]
 fn test_reset_event_emission() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -298,8 +298,8 @@ fn test_reset_event_emission() {
 #[test]
 fn test_multiple_reset_confirm_cycles() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer = Address::generate(&env);
@@ -338,8 +338,8 @@ fn test_multiple_reset_confirm_cycles() {
 #[test]
 fn test_confirmer_updates_correctly() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let confirmer1 = Address::generate(&env);
@@ -378,8 +378,8 @@ fn test_confirmer_updates_correctly() {
 #[should_panic(expected = "Waste not found")]
 fn test_confirm_nonexistent_waste_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let confirmer = Address::generate(&env);
     env.mock_all_auths();
@@ -399,8 +399,8 @@ fn test_confirm_nonexistent_waste_fails() {
 #[should_panic(expected = "Waste item not found")]
 fn test_reset_nonexistent_waste_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     env.mock_all_auths();

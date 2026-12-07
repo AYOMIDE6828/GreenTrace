@@ -17,5 +17,5 @@ log_retention_days = 7
 tags = {
   Environment = "dev"
   ManagedBy   = "Terraform"
-  Project     = "Scavenger"
+  Project     = "GreenTrace"
 }

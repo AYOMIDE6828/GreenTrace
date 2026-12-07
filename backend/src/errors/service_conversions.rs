@@ -1,4 +1,4 @@
-/// Canonical error module for the Scavenger backend (issue #1073).
+/// Canonical error module for the GreenTrace backend (issue #1073).
 ///
 /// Every API module **must** return `Result<_, ApiError>` from its handlers
 /// so the client always receives a consistent error response shape.  This

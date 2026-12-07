@@ -9,14 +9,14 @@ use soroban_sdk::{
 };
 
 use crate::{
-    CertificationLevel, ParticipantRole, ProcessingStatus, ScavengerContract, ScavengerContractClient, WasteGrade,
+    CertificationLevel, ParticipantRole, ProcessingStatus, GreenTraceContract, GreenTraceContractClient, WasteGrade,
     WasteType,
 };
 
 /// Test fixture for common setup
 struct IntegrationTestFixture {
     env: Env,
-    contract: ScavengerContractClient<'static>,
+    contract: GreenTraceContractClient<'static>,
     admin: Address,
     recycler: Address,
     collector: Address,
@@ -28,8 +28,8 @@ impl IntegrationTestFixture {
         let env = Env::default();
         env.mock_all_auths();
 
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let contract = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let contract = GreenTraceContractClient::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let recycler = Address::generate(&env);

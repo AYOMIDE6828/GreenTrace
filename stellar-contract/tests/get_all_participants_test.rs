@@ -1,7 +1,7 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 
 // ========== Basic Functionality Tests ==========
 
@@ -9,8 +9,8 @@ use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerCont
 fn test_get_all_participants_empty() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Get all participants when none are registered
     let participants = client.get_all_participants(&0, &10);
@@ -21,8 +21,8 @@ fn test_get_all_participants_empty() {
 fn test_get_all_participants_single() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let user = Address::generate(&env);
 
     // Register one participant
@@ -44,8 +44,8 @@ fn test_get_all_participants_single() {
 fn test_get_all_participants_multiple() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -88,8 +88,8 @@ fn test_get_all_participants_multiple() {
 fn test_get_all_participants_pagination_first_page() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let mut users = vec![];
     for _i in 0..5 {
@@ -115,8 +115,8 @@ fn test_get_all_participants_pagination_first_page() {
 fn test_get_all_participants_pagination_second_page() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let mut users = vec![];
     for _i in 0..5 {
@@ -142,8 +142,8 @@ fn test_get_all_participants_pagination_second_page() {
 fn test_get_all_participants_pagination_last_page_partial() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let mut users = vec![];
     for _i in 0..5 {
@@ -168,8 +168,8 @@ fn test_get_all_participants_pagination_last_page_partial() {
 fn test_get_all_participants_pagination_limit_one() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -205,8 +205,8 @@ fn test_get_all_participants_pagination_limit_one() {
 fn test_get_all_participants_offset_beyond_list() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     client.register_participant(
@@ -226,8 +226,8 @@ fn test_get_all_participants_offset_beyond_list() {
 fn test_get_all_participants_offset_at_boundary() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -255,8 +255,8 @@ fn test_get_all_participants_offset_at_boundary() {
 fn test_get_all_participants_zero_limit() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     client.register_participant(
@@ -276,8 +276,8 @@ fn test_get_all_participants_zero_limit() {
 fn test_get_all_participants_large_limit() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -307,8 +307,8 @@ fn test_get_all_participants_large_limit() {
 fn test_get_all_participants_after_deregistration() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -355,8 +355,8 @@ fn test_get_all_participants_after_deregistration() {
 fn test_get_all_participants_deregister_first() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -397,8 +397,8 @@ fn test_get_all_participants_deregister_first() {
 fn test_get_all_participants_deregister_last() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -439,8 +439,8 @@ fn test_get_all_participants_deregister_last() {
 fn test_get_all_participants_deregister_all() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -474,8 +474,8 @@ fn test_get_all_participants_deregister_all() {
 fn test_get_all_participants_preserves_registration_order() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let mut users = vec![];
     for _i in 0..10 {
@@ -503,8 +503,8 @@ fn test_get_all_participants_preserves_registration_order() {
 fn test_get_all_participants_pagination_consistency() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let mut users = vec![];
     for _i in 0..10 {
@@ -549,8 +549,8 @@ fn test_get_all_participants_pagination_consistency() {
 fn test_get_all_participants_with_different_roles() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -595,8 +595,8 @@ fn test_get_all_participants_with_different_roles() {
 fn test_get_all_participants_no_side_effects() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);

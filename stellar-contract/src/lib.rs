@@ -1,5 +1,5 @@
 #![no_std]
-//! Scavenger Stellar Contract - main contract entry point.
+//! GreenTrace Stellar Contract - main contract entry point.
 
 // ── Core contract modules ─────────────────────────────────────────────────────
 // #921: errors is the single shared error module — exported publicly so that
@@ -92,39 +92,39 @@ pub mod transfer_mgmt;
 
 // ── Internal test modules (compile-time only) ─────────────────────────────────
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_coverage.rs"]
+#[path = "../../contracts/greentrace/src/test_coverage.rs"]
 mod test_coverage;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_edge_cases.rs"]
+#[path = "../../contracts/greentrace/src/test_edge_cases.rs"]
 mod test_edge_cases_coverage;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_emergency_stop.rs"]
+#[path = "../../contracts/greentrace/src/test_emergency_stop.rs"]
 mod test_emergency_stop_coverage;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_negative_paths.rs"]
+#[path = "../../contracts/greentrace/src/test_negative_paths.rs"]
 mod test_negative_paths_coverage;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_auth_failures.rs"]
+#[path = "../../contracts/greentrace/src/test_auth_failures.rs"]
 mod test_auth_failures_coverage;
 #[cfg(test)]
 mod test_expiration;
 #[cfg(test)]
 mod test_grading;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_pause.rs"]
+#[path = "../../contracts/greentrace/src/test_pause.rs"]
 mod test_pause_coverage;
 #[cfg(test)]
 mod test_transfer_path_validation;
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_upgrade.rs"]
+#[path = "../../contracts/greentrace/src/test_upgrade.rs"]
 mod test_upgrade_migration;
 
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_error_handling.rs"]
+#[path = "../../contracts/greentrace/src/test_error_handling.rs"]
 mod test_error_handling;
 
 #[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_reward_fuzz.rs"]
+#[path = "../../contracts/greentrace/src/test_reward_fuzz.rs"]
 mod test_reward_fuzz_coverage;
 
 #[cfg(test)]
@@ -239,7 +239,7 @@ const MAX_WASTE_WEIGHT: u128 = 1_000_000_000;
 /// On-chain record for a registered supply-chain participant.
 ///
 /// Responsibility boundary (audited under issue #1100): this struct and the
-/// participant-related functions on `ScavengerContract` below (
+/// participant-related functions on `GreenTraceContract` below (
 /// `register_participant`, `update_role`, `deregister_participant`,
 /// `get_participant`, storage helpers like `set_participant` /
 /// `is_participant_registered`, …) are the **live** implementation — this is
@@ -283,10 +283,10 @@ pub struct ParticipantInfo {
 }
 
 #[contract]
-pub struct ScavengerContract;
+pub struct GreenTraceContract;
 
 #[contractimpl]
-impl ScavengerContract {
+impl GreenTraceContract {
     // ========== Reentrancy Guard Functions ==========
 
     /// Acquire reentrancy lock

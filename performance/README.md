@@ -1,6 +1,6 @@
 # Performance Testing Infrastructure
 
-This directory contains the performance testing suite for Scavenger.
+This directory contains the performance testing suite for GreenTrace.
 
 ## Framework
 

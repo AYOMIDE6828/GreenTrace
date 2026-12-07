@@ -1,23 +1,23 @@
 use soroban_sdk::{testutils::Address as _, Address, Env, Symbol};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteGrade, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteGrade, WasteType};
 
-fn setup() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, client, admin)
 }
 
-fn register(client: &ScavengerContractClient, env: &Env, role: ParticipantRole) -> Address {
+fn register(client: &GreenTraceContractClient, env: &Env, role: ParticipantRole) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &role, &Symbol::new(env, "user"), &0, &0);
     addr
 }
 
-fn recycle(client: &ScavengerContractClient, recycler: &Address) -> u128 {
+fn recycle(client: &GreenTraceContractClient, recycler: &Address) -> u128 {
     client.recycle_waste(&WasteType::Plastic, &5000u128, recycler, &0i128, &0i128)
 }
 
@@ -181,11 +181,11 @@ fn test_grade_stats_recorded() {
 
 #[test]
 fn test_apply_grade_multiplier() {
-    use stellar_scavngr_contract::ScavengerContract;
-    assert_eq!(ScavengerContract::apply_grade_multiplier(100, WasteGrade::A), 150);
-    assert_eq!(ScavengerContract::apply_grade_multiplier(100, WasteGrade::B), 120);
-    assert_eq!(ScavengerContract::apply_grade_multiplier(100, WasteGrade::C), 100);
-    assert_eq!(ScavengerContract::apply_grade_multiplier(100, WasteGrade::D), 70);
+    use stellar_greentrace_contract::GreenTraceContract;
+    assert_eq!(GreenTraceContract::apply_grade_multiplier(100, WasteGrade::A), 150);
+    assert_eq!(GreenTraceContract::apply_grade_multiplier(100, WasteGrade::B), 120);
+    assert_eq!(GreenTraceContract::apply_grade_multiplier(100, WasteGrade::C), 100);
+    assert_eq!(GreenTraceContract::apply_grade_multiplier(100, WasteGrade::D), 70);
 }
 
 // ── 12. Grade persists after transfer ────────────────────────────────────────

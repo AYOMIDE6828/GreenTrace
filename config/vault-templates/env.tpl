@@ -1,4 +1,4 @@
-{{- with secret "secret/data/scavenger/api" -}}
+{{- with secret "secret/data/greentrace/api" -}}
 VITE_CONTRACT_ID={{ .Data.data.contract_id }}
 VITE_NETWORK={{ .Data.data.network }}
 VITE_RPC_URL={{ .Data.data.rpc_url }}
@@ -11,7 +11,7 @@ VITE_FIREBASE_APP_ID={{ .Data.data.firebase_app_id }}
 VITE_FIREBASE_MEASUREMENT_ID={{ .Data.data.firebase_measurement_id }}
 {{- end }}
 
-{{- with secret "secret/data/scavenger/stellar" -}}
+{{- with secret "secret/data/greentrace/stellar" -}}
 STELLAR_SECRET_KEY={{ .Data.data.secret_key }}
 STELLAR_NETWORK={{ .Data.data.network }}
 {{- end }}

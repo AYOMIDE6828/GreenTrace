@@ -11,7 +11,7 @@ import {
   History
 } from 'lucide-react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
 import { networkConfig } from '@/lib/stellar'
@@ -60,7 +60,7 @@ function usePendingMaterials() {
     queryKey: cacheKeys.pendingVerifications(address),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -85,7 +85,7 @@ function useVerifyMaterial() {
   return useMutation({
     mutationFn: async ({ materialId }: { materialId: bigint }) => {
       if (!address) throw new Error('No wallet connected.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

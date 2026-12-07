@@ -2,7 +2,7 @@
  * useImport — issue #1072
  *
  * Replaces the combined `useExportImport` hook.  Only the two formats
- * actively used in the Scavenger frontend are kept:
+ * actively used in the GreenTrace frontend are kept:
  *
  *   - CSV   — bulk-import waste records from a spreadsheet
  *   - JSON  — import participant or incentive records from a JSON file

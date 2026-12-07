@@ -22,7 +22,7 @@ fi
 
 mkdir -p "$OUTPUT_DIR"
 
-echo "=== Scavenger Capacity Forecast ==="
+echo "=== GreenTrace Capacity Forecast ==="
 echo "Environment: $ENVIRONMENT"
 echo "History: $DAYS_HISTORY days"
 echo "Forecast: $DAYS_FORECAST days"
@@ -87,18 +87,18 @@ EOF
 }
 
 echo "Forecasting ECS metrics..."
-forecast_metric "CPUUtilization" "AWS/ECS" "ClusterName" "scavenger-${ENVIRONMENT}" "Average"
-forecast_metric "MemoryUtilization" "AWS/ECS" "ClusterName" "scavenger-${ENVIRONMENT}" "Average"
+forecast_metric "CPUUtilization" "AWS/ECS" "ClusterName" "greentrace-${ENVIRONMENT}" "Average"
+forecast_metric "MemoryUtilization" "AWS/ECS" "ClusterName" "greentrace-${ENVIRONMENT}" "Average"
 
 echo ""
 echo "Forecasting ALB metrics..."
-forecast_metric "RequestCount" "AWS/ApplicationELB" "LoadBalancer" "app/scavenger-${ENVIRONMENT}" "Sum"
-forecast_metric "TargetResponseTime" "AWS/ApplicationELB" "LoadBalancer" "app/scavenger-${ENVIRONMENT}" "Average"
+forecast_metric "RequestCount" "AWS/ApplicationELB" "LoadBalancer" "app/greentrace-${ENVIRONMENT}" "Sum"
+forecast_metric "TargetResponseTime" "AWS/ApplicationELB" "LoadBalancer" "app/greentrace-${ENVIRONMENT}" "Average"
 
 echo ""
 echo "Forecasting RDS metrics..."
-forecast_metric "DatabaseConnections" "AWS/RDS" "DBInstanceIdentifier" "scavenger-${ENVIRONMENT}" "Average"
-forecast_metric "FreeStorageSpace" "AWS/RDS" "DBInstanceIdentifier" "scavenger-${ENVIRONMENT}" "Average"
+forecast_metric "DatabaseConnections" "AWS/RDS" "DBInstanceIdentifier" "greentrace-${ENVIRONMENT}" "Average"
+forecast_metric "FreeStorageSpace" "AWS/RDS" "DBInstanceIdentifier" "greentrace-${ENVIRONMENT}" "Average"
 
 echo ""
 echo "Generating combined report..."

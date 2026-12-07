@@ -26,13 +26,13 @@ vi.mock('@/lib/cacheKeys', () => ({
   }
 }))
 
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
+// ── Centralised GreenTraceClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockGreenTraceClient'
 
 const mockGetActiveIncentives = vi.fn()
 
 vi.mock('@/api/client', () => ({
-  ScavengerClient: vi
+  GreenTraceClient: vi
     .fn()
     .mockImplementation(() => createMockClient({ getActiveIncentives: mockGetActiveIncentives }))
 }))

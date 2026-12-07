@@ -14,13 +14,13 @@ import { useWallet } from '@/context/WalletContext'
 import { useAuth } from '@/context/AuthContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useRegisterParticipant } from '@/hooks/useRegisterParticipant'
-import { ScavengerClient } from '@/lib/contract'
+import { GreenTraceClient } from '@/lib/contract'
 import { Role } from '@/api/types'
 import { config } from '@/config'
 import { networkConfig } from '@/lib/stellar'
 import { useTranslation } from '@/i18n/useTranslation'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: networkConfig.rpcUrl,
   networkPassphrase: networkConfig.networkPassphrase,
   contractId: config.contractId

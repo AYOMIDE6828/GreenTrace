@@ -37,7 +37,7 @@ proptest! {
     /// Invariant 4: zero or sub-kilogram weight always yields zero reward.
     ///
     /// Percentages are constrained so collector_pct + owner_pct <= 100,
-    /// matching the guard in `ScavengerContract::initialize`.
+    /// matching the guard in `GreenTraceContract::initialize`.
     #[test]
     fn fuzz_reward_distribution(
         reward_points in 0u64..=u64::MAX,

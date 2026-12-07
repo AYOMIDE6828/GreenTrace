@@ -32,7 +32,7 @@ pub fn get_active_incentive_for_manufacturer(
 ### Example 1: Basic Usage
 
 ```rust
-use stellar_scavngr_contract::{ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{GreenTraceContractClient, WasteType};
 
 // Get the best active incentive for a manufacturer
 let manufacturer_addr = Address::from_string("GABC123...");

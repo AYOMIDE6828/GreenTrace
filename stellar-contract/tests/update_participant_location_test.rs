@@ -3,11 +3,11 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, IntoVal, TryIntoVal,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let participant = Address::generate(env);
     env.mock_all_auths();
     client.register_participant(
@@ -100,8 +100,8 @@ fn test_update_participant_location_invalid_longitude() {
 #[should_panic]
 fn test_update_participant_location_unregistered() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let stranger = Address::generate(&env);
     env.mock_all_auths();
     client.update_participant_location(&stranger, &0, &0);

@@ -1,7 +1,7 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ========== Basic Functionality Tests ==========
 
@@ -9,8 +9,8 @@ use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerCont
 fn test_get_participant_earnings_registered_participant() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let user = Address::generate(&env);
 
     // Register participant
@@ -31,8 +31,8 @@ fn test_get_participant_earnings_registered_participant() {
 fn test_get_participant_earnings_unregistered_returns_zero() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let unregistered_user = Address::generate(&env);
 
     // Get earnings for unregistered participant
@@ -44,8 +44,8 @@ fn test_get_participant_earnings_unregistered_returns_zero() {
 fn test_get_participant_earnings_after_material_submission() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test material");
@@ -81,8 +81,8 @@ fn test_get_participant_earnings_after_material_submission() {
 fn test_get_participant_earnings_accumulates_over_time() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");
@@ -126,8 +126,8 @@ fn test_get_participant_earnings_accumulates_over_time() {
 fn test_get_participant_earnings_different_waste_types() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");
@@ -169,8 +169,8 @@ fn test_get_participant_earnings_different_waste_types() {
 fn test_get_participant_earnings_all_roles() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -211,8 +211,8 @@ fn test_get_participant_earnings_all_roles() {
 fn test_get_participant_earnings_matches_participant_field() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");
@@ -251,8 +251,8 @@ fn test_get_participant_earnings_matches_participant_field() {
 fn test_get_participant_earnings_consistency_with_get_participant_info() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");
@@ -293,8 +293,8 @@ fn test_get_participant_earnings_consistency_with_get_participant_info() {
 fn test_get_participant_earnings_multiple_participants_independent() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let collector1 = Address::generate(&env);
     let collector2 = Address::generate(&env);
@@ -341,8 +341,8 @@ fn test_get_participant_earnings_multiple_participants_independent() {
 fn test_get_participant_earnings_no_side_effects() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");
@@ -381,8 +381,8 @@ fn test_get_participant_earnings_no_side_effects() {
 fn test_get_participant_earnings_read_only() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let user = Address::generate(&env);
 
     // Register participant
@@ -420,8 +420,8 @@ fn test_get_participant_earnings_read_only() {
 fn test_get_participant_earnings_returns_i128() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let user = Address::generate(&env);
 
     // Register participant
@@ -444,8 +444,8 @@ fn test_get_participant_earnings_returns_i128() {
 fn test_get_participant_earnings_zero_for_no_activity() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let user = Address::generate(&env);
 
     // Register participant but don't submit anything
@@ -470,8 +470,8 @@ fn test_get_participant_earnings_zero_for_no_activity() {
 fn test_get_participant_earnings_full_workflow() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test material");
@@ -513,8 +513,8 @@ fn test_get_participant_earnings_full_workflow() {
 fn test_get_participant_earnings_batch_submissions() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let collector = Address::generate(&env);
     let recycler = Address::generate(&env);
     let desc = String::from_str(&env, "Test");

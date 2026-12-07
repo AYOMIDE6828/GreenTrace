@@ -106,7 +106,7 @@ Security tests run on every push:
 If you discover a security vulnerability:
 
 1. Do NOT open a public issue
-2. Email security@scavngr.dev with details
+2. Email security@greentrace.example with details
 3. Include proof of concept if possible
 4. Allow 48 hours for response
 

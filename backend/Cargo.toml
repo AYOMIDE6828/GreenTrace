@@ -1,5 +1,5 @@
 [package]
-name = "scavenger-backend"
+name = "greentrace-backend"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
@@ -79,11 +79,11 @@ testcontainers-modules = { version = "=0.11.4", features = ["postgres", "redis"]
 tokio-postgres = "=0.7.12"
 
 [lib]
-name = "scavenger_backend"
+name = "greentrace_backend"
 path = "src/lib.rs"
 
 [[bin]]
-name = "scavenger-backend"
+name = "greentrace-backend"
 path = "src/main.rs"
 
 # #1563: `dashmap`, `lru` and `redis` were reported unused by cargo-machete

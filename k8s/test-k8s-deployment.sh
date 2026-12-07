@@ -9,10 +9,10 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [--help]
 
-Run a series of kubectl smoke-tests against the Scavenger Kubernetes deployment.
+Run a series of kubectl smoke-tests against the GreenTrace Kubernetes deployment.
 
 Environment:
-  NAMESPACE   Kubernetes namespace to test (default: scavenger)
+  NAMESPACE   Kubernetes namespace to test (default: greentrace)
 EOF
   exit 0
 }
@@ -21,10 +21,10 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   usage
 fi
 
-NAMESPACE="${NAMESPACE:-scavenger}"
+NAMESPACE="${NAMESPACE:-greentrace}"
 # CLUSTER_NAME is retained here for documentation / future kubectl context switching.
 # shellcheck disable=SC2034
-CLUSTER_NAME="scavenger-cluster"
+CLUSTER_NAME="greentrace-cluster"
 
 echo "=== Kubernetes Deployment Tests ==="
 
@@ -44,7 +44,7 @@ kubectl create namespace "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -
 
 # Test 3: Check RBAC configuration
 echo "Test 3: Checking RBAC configuration..."
-kubectl get serviceaccount scavenger -n "$NAMESPACE" &> /dev/null && echo "✓ ServiceAccount exists" || echo "✗ ServiceAccount missing"
+kubectl get serviceaccount greentrace -n "$NAMESPACE" &> /dev/null && echo "✓ ServiceAccount exists" || echo "✗ ServiceAccount missing"
 
 # Test 4: Verify persistent volumes
 echo "Test 4: Checking persistent volumes..."
@@ -52,11 +52,11 @@ kubectl get pvc -n "$NAMESPACE" &> /dev/null && echo "✓ PVCs configured" || ec
 
 # Test 5: Check deployment readiness
 echo "Test 5: Checking deployment status..."
-kubectl get deployment scavenger-backend -n "$NAMESPACE" &> /dev/null && echo "✓ Backend deployment exists" || echo "✗ Backend deployment not found"
+kubectl get deployment greentrace-backend -n "$NAMESPACE" &> /dev/null && echo "✓ Backend deployment exists" || echo "✗ Backend deployment not found"
 
 # Test 6: Verify service endpoints
 echo "Test 6: Checking service endpoints..."
-ENDPOINTS=$(kubectl get endpoints scavenger-backend -n "$NAMESPACE" -o jsonpath='{.subsets[0].addresses[*].ip}' 2>/dev/null)
+ENDPOINTS=$(kubectl get endpoints greentrace-backend -n "$NAMESPACE" -o jsonpath='{.subsets[0].addresses[*].ip}' 2>/dev/null)
 if [ -n "$ENDPOINTS" ]; then
     echo "✓ Service endpoints active: $ENDPOINTS"
 else
@@ -65,15 +65,15 @@ fi
 
 # Test 7: Check ingress configuration
 echo "Test 7: Verifying ingress configuration..."
-kubectl get ingress scavenger-ingress -n "$NAMESPACE" &> /dev/null && echo "✓ Ingress configured" || echo "✗ Ingress not found"
+kubectl get ingress greentrace-ingress -n "$NAMESPACE" &> /dev/null && echo "✓ Ingress configured" || echo "✗ Ingress not found"
 
 # Test 8: Validate resource limits
 echo "Test 8: Validating resource limits..."
-kubectl get deployment scavenger-backend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].resources}' | jq . && echo "✓ Resource limits configured" || echo "✗ Resource limits not set"
+kubectl get deployment greentrace-backend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].resources}' | jq . && echo "✓ Resource limits configured" || echo "✗ Resource limits not set"
 
 # Test 9: Check health probes
 echo "Test 9: Verifying health probes..."
-PROBES=$(kubectl get deployment scavenger-backend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].livenessProbe}' 2>/dev/null)
+PROBES=$(kubectl get deployment greentrace-backend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].livenessProbe}' 2>/dev/null)
 if [ -n "$PROBES" ]; then
     echo "✓ Health probes configured"
 else
@@ -82,7 +82,7 @@ fi
 
 # Test 10: Validate HPA
 echo "Test 10: Checking Horizontal Pod Autoscaler..."
-kubectl get hpa scavenger-backend-hpa -n "$NAMESPACE" &> /dev/null && echo "✓ HPA configured" || echo "✗ HPA not found"
+kubectl get hpa greentrace-backend-hpa -n "$NAMESPACE" &> /dev/null && echo "✓ HPA configured" || echo "✗ HPA not found"
 
 echo ""
 echo "=== Deployment Test Summary ==="

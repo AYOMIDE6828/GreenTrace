@@ -1,4 +1,4 @@
-# Scavngr — Troubleshooting Guide
+# GreenTrace — Troubleshooting Guide
 
 > **Issue:** #536  
 > **Category:** Operations / Developer Support  
@@ -327,7 +327,7 @@ VITE_DEBUG=true
 ```typescript
 // src/utils/debug.ts
 export const debug =
-  import.meta.env.VITE_DEBUG === 'true' ? console.log.bind(console, '[scavngr]') : () => {}
+  import.meta.env.VITE_DEBUG === 'true' ? console.log.bind(console, '[greentrace]') : () => {}
 ```
 
 ### Check Environment Variables at Runtime
@@ -445,8 +445,8 @@ ss -tlnp | grep 8080
 curl -v http://localhost:8080/health
 
 # Check internal Docker networking
-docker network inspect scavenger_default
-docker exec scavngr-backend curl http://localhost:8080/health
+docker network inspect greentrace_default
+docker exec greentrace-backend curl http://localhost:8080/health
 ```
 
 ---
@@ -458,15 +458,15 @@ docker exec scavngr-backend curl http://localhost:8080/health
 docker-compose logs db --tail=50
 
 # Connect manually
-docker exec -it scavngr-db psql -U scavngr -d scavngr -c "SELECT version();"
+docker exec -it greentrace-db psql -U greentrace -d greentrace -c "SELECT version();"
 
 # Run pending migrations
-docker exec scavngr-backend cargo run --bin migrate
+docker exec greentrace-backend cargo run --bin migrate
 # or
 docker-compose run --rm backend npm run db:migrate
 
 # Check for locked tables
-docker exec scavngr-db psql -U scavngr -d scavngr \
+docker exec greentrace-db psql -U greentrace -d greentrace \
   -c "SELECT pid, state, query FROM pg_stat_activity WHERE state != 'idle';"
 
 # Reset database (⚠️ DEVELOPMENT ONLY)
@@ -495,10 +495,10 @@ curl -I http://localhost:8080/api/participants/...
 
 ```bash
 # Monitor resource usage
-docker stats scavngr-backend
+docker stats greentrace-backend
 
 # Check for slow queries
-docker exec scavngr-db psql -U scavngr -d scavngr \
+docker exec greentrace-db psql -U greentrace -d greentrace \
   -c "SELECT query, calls, mean_exec_time FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
 
 # Restart with increased memory (docker-compose.yml)
@@ -534,7 +534,7 @@ docker-compose restart indexer
 
 # If severely behind, clear the event cursor and re-sync from scratch
 # (will re-process all events — use with caution)
-docker exec scavngr-db psql -U scavngr -d scavngr \
+docker exec greentrace-db psql -U greentrace -d greentrace \
   -c "DELETE FROM indexer_state WHERE key = 'last_cursor';"
 docker-compose restart indexer
 ```
@@ -545,7 +545,7 @@ docker-compose restart indexer
 
 ```bash
 # Test RPC connectivity from inside the container
-docker exec scavngr-indexer \
+docker exec greentrace-indexer \
   curl -s https://soroban-testnet.stellar.org/ | jq .
 
 # Update RPC URL in .env if needed
@@ -582,10 +582,10 @@ docker-compose logs -f indexer | grep "synced ledger"
 docker-compose logs indexer | grep -i "queue\|job\|pending"
 
 # Redis queue inspection
-docker exec scavngr-redis redis-cli LLEN job_queue
+docker exec greentrace-redis redis-cli LLEN job_queue
 
 # If queue is deadlocked, purge and restart
-docker exec scavngr-redis redis-cli DEL job_queue
+docker exec greentrace-redis redis-cli DEL job_queue
 docker-compose restart indexer
 ```
 
@@ -612,7 +612,7 @@ docker-compose logs indexer | grep analytics
 
 ```bash
 # Remove duplicates (idempotent upsert should prevent this, but if it occurs):
-docker exec scavngr-db psql -U scavngr -d scavngr << 'SQL'
+docker exec greentrace-db psql -U greentrace -d greentrace << 'SQL'
 DELETE FROM contract_events a
 USING contract_events b
 WHERE a.id > b.id
@@ -919,7 +919,7 @@ A: Read-only queries still work. Contact the admin team. State-changing calls ar
 - [Architecture Diagram](./architecture-diagram.svg)
 - [Stellar Documentation](https://developers.stellar.org/)
 - [Soroban Documentation](https://developers.stellar.org/docs/learn/soroban)
-- [GitHub Issues](https://github.com/Xoulomon/Scavenger/issues)
+- [GitHub Issues](https://github.com/YOUR-ORG/GreenTrace/issues)
 
 ### Diagnostic Commands Summary
 
@@ -953,6 +953,6 @@ When filing a GitHub issue, include:
 
 ### Contact
 
-- **Email:** support@scavenger.app
-- **GitHub:** [Issues](https://github.com/Xoulomon/Scavenger/issues)
+- **Email:** support@greentrace.example
+- **GitHub:** [Issues](https://github.com/YOUR-ORG/GreenTrace/issues)
 - **Discord:** [Stellar Community](https://discord.gg/stellar)

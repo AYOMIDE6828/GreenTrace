@@ -4,7 +4,7 @@ title: Project Charter
 sidebar_position: 1
 ---
 
-# Scavngr Project Charter
+# GreenTrace Project Charter
 
 **Version**: 1.0  
 **Effective Date**: 2026-06-27  
@@ -14,7 +14,7 @@ sidebar_position: 1
 
 ## Mission
 
-Scavngr's mission is to increase global recycling rates by making the recycling supply chain transparent, traceable, and fairly compensated through decentralized blockchain technology.
+GreenTrace's mission is to increase global recycling rates by making the recycling supply chain transparent, traceable, and fairly compensated through decentralized blockchain technology.
 
 ## Vision
 
@@ -22,7 +22,7 @@ A world where every recyclable material is tracked from source to end use, every
 
 ## Scope
 
-This charter governs the open-source Scavngr project, which includes:
+This charter governs the open-source GreenTrace project, which includes:
 
 - The Soroban smart contract (`stellar-contract/`)
 - The React frontend (`frontend/`)
@@ -54,7 +54,7 @@ Maintainers have write access to the repository and final say on merging pull re
 - Enforce the Code of Conduct.
 - Vote on governance decisions.
 
-Current maintainers are listed in [`.github/CODEOWNERS`](https://github.com/Xoulomon/Scavenger/blob/main/.github/CODEOWNERS).
+Repository administrators can assign review owners in [`.github/CODEOWNERS`](../../.github/CODEOWNERS).
 
 ### Contributors
 

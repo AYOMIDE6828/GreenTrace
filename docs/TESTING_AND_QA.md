@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the comprehensive testing and quality assurance strategy for Scavngr, covering unit tests, integration tests, end-to-end tests, and quality metrics.
+This document outlines the comprehensive testing and quality assurance strategy for GreenTrace, covering unit tests, integration tests, end-to-end tests, and quality metrics.
 
 ---
 
@@ -104,8 +104,8 @@ cargo tarpaulin --out Html
 #[test]
 fn test_participant_registration() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let participant_address = Address::random(&env);
     let role = ParticipantRole::Recycler;
@@ -609,4 +609,4 @@ For testing issues:
 | E2E Tests         | 23       | All workflows | Playwright    |
 | **Total**         | **273+** | **85%+**      | **Multiple**  |
 
-This comprehensive testing strategy ensures code quality, reliability, and user satisfaction across all components of the Scavngr platform.
+This comprehensive testing strategy ensures code quality, reliability, and user satisfaction across all components of the GreenTrace platform.

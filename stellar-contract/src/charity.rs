@@ -1,7 +1,7 @@
 //! Charity domain module (issues #1726).
 //!
-//! Documents the charity subsystem boundary within `ScavengerContract`.
-//! All state-changing charity operations are implemented on `ScavengerContract`
+//! Documents the charity subsystem boundary within `GreenTraceContract`.
+//! All state-changing charity operations are implemented on `GreenTraceContract`
 //! in `lib.rs`:
 //! - `set_charity_contract` — admin-only; stores the target charity address.
 //! - `get_charity_contract` — read-only accessor.

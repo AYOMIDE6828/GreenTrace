@@ -105,7 +105,7 @@ Dashboards are auto-provisioned on startup from `config/grafana/provisioning/das
 
 | Dashboard          | UID                  | Description                                       |
 | ------------------ | -------------------- | ------------------------------------------------- |
-| Scavenger Overview | `scavenger-overview` | Transactions, error rate, latency, resource usage |
+| GreenTrace Overview | `greentrace-overview` | Transactions, error rate, latency, resource usage |
 
 ### Add a New Dashboard
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
 import { Material, ParticipantStats, WasteType } from '@/api/types'
@@ -32,7 +32,7 @@ export function useCollectorDashboard(): CollectorDashboardData {
     setIsLoading(true)
     setError(null)
     try {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         contractId: config.contractId,
         rpcUrl: config.rpcUrl,
         networkPassphrase: NETWORK_CONFIGS[config.network].networkPassphrase

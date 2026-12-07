@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scavngr Project Setup Verification Script.
+# GreenTrace Project Setup Verification Script.
 # Canonical implementation — verify-setup.ps1 delegates here.
 #
 # Usage: ./scripts/verify-setup.sh [--help]
@@ -10,7 +10,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [--help]
 
-Verify the local Scavngr development environment:
+Verify the local GreenTrace development environment:
   - Rust toolchain
   - WASM target (wasm32-unknown-unknown)
   - Soroban CLI
@@ -28,7 +28,7 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   usage
 fi
 
-echo "🔍 Verifying Scavngr Project Setup..."
+echo "🔍 Verifying GreenTrace Project Setup..."
 echo ""
 
 # Check Rust installation

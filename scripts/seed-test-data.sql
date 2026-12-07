@@ -1,5 +1,5 @@
 -- =============================================================================
--- Test data seeding script for the Scavngr indexer database.
+-- Test data seeding script for the GreenTrace indexer database.
 --
 -- Issue #956 – Add test data seeding scripts.
 --

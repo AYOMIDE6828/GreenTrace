@@ -19,11 +19,11 @@ use soroban_sdk::token::StellarAssetClient;
 use soroban_sdk::{testutils::Address as _, Address, Env, String, Vec};
 
 use crate::types::{Role, WasteType};
-use crate::{ScavengerContract, ScavengerContractClient};
+use crate::{GreenTraceContract, GreenTraceContractClient};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
-    let contract_id = env.register(ScavengerContract, ());
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
+    let contract_id = env.register(GreenTraceContract, ());
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let token = env.register_stellar_asset_contract(admin.clone());
     let charity = Address::generate(env);

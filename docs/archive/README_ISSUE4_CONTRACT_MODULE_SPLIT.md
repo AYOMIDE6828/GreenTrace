@@ -51,15 +51,15 @@ they should be tackled (lowest-risk first):
 2. **Wire the existing unwired modules**: for each of `participant.rs`,
    `waste.rs`, `incentive.rs`, and friends, do a function-by-function diff
    against the equivalent inline logic still in `lib.rs`'s
-   `impl ScavengerContract` block, reconcile any behavioral drift found
+   `impl GreenTraceContract` block, reconcile any behavioral drift found
    (each module's doc comment already flags where the two differ), and
    then replace the inline implementation with a call into the module.
    This is the highest-risk step and should be one PR per domain so a
    regression is bisectable.
 3. **Thin `lib.rs`**: once every domain's logic lives in and is called
    from its module, `lib.rs` should contain only: the `#[contract] struct
-ScavengerContract;` declaration, the `#[contractimpl] impl
-ScavengerContract` block with thin `pub fn` wrappers that delegate to
+GreenTraceContract;` declaration, the `#[contractimpl] impl
+GreenTraceContract` block with thin `pub fn` wrappers that delegate to
    the domain modules (needed because Soroban contract entry points must
    be inherent methods on the contract type, not free functions), storage
    key constants, and top-level `mod`/`pub use` declarations.

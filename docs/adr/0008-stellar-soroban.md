@@ -2,12 +2,12 @@
 
 - **Status:** Accepted
 - **Date:** see git history
-- **Deciders:** Scavenger maintainers
-- **Issue:** [#1325](https://github.com/Xoulomon/Scavenger/issues/1325)
+- **Deciders:** GreenTrace maintainers
+- **Issue:** upstream issue #1325
 
 ## Context
 
-Scavenger records recycling events, transfers custody of waste between
+GreenTrace records recycling events, transfers custody of waste between
 participants, and distributes incentives. The contract layer needs a
 chain that can:
 
@@ -118,4 +118,4 @@ We build on **Stellar** and use **Soroban** for smart contracts.
 - [Stellar Documentation](https://developers.stellar.org/)
 - [Soroban Documentation](https://soroban.stellar.org/)
 - [ADR 0001 — Multi-Service Architecture](./0001-multi-service-architecture.md)
-- Issue [#1325](https://github.com/Xoulomon/Scavenger/issues/1325)
+- Issue upstream issue #1325

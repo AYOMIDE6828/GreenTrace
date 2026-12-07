@@ -1,6 +1,6 @@
 # eslint-rules/
 
-Custom ESLint rules for the Scavenger monorepo.
+Custom ESLint rules for the GreenTrace monorepo.
 
 ## Audit — Issue #1312
 

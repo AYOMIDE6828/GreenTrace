@@ -31,6 +31,7 @@ resource "aws_security_group" "rds" {
 }
 
 resource "aws_db_instance" "main" {
+  # Preserve the existing instance identifier and database endpoint.
   identifier            = "${var.environment}-scavenger-db"
   engine                = "postgres"
   engine_version        = "15.3"

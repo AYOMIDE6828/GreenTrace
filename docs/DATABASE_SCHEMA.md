@@ -1,6 +1,6 @@
 # Database Schema Documentation
 
-Comprehensive documentation of Scavenger's on-chain storage schema, relationships, and optimization strategies.
+Comprehensive documentation of GreenTrace's on-chain storage schema, relationships, and optimization strategies.
 
 ## Table of Contents
 
@@ -16,7 +16,7 @@ Comprehensive documentation of Scavenger's on-chain storage schema, relationship
 
 ## Overview
 
-Scavenger uses Soroban's persistent storage to maintain on-chain state. The schema is designed for:
+GreenTrace uses Soroban's persistent storage to maintain on-chain state. The schema is designed for:
 
 - **Efficiency:** Minimal storage footprint
 - **Scalability:** Support for thousands of participants
@@ -423,7 +423,7 @@ Source of truth: `stellar-contract/src/lib.rs` (key constants),
 Soroban exposes three storage tiers. Each has different cost, lifetime, and
 recovery semantics, and the contract uses all three deliberately.
 
-| Tier           | Soroban accessor             | Lifetime                                                                  | Recoverable after expiry?                          | Used in Scavngr for                                                                             |
+| Tier           | Soroban accessor             | Lifetime                                                                  | Recoverable after expiry?                          | Used in GreenTrace for                                                                             |
 | -------------- | ---------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | **Instance**   | `env.storage().instance()`   | Tied to the contract instance; extended on every call via `bump_instance` | Yes — restoring the instance restores all entries  | Config scalars, counters, and the bulk of per-entity records                                    |
 | **Persistent** | `env.storage().persistent()` | Per-entry TTL; archived (not deleted) when it lapses                      | Yes — entry must be explicitly restored before use | Participant records (`participant.rs`), compliance reports, performance snapshots, search index |
@@ -869,7 +869,7 @@ soroban contract read \
 
 ```bash
 # Archive important data
-tar -czf scavenger-backup-$(date +%Y%m%d).tar.gz \
+tar -czf greentrace-backup-$(date +%Y%m%d).tar.gz \
   docs/ \
   stellar-contract/src/ \
   frontend/src/
@@ -882,7 +882,7 @@ tar -czf scavenger-backup-$(date +%Y%m%d).tar.gz \
 ```bash
 # Redeploy contract
 soroban contract deploy \
-  --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source <deployer> \
   --network <network>
 

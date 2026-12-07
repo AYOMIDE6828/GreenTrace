@@ -4,7 +4,7 @@
 
 <#
 .SYNOPSIS
-  Verify the Scavngr project setup by delegating to the canonical Bash script.
+  Verify the GreenTrace project setup by delegating to the canonical Bash script.
 
 .DESCRIPTION
   The single source-of-truth for setup verification is scripts/verify-setup.sh.

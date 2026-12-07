@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains integration tests for the `scavngr-indexer` package.
+This directory contains integration tests for the `greentrace-indexer` package.
 
 ## Running Tests
 

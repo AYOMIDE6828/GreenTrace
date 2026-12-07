@@ -27,7 +27,7 @@ variable "az_count" {
 
 variable "db_name" {
   type        = string
-  default     = "scavenger"
+  default     = "greentrace"
   description = "Database name"
 }
 
@@ -155,7 +155,7 @@ variable "alerts_sns_arn" {
 variable "ecs_service_name" {
   type        = string
   description = "ECS service name"
-  default     = "scavenger-backend"
+  default     = "greentrace-backend"
 }
 
 variable "spot_asg_arn" {

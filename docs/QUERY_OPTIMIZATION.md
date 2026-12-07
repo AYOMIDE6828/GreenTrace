@@ -311,7 +311,7 @@ let page = get_wastes_paginated(offset, limit); // Only requested items
 ```rust
 use crate::query_optimizer::QueryOptimizer;
 
-impl ScavengerContract {
+impl GreenTraceContract {
     fn init_optimizer(env: &Env) -> QueryOptimizer {
         QueryOptimizer::new(env)
     }

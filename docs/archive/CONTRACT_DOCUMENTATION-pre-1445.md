@@ -1,4 +1,4 @@
-# Scavngr Smart Contract Documentation
+# GreenTrace Smart Contract Documentation
 
 > **Issue:** #753  
 > **Contract:** `stellar-contract` (Soroban / Rust)  
@@ -29,7 +29,7 @@
 
 ## Contract Overview
 
-Scavngr is a decentralized recycling supply-chain contract deployed on the Stellar blockchain using **Soroban** smart contracts. It coordinates three participant roles in a transparent waste-processing pipeline:
+GreenTrace is a decentralized recycling supply-chain contract deployed on the Stellar blockchain using **Soroban** smart contracts. It coordinates three participant roles in a transparent waste-processing pipeline:
 
 ```
 Recycler ──► Collector ──► Manufacturer
@@ -616,8 +616,8 @@ stellar-contract/tests/
 fn test_register_and_submit() {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
@@ -695,7 +695,7 @@ The contract uses an on-chain upgrade proposal system (`stellar-contract/src/upg
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # 2. Propose upgrade (on-chain)
 soroban contract invoke \

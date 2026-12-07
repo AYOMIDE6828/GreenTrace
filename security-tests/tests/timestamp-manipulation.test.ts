@@ -6,7 +6,7 @@ const API_URL = process.env.API_URL || 'http://localhost:3000/api'
 /**
  * Timestamp Manipulation Security Tests
  *
- * These tests verify that the Scavenger platform correctly handles timestamp
+ * These tests verify that the GreenTrace platform correctly handles timestamp
  * manipulation attempts. Attackers may try to submit future-dated transactions,
  * backdate transfers to bypass time-locked constraints, or replay old
  * transactions to exploit time-dependent logic such as reward calculations

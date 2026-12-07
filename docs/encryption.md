@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger implements data encryption at rest and in transit to protect sensitive information.
+GreenTrace implements data encryption at rest and in transit to protect sensitive information.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ TLS 1.3 enforced on all external API communication. Internal services use authen
 ### Encrypt Data
 
 ```rust
-use scavenger_backend::services::DataEncryptionService;
+use greentrace_backend::services::DataEncryptionService;
 
 let service = DataEncryptionService::new();
 let encrypted = service.encrypt(b"sensitive data").unwrap();

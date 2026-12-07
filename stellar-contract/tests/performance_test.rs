@@ -1,12 +1,12 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env, String, Vec};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup_contract(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) {
+fn setup_contract(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
 
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
@@ -27,8 +27,8 @@ fn test_gas_participant_registration() {
     let env = Env::default();
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let participant = Address::generate(&env);
@@ -254,8 +254,8 @@ fn test_gas_multiple_participants() {
     let env = Env::default();
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);

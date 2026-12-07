@@ -14,8 +14,8 @@ Run a full disaster-recovery drill: locate the latest S3 backup, restore it to
 a test database, validate data integrity, then clean up.
 
 Environment:
-  BACKUP_BUCKET   S3 URL for the backup bucket (default: s3://scavenger-backups)
-  TEST_DB         Temporary database name        (default: scavenger_dr_test)
+  BACKUP_BUCKET   S3 URL for the backup bucket (default: s3://greentrace-backups)
+  TEST_DB         Temporary database name        (default: greentrace_dr_test)
 EOF
   exit 0
 }
@@ -24,8 +24,8 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   usage
 fi
 
-BACKUP_BUCKET="${BACKUP_BUCKET:-s3://scavenger-backups}"
-TEST_DB="${TEST_DB:-scavenger_dr_test}"
+BACKUP_BUCKET="${BACKUP_BUCKET:-s3://greentrace-backups}"
+TEST_DB="${TEST_DB:-greentrace_dr_test}"
 LOG_FILE="/var/log/dr_test_$(date +%Y%m%d).log"
 
 echo "Starting DR test at $(date)" | tee -a "$LOG_FILE"

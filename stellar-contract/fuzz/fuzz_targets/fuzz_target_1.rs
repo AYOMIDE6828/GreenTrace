@@ -2,7 +2,7 @@
 
 use libfuzzer_sys::fuzz_target;
 use soroban_sdk::{Address, Env, Symbol};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 use std::panic::catch_unwind;
 
 fuzz_target!(|data: &[u8]| {
@@ -48,9 +48,9 @@ fuzz_target!(|data: &[u8]| {
     })).ok();
 });
 
-fn setup(env: &Env) -> (ScavengerContractClient, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     (client, admin)

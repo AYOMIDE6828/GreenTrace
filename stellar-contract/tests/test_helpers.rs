@@ -1,12 +1,12 @@
 #![cfg(test)]
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 /// Standard test setup: returns (client, admin, recycler, collector, manufacturer)
-pub fn setup_full(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address, Address) {
+pub fn setup_full(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
     let collector = Address::generate(env);
@@ -20,7 +20,7 @@ pub fn setup_full(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, 
 }
 
 /// Register N recyclers and return their addresses
-pub fn create_recyclers(env: &Env, client: &ScavengerContractClient<'_>, n: u32) -> std::vec::Vec<Address> {
+pub fn create_recyclers(env: &Env, client: &GreenTraceContractClient<'_>, n: u32) -> std::vec::Vec<Address> {
     let name = soroban_sdk::symbol_short!("test");
     (0..n)
         .map(|_| {
@@ -32,12 +32,12 @@ pub fn create_recyclers(env: &Env, client: &ScavengerContractClient<'_>, n: u32)
 }
 
 /// Submit waste via recycle_waste and return waste_id
-pub fn submit_waste(client: &ScavengerContractClient<'_>, owner: &Address, waste_type: WasteType, weight: u64) -> u64 {
+pub fn submit_waste(client: &GreenTraceContractClient<'_>, owner: &Address, waste_type: WasteType, weight: u64) -> u64 {
     client.recycle_waste(&waste_type, &weight, owner, &0, &0)
 }
 
 /// Assert a waste's submitter matches expected address
-pub fn assert_waste_owner(client: &ScavengerContractClient<'_>, waste_id: u64, expected_owner: &Address) {
+pub fn assert_waste_owner(client: &GreenTraceContractClient<'_>, waste_id: u64, expected_owner: &Address) {
     let waste = client.get_waste(&waste_id).expect("waste not found");
     assert_eq!(
         &waste.submitter, expected_owner,
@@ -48,7 +48,7 @@ pub fn assert_waste_owner(client: &ScavengerContractClient<'_>, waste_id: u64, e
 
 /// Create an incentive and return its id
 pub fn create_test_incentive(
-    client: &ScavengerContractClient<'_>,
+    client: &GreenTraceContractClient<'_>,
     manufacturer: &Address,
     waste_type: WasteType,
     reward: u64,

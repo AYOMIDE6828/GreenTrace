@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Scavngr smart contract implements auto-incrementing ID counters for waste materials and incentives. This system ensures unique, sequential IDs with no reuse or collisions.
+The GreenTrace smart contract implements auto-incrementing ID counters for waste materials and incentives. This system ensures unique, sequential IDs with no reuse or collisions.
 
 ## Storage Keys
 

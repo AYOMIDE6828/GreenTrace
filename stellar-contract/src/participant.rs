@@ -12,7 +12,7 @@
 //!
 //! # Integration status (audited under issue #1100)
 //!
-//! `ScavengerContract`'s public entry points in `lib.rs` (`register_participant`,
+//! `GreenTraceContract`'s public entry points in `lib.rs` (`register_participant`,
 //! `update_role`, `deregister_participant`, `get_participant`, …) currently do
 //! **not** call into this module — they keep an independent, inlined
 //! implementation of storage access and lifecycle logic. This module is not

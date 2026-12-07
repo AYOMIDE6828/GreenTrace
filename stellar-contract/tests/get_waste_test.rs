@@ -1,12 +1,12 @@
 #![cfg(test)]
 use soroban_sdk::{testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_get_waste_returns_correct_data() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Test waste material");
@@ -15,7 +15,7 @@ fn test_get_waste_returns_correct_data() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -40,8 +40,8 @@ fn test_get_waste_returns_correct_data() {
 #[test]
 fn test_get_waste_handles_non_existent_id() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Try to get waste that doesn't exist
     let result = client.get_waste(&999);
@@ -53,8 +53,8 @@ fn test_get_waste_handles_non_existent_id() {
 #[test]
 fn test_get_waste_with_zero_id() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Try to get waste with ID 0 (should not exist)
     let result = client.get_waste(&0);
@@ -66,8 +66,8 @@ fn test_get_waste_with_zero_id() {
 #[test]
 fn test_get_waste_multiple_materials() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     env.mock_all_auths();
@@ -75,7 +75,7 @@ fn test_get_waste_multiple_materials() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -108,8 +108,8 @@ fn test_get_waste_multiple_materials() {
 #[test]
 fn test_get_waste_after_verification() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let submitter = Address::generate(&env);
     let verifier = Address::generate(&env);
@@ -119,14 +119,14 @@ fn test_get_waste_after_verification() {
     // Register participants
     client.register_participant(
         &submitter,
-        &stellar_scavngr_contract::ParticipantRole::Collector,
+        &stellar_greentrace_contract::ParticipantRole::Collector,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
     );
     client.register_participant(
         &verifier,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -150,8 +150,8 @@ fn test_get_waste_after_verification() {
 #[test]
 fn test_get_waste_consistency() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Consistent waste");
@@ -160,7 +160,7 @@ fn test_get_waste_consistency() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -186,8 +186,8 @@ fn test_get_waste_consistency() {
 #[test]
 fn test_get_waste_all_waste_types() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     env.mock_all_auths();
@@ -195,7 +195,7 @@ fn test_get_waste_all_waste_types() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -220,8 +220,8 @@ fn test_get_waste_all_waste_types() {
 #[test]
 fn test_get_waste_large_id() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Try to get waste with very large ID
     let result = client.get_waste(&u64::MAX);
@@ -233,8 +233,8 @@ fn test_get_waste_large_id() {
 #[test]
 fn test_get_waste_sequential_ids() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Sequential test");
@@ -243,7 +243,7 @@ fn test_get_waste_sequential_ids() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -267,8 +267,8 @@ fn test_get_waste_sequential_ids() {
 #[test]
 fn test_get_waste_alias_compatibility() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Alias test");
@@ -277,7 +277,7 @@ fn test_get_waste_alias_compatibility() {
     // Register participant
     client.register_participant(
         &user,
-        &stellar_scavngr_contract::ParticipantRole::Recycler,
+        &stellar_greentrace_contract::ParticipantRole::Recycler,
         &soroban_sdk::symbol_short!("user"),
         &0,
         &0,
@@ -306,8 +306,8 @@ fn test_get_waste_alias_compatibility() {
 #[test]
 fn test_get_waste_error_handling() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Test various non-existent IDs
     assert!(client.get_waste(&0).is_none());

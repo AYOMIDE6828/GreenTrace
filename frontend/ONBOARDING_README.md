@@ -1,12 +1,12 @@
 # Onboarding Tutorial
 
-This document describes the interactive onboarding tutorial implemented for new users of the Scavenger platform.
+This document describes the interactive onboarding tutorial implemented for new users of the GreenTrace platform.
 
 ## Features
 
 ### 1. Welcome Screen
 
-- **App Overview**: Introduces users to the Scavenger platform and its purpose
+- **App Overview**: Introduces users to the GreenTrace platform and its purpose
 - **Role-Specific Content**: Tailored messaging based on user role (Recycler, Collector, Manufacturer, Admin)
 - **Skip Option**: Users can skip the tutorial entirely
 - **"Don't Show Again"**: Option to permanently disable the tutorial

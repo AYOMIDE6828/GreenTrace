@@ -1,12 +1,12 @@
 # Video Tutorial Series Plan
 
-This document outlines the planned video tutorial series for the Scavngr platform.
+This document outlines the planned video tutorial series for the GreenTrace platform.
 
 ## Series Overview
 
-The Scavngr video tutorial series teaches users how to use the platform as each of the three participant roles (Recycler, Collector, Manufacturer) and developers how to build on top of the smart contracts.
+The GreenTrace video tutorial series teaches users how to use the platform as each of the three participant roles (Recycler, Collector, Manufacturer) and developers how to build on top of the smart contracts.
 
-**Hosting**: Videos are hosted on YouTube (Scavngr channel) and embedded in the documentation website at https://docs.scavngr.io.
+**Hosting**: Videos are hosted on YouTube (GreenTrace channel) and embedded in the documentation website at https://docs.greentrace.example.
 
 ---
 
@@ -16,7 +16,7 @@ The Scavngr video tutorial series teaches users how to use the platform as each 
 
 | #   | Title                                     | Duration | Audience |
 | --- | ----------------------------------------- | -------- | -------- |
-| 1.1 | Platform Overview — What is Scavngr?      | 5 min    | All      |
+| 1.1 | Platform Overview — What is GreenTrace?      | 5 min    | All      |
 | 1.2 | Installing Freighter Wallet               | 4 min    | All      |
 | 1.3 | Connecting Your Wallet & Getting Test XLM | 6 min    | All      |
 | 1.4 | Registering as a Participant              | 8 min    | All      |
@@ -64,7 +64,7 @@ The Scavngr video tutorial series teaches users how to use the platform as each 
 | --- | ------------------------------------ | -------- | --------- |
 | 6.1 | Understanding the Event Indexer      | 8 min    | Developer |
 | 6.2 | Working with the Analytics Dashboard | 6 min    | All       |
-| 6.3 | Contributing to Scavngr              | 8 min    | Developer |
+| 6.3 | Contributing to GreenTrace              | 8 min    | Developer |
 
 ---
 

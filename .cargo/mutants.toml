@@ -1,13 +1,13 @@
-# cargo-mutants configuration for Scavenger Soroban contract
+# cargo-mutants configuration for GreenTrace Soroban contract
 # https://mutants.rs/config-file.html
 #
-# Run locally:  cargo mutants --package stellar-scavngr-contract
+# Run locally:  cargo mutants --package stellar-greentrace-contract
 # CI target:    80% minimum mutation score
 
 # Only mutate the core smart-contract package
 # (not the backend or other workspace members)
 [package]
-name = "stellar-scavngr-contract"
+name = "stellar-greentrace-contract"
 
 # ----- Scope ----------------------------------------------------------------
 

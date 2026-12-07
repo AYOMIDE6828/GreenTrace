@@ -1,10 +1,10 @@
-# Scavenger Backend — Error Handling
+# GreenTrace Backend — Error Handling
 
 > Issue #1073
 
 ## Goal
 
-Every error response the Scavenger API sends to a client **must** have
+Every error response the GreenTrace API sends to a client **must** have
 the same JSON shape so client code can handle errors generically without
 special-casing individual modules.
 

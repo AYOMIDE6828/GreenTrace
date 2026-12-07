@@ -232,7 +232,7 @@ impl StellarRpcClient {
     pub fn new(config: StellarRpcConfig) -> Result<Self, anyhow::Error> {
         let http = Client::builder()
             .timeout(config.request_timeout)
-            .user_agent("scavenger-backend/1.0")
+            .user_agent("greentrace-backend/1.0")
             .build()
             .context("Failed to build HTTP client")?;
 

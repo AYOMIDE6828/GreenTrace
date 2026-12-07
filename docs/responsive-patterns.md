@@ -2,7 +2,7 @@
 
 ## Overview
 
-Documentation of responsive design patterns used in Scavenger frontend.
+Documentation of responsive design patterns used in GreenTrace frontend.
 
 ## Mobile-First Approach
 

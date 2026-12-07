@@ -7,7 +7,7 @@ export const getOnboardingSteps = (role: UserRole): Step[] => {
       target: 'body',
       content: (
         <div className="text-center">
-          <h2 className="text-xl font-bold mb-2">Welcome to Scavenger! 🎉</h2>
+          <h2 className="text-xl font-bold mb-2">Welcome to GreenTrace! 🎉</h2>
           <p className="text-sm text-muted-foreground mb-4">
             Let's take a quick tour to help you get started with waste tracking and recycling.
           </p>

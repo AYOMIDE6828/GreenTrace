@@ -1,8 +1,8 @@
-# Scavngr Migration Guide
+# GreenTrace Migration Guide
 
 ## Overview
 
-This guide provides step-by-step instructions for upgrading Scavngr between contract versions
+This guide provides step-by-step instructions for upgrading GreenTrace between contract versions
 while preserving data integrity and minimising downtime. It covers state migration procedures,
 data transformation scripts, rollback procedures, testing requirements, and a verification
 checklist for each upgrade path.
@@ -142,11 +142,11 @@ cargo build --target wasm32-unknown-unknown --release
 
 # Optimise WASM binary
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Deploy to testnet first
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source testnet-deployer \
   --network testnet \
   > new_contract_id.txt
@@ -374,10 +374,10 @@ cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source $ADMIN_KEY \
   --network $NETWORK
 ```
@@ -409,7 +409,7 @@ NETWORK=$3
 ADMIN_KEY=$4
 SNAPSHOT_DIR=${5:-./snapshot}
 
-echo "=== Starting Scavngr v1 → v2 Migration ==="
+echo "=== Starting GreenTrace v1 → v2 Migration ==="
 echo "Old contract : $OLD_CONTRACT"
 echo "New contract : $NEW_CONTRACT"
 echo "Network      : $NETWORK"
@@ -593,7 +593,7 @@ For major data corruption requiring a full revert:
 
    ```bash
    soroban contract deploy \
-     --wasm old_versions/stellar_scavngr_contract.v1.optimized.wasm \
+     --wasm old_versions/stellar_greentrace_contract.v1.optimized.wasm \
      --source $ADMIN_KEY \
      --network $NETWORK
    ```

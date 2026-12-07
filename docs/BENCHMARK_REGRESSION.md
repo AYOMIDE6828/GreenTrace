@@ -59,7 +59,7 @@ These tests run in milliseconds and exercise the logic in
 report generation):
 
 ```bash
-cargo test --package stellar-scavngr-contract benchmark_regression
+cargo test --package stellar-greentrace-contract benchmark_regression
 ```
 
 Expected: all tests pass with zero regressions reported.
@@ -71,10 +71,10 @@ environment. Run them before and after your change:
 
 ```bash
 # Capture a named baseline before your change
-cargo bench --package stellar-scavngr-contract -- --save-baseline before
+cargo bench --package stellar-greentrace-contract -- --save-baseline before
 
 # Make your change, then compare
-cargo bench --package stellar-scavngr-contract -- --baseline before
+cargo bench --package stellar-greentrace-contract -- --baseline before
 ```
 
 HTML reports are written to `target/criterion/`. Open
@@ -84,7 +84,7 @@ improvements.
 ### 3. Quick regression check (recommended pre-merge step)
 
 ```bash
-cargo bench --package stellar-scavngr-contract 2>&1 | grep -E "regression|improved|change"
+cargo bench --package stellar-greentrace-contract 2>&1 | grep -E "regression|improved|change"
 ```
 
 ---
@@ -115,8 +115,8 @@ stated percentage.
 
 Before merging any PR that touches `stellar-contract/src/`:
 
-- [ ] `cargo test --package stellar-scavngr-contract` passes with zero failures.
-- [ ] `cargo bench --package stellar-scavngr-contract -- --baseline before` shows
+- [ ] `cargo test --package stellar-greentrace-contract` passes with zero failures.
+- [ ] `cargo bench --package stellar-greentrace-contract -- --baseline before` shows
       no regressions beyond the thresholds in the table above.
 - [ ] If a regression is intentional (new feature that inherently costs more),
       update the baseline values in `PerformanceBaseline::default()` and this
@@ -135,7 +135,7 @@ reviewed and accepted):
 1. Measure the new gas values using Criterion:
 
    ```bash
-   cargo bench --package stellar-scavngr-contract
+   cargo bench --package stellar-greentrace-contract
    ```
 
 2. Update `PerformanceBaseline::default()` in

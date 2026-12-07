@@ -11,7 +11,7 @@ import { cacheKeys } from '@/lib/cacheKeys'
  *   empty), the query is disabled and no request is made.
  *
  * @returns A TanStack Query result whose `data` is the participant stats
- *   object returned by `ScavengerClient.getStats`. The query is keyed by
+ *   object returned by `GreenTraceClient.getStats`. The query is keyed by
  *   `cacheKeys.participantStats(address)` and uses a 60s `staleTime`.
  *
  * Backwards compatibility: the signature `(address: string | undefined)` is

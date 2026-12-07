@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Scavenger mobile app provides iOS and Android users with a native interface to participate in the recycling platform.
+The GreenTrace mobile app provides iOS and Android users with a native interface to participate in the recycling platform.
 
 ## Features
 

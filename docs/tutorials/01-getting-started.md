@@ -1,4 +1,4 @@
-# Tutorial 01 — Getting Started with Scavenger Contracts
+# Tutorial 01 — Getting Started with GreenTrace Contracts
 
 **Level:** Beginner  
 **Time:** ~30 minutes  
@@ -18,7 +18,7 @@ A minimal `WasteRegistry` contract that:
 
 ## 1. Project Setup
 
-The Scavenger contract lives in `stellar-contract/`. Open `Cargo.toml` and verify the Soroban SDK version:
+The GreenTrace contract lives in `stellar-contract/`. Open `Cargo.toml` and verify the Soroban SDK version:
 
 ```toml
 [dependencies]
@@ -145,7 +145,7 @@ test test::tutorial_01_get_missing_returns_none ... ok
 stellar contract build
 ```
 
-The compiled WASM is written to `target/wasm32-unknown-unknown/release/scavenger_contract.wasm`.
+The compiled WASM is written to `target/wasm32-unknown-unknown/release/greentrace_contract.wasm`.
 
 ---
 
@@ -154,7 +154,7 @@ The compiled WASM is written to `target/wasm32-unknown-unknown/release/scavenger
 ```bash
 # Deploy
 CONTRACT_ID=$(stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/scavenger_contract.wasm \
+  --wasm target/wasm32-unknown-unknown/release/greentrace_contract.wasm \
   --source dev-key \
   --network testnet)
 

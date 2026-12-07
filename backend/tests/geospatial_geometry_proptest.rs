@@ -2,7 +2,7 @@
 //! `services::geospatial` (issue #1481). No I/O or service state is involved.
 
 use proptest::prelude::*;
-use scavenger_backend::services::geospatial::{Coordinates, GeoService};
+use greentrace_backend::services::geospatial::{Coordinates, GeoService};
 
 /// Half the circumference of the Earth in metres: the largest possible
 /// great-circle distance between two points.

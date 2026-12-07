@@ -14,9 +14,9 @@ pub async fn openapi_json() -> HttpResponse {
     let document = json!({
         "openapi": "3.0.3",
         "info": {
-            "title": "Scavenger API",
+            "title": "GreenTrace API",
             "version": "0.1.0",
-            "description": "REST API for the Scavenger platform."
+            "description": "REST API for the GreenTrace platform."
         },
         "paths": {},
         "components": {

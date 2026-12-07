@@ -2,26 +2,26 @@ use soroban_sdk::{
     testutils::{Address as _, Ledger},
     Address, Env, Symbol, Vec,
 };
-use stellar_scavngr_contract::{AdminAction, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{AdminAction, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-fn setup_single() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup_single() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, client, admin)
 }
 
 /// Returns (env, client, admin1, admin2, admin3) with threshold=2.
-fn setup_multisig() -> (Env, ScavengerContractClient<'static>, Address, Address, Address) {
+fn setup_multisig() -> (Env, GreenTraceContractClient<'static>, Address, Address, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
 
     let a1 = Address::generate(&env);
     let a2 = Address::generate(&env);

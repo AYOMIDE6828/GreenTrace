@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document defines the style guide for error messages in the Scavenger project.
+This document defines the style guide for error messages in the GreenTrace project.
 
 ## Stellar Contract Error Codes
 

@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test'
 
 test('landing page loads with correct title and hero text', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle(/Scavngr/i)
+  await expect(page).toHaveTitle(/GreenTrace/i)
   await expect(page.getByRole('heading', { name: /recycling, rewarded on-chain/i })).toBeVisible()
 })
 
@@ -45,7 +45,7 @@ test('unauthenticated /dashboard redirects to /login', async ({ page }) => {
 
 test('login page renders wallet connect button', async ({ page }) => {
   await page.goto('/login')
-  await expect(page.getByRole('heading', { name: /welcome to scavngr/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /welcome to greentrace/i })).toBeVisible()
   await expect(page.getByRole('button', { name: /connect wallet/i })).toBeVisible()
 })
 

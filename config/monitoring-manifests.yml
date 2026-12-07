@@ -6,10 +6,10 @@ metadata:
   name: prometheus-dashboards
   namespace: monitoring
 data:
-  scavenger-overview.json: |
+  greentrace-overview.json: |
     {
       "dashboard": {
-        "title": "Scavenger Overview",
+        "title": "GreenTrace Overview",
         "panels": [
           {
             "title": "Request Rate",
@@ -25,7 +25,7 @@ data:
           },
           {
             "title": "Active Connections",
-            "targets": [{"expr": "up{job=\"scavenger\"}"}]
+            "targets": [{"expr": "up{job=\"greentrace\"}"}]
           },
           {
             "title": "Memory Usage",
@@ -50,7 +50,7 @@ data:
   # (single source of alert definitions) and must not be added here.
   recording_rules.yml: |
     groups:
-    - name: scavenger_recording
+    - name: greentrace_recording
       interval: 1m
       rules:
       - record: job:http_requests:rate1m

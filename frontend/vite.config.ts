@@ -152,8 +152,8 @@ export default defineConfig({
       },
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Scavenger',
-        short_name: 'Scavenger',
+        name: 'GreenTrace',
+        short_name: 'GreenTrace',
         description: 'Waste tracking and recycling platform',
         theme_color: '#000000',
         background_color: '#ffffff',

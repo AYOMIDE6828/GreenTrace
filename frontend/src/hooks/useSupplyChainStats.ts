@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { config } from '@/config'
 import { networkConfig } from '@/lib/stellar'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: networkConfig.rpcUrl,
   networkPassphrase: networkConfig.networkPassphrase,
   contractId: config.contractId

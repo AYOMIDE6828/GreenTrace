@@ -19,7 +19,7 @@ use soroban_sdk::{symbol_short, Address, BytesN, Env, Vec};
 /// already exists — use `rotate_key` instead.
 ///
 /// `current_admins` must be the caller's authoritative, up-to-date admin list
-/// (e.g. `ScavengerContract::get_admins`); `admin` is checked against it.
+/// (e.g. `GreenTraceContract::get_admins`); `admin` is checked against it.
 pub fn install_key(
     env: &Env,
     admin: &Address,

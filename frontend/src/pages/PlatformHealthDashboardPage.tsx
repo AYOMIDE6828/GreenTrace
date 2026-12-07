@@ -196,7 +196,7 @@ export function PlatformHealthDashboardPage() {
             Platform Health
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            Real-time status of all Scavngr services
+            Real-time status of all GreenTrace services
           </p>
         </div>
         <button

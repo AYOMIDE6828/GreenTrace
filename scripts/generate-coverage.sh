@@ -24,7 +24,7 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   cat <<EOF
 Usage: $(basename "$0") [--ci] [--help]
 
-Generate coverage reports for all four Scavenger packages.
+Generate coverage reports for all four GreenTrace packages.
 
 Options:
   --ci     Summary-only mode; exits 1 if any package is below its threshold
@@ -138,7 +138,7 @@ cd "${BACKEND_DIR}"
 
 if [ "$CI_MODE" = true ]; then
   BACKEND_SUMMARY="$(cargo llvm-cov \
-    --package scavenger-backend \
+    --package greentrace-backend \
     --summary-only \
     --fail-under-lines 85 \
     -- --test-threads=1 2>&1)"
@@ -146,12 +146,12 @@ if [ "$CI_MODE" = true ]; then
 else
   mkdir -p "${BACKEND_COVERAGE_DIR}"
   cargo llvm-cov \
-    --package scavenger-backend \
+    --package greentrace-backend \
     --html \
     --output-dir "${BACKEND_COVERAGE_DIR}" \
     -- --test-threads=1
   BACKEND_SUMMARY="$(cargo llvm-cov \
-    --package scavenger-backend \
+    --package greentrace-backend \
     --summary-only \
     -- --test-threads=1 2>&1)"
   BACKEND_LINE_PCT="$(rust_line_pct "$BACKEND_SUMMARY")"

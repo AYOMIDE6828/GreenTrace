@@ -1,10 +1,12 @@
-# Scavngr - Stellar Recycling Platform
+# GreenTrace - Stellar Recycling Platform
 
-A decentralized recycling platform built on Stellar blockchain using Soroban smart contracts. Scavngr connects recyclers, collectors, and manufacturers in a transparent and efficient ecosystem.
+A decentralized recycling platform built on Stellar blockchain using Soroban smart contracts. GreenTrace connects recyclers, collectors, and manufacturers in a transparent and efficient ecosystem.
+
+GreenTrace uses example hostnames under greentrace.example and an example GitHub organization named YOUR-ORG. Set your own repository, DNS, container image namespace, and sender address before deploying. Set DOCS_DOMAIN in GitHub Actions for a custom docs domain, and enable private vulnerability reporting in the repository settings.
 
 ## Architecture Diagram
 
-![Scavngr System Architecture](docs/architecture-diagram.svg)
+![GreenTrace System Architecture](docs/architecture-diagram.svg)
 
 > Full-size diagram: [`docs/architecture-diagram.svg`](docs/architecture-diagram.svg)  
 > Shows all components (Frontend, Backend, Contract, Indexer, Stellar Network), participant roles, and data-flow for key operations (recycle, transfer, reward distribution).
@@ -59,7 +61,7 @@ cp frontend/.env.example frontend/.env
 | `SENDGRID_API_KEY`           | backend                    | Transactional email delivery                                    |
 | `FIREBASE_PROJECT_ID`        | backend, frontend          | Firebase project for auth                                       |
 | `STELLAR_RPC_URL`            | backend, indexer, scripts  | Soroban RPC endpoint                                            |
-| `CONTRACT_ID`                | backend, indexer, frontend | Deployed Scavngr contract ID                                    |
+| `CONTRACT_ID`                | backend, indexer, frontend | Deployed GreenTrace contract ID                                    |
 | `STELLAR_NETWORK_PASSPHRASE` | backend, indexer, scripts  | Network passphrase (testnet/mainnet)                            |
 | `SOROBAN_RPC_HOST`           | scripts, Soroban CLI       | RPC host used by CLI and setup scripts                          |
 
@@ -70,8 +72,8 @@ These steps are executed and verified by `scripts/verify-setup.sh` and
 
 ```bash
 # 1. Clone
-git clone https://github.com/<org>/scavngr.git
-cd scavngr
+git clone https://github.com/<org>/greentrace.git
+cd greentrace
 
 # 2. Install toolchains
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh

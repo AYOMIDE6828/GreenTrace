@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the changes made to implement a comprehensive Incentive data structure in the Scavenger smart contract for issue #22.
+This document summarizes the changes made to implement a comprehensive Incentive data structure in the GreenTrace smart contract for issue #22.
 
 ## Changes Made
 
@@ -477,7 +477,7 @@ Test snapshot files in `stellar-contract/test_snapshots/test/` will need to be r
 
 ## Conclusion
 
-The Incentive implementation successfully adds manufacturer incentive programs to the Scavenger smart contract while maintaining security, determinism, and storage integrity. All tests pass, and the implementation is ready for deployment with no breaking changes or regressions.
+The Incentive implementation successfully adds manufacturer incentive programs to the GreenTrace smart contract while maintaining security, determinism, and storage integrity. All tests pass, and the implementation is ready for deployment with no breaking changes or regressions.
 
 ## Documentation Links
 

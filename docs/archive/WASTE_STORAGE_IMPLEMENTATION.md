@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive Waste struct implementation with full Soroban storage support. The implementation provides deterministic serialization, safe type conversions, and complete storage compatibility for waste tracking in the Scavenger smart contract.
+This document describes the comprehensive Waste struct implementation with full Soroban storage support. The implementation provides deterministic serialization, safe type conversions, and complete storage compatibility for waste tracking in the GreenTrace smart contract.
 
 ## Data Structures
 
@@ -551,7 +551,7 @@ if !waste.update_status(new_status) {
 
 ## Conclusion
 
-The Waste storage implementation provides a robust, type-safe, and efficient solution for waste tracking in the Scavenger smart contract. It ensures deterministic serialization, maintains storage integrity, and provides comprehensive validation and error handling.
+The Waste storage implementation provides a robust, type-safe, and efficient solution for waste tracking in the GreenTrace smart contract. It ensures deterministic serialization, maintains storage integrity, and provides comprehensive validation and error handling.
 
 ## Documentation Links
 

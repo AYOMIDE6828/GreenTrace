@@ -1,4 +1,4 @@
-//! Per-endpoint cache TTL configuration for the Scavenger backend.
+//! Per-endpoint cache TTL configuration for the GreenTrace backend.
 //!
 //! Added as part of issue #908 — Add caching layer for read-heavy endpoints.
 //!

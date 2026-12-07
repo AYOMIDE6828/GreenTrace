@@ -16,7 +16,7 @@
 // (verified: no `storage_optimizer::` or `query_optimizer::` references exist
 // outside these two files' own tests). They therefore have **zero effect** on
 // the deployed contract's instruction or resource-fee costs — every ledger
-// read/write in `ScavengerContract`'s real entry points goes through the
+// read/write in `GreenTraceContract`'s real entry points goes through the
 // inline storage calls in `lib.rs`, not through here. Any bench numbers
 // collected against these modules in isolation would not reflect production
 // cost, which is why no such numbers are asserted in this change; running

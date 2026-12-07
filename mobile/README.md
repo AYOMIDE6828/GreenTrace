@@ -1,4 +1,4 @@
-# Scavenger Mobile App
+# GreenTrace Mobile App
 
 > ⚠️ **Status: Archived**
 >

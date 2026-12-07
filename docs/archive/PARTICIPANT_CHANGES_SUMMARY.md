@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the changes made to implement a comprehensive Participant data structure in the Scavenger smart contract.
+This document summarizes the changes made to implement a comprehensive Participant data structure in the GreenTrace smart contract.
 
 ## Changes Made
 
@@ -200,7 +200,7 @@ All test snapshots in `stellar-contract/test_snapshots/test/` will need to be re
 
    ```bash
    ./scripts/build-wasm.sh
-   soroban contract deploy --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm
+   soroban contract deploy --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm
    ```
 
 3. **Re-register participants:**
@@ -292,7 +292,7 @@ Consider implementing a migration function in future versions to automatically u
 
 ## Conclusion
 
-The Participant implementation successfully adds comprehensive participant management to the Scavenger smart contract while maintaining security, determinism, and storage integrity. All tests pass, and the implementation is ready for deployment.
+The Participant implementation successfully adds comprehensive participant management to the GreenTrace smart contract while maintaining security, determinism, and storage integrity. All tests pass, and the implementation is ready for deployment.
 
 ## Files Modified
 

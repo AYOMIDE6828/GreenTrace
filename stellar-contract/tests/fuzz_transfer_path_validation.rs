@@ -1,7 +1,7 @@
 use proptest::prelude::*;
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::types::ParticipantRole;
-use stellar_scavngr_contract::{Contract, ContractClient};
+use stellar_greentrace_contract::types::ParticipantRole;
+use stellar_greentrace_contract::{Contract, ContractClient};
 
 // Strategy for generating valid participant roles
 fn valid_role_strategy() -> impl Strategy<Value = i32> {

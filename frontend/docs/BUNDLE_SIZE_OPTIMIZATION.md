@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines bundle size optimization strategies for the Scavenger frontend application, including code-splitting analysis and heavy dependency management.
+This document outlines bundle size optimization strategies for the GreenTrace frontend application, including code-splitting analysis and heavy dependency management.
 
 ## Bundle Analysis
 

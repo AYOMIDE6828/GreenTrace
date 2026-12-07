@@ -13,7 +13,7 @@ import { useContractQuery } from './useContractQuery'
  * - Reads the connected wallet address from `useWallet` and the active
  *   contract configuration from `useContract`.
  * - Fetches the current `Participant` record for the connected address via
- *   the consolidated `useContractQuery` hook (which owns `ScavengerClient`
+ *   the consolidated `useContractQuery` hook (which owns `GreenTraceClient`
  *   construction and network wiring).
  * - The query is disabled when no wallet address is connected and does not
  *   retry on failure.

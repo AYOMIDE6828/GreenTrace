@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { getNetworkPassphrase } from '@/lib/stellar'
 import { cacheKeys } from '@/lib/cacheKeys'
 
 function useClient() {
   const { config } = useContract()
-  return new ScavengerClient({
+  return new GreenTraceClient({
     contractId: config.contractId,
     rpcUrl: config.rpcUrl,
     networkPassphrase: getNetworkPassphrase(config.network)

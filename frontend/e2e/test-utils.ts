@@ -21,10 +21,10 @@ import { expect } from '@playwright/test'
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 /** Deterministic Stellar address used in all E2E tests. */
-export const TEST_WALLET_ADDRESS = 'GTEST7SCAVNGR000000000000000000000000000000000000000000001'
+export const TEST_WALLET_ADDRESS = 'GTEST7GREENTRACE000000000000000000000000000000000000000000001'
 
 /** Deterministic contract ID used in all E2E tests. */
-export const TEST_CONTRACT_ID = 'CSCAVNGR0000000000000000000000000000000000000000000000001'
+export const TEST_CONTRACT_ID = 'CGREENTRACE0000000000000000000000000000000000000000000000001'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

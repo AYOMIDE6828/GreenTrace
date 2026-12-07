@@ -1,7 +1,7 @@
 {
-    "name": "@scavngr/types",
+    "name": "@greentrace/types",
     "version": "1.0.0",
-    "description": "Shared TypeScript types for the Scavngr ecosystem",
+    "description": "Shared TypeScript types for the GreenTrace ecosystem",
     "main": "dist/index.js",
     "module": "dist/index.mjs",
     "types": "dist/index.d.ts",
@@ -24,7 +24,7 @@
     "keywords": [
         "typescript",
         "types",
-        "scavngr",
+        "greentrace",
         "stellar",
         "recycling"
     ],

@@ -266,7 +266,7 @@ impl AppContainer {
 
         let email_service: Arc<dyn EmailService> = Arc::new(SendGridEmailService::new(
             std::env::var("SENDGRID_API_KEY").unwrap_or_default(),
-            std::env::var("FROM_EMAIL").unwrap_or_else(|_| "noreply@scavenger.io".to_string()),
+            std::env::var("FROM_EMAIL").unwrap_or_else(|_| "noreply@greentrace.example".to_string()),
         ));
 
         let notification_service: Arc<dyn NotificationService> = Arc::new(FirebaseNotificationService::new(

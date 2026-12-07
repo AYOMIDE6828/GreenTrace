@@ -1,5 +1,5 @@
 // lib.rs — re-exports all modules so integration tests in tests/ can use
-// `crate::` (or `scavenger_backend::`) paths.
+// `crate::` (or `greentrace_backend::`) paths.
 //
 // Backwards-compatibility note (issue #1697):
 //   The route handlers have been split into controller/service/repository

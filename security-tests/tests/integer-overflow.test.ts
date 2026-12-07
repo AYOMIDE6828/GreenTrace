@@ -7,7 +7,7 @@ const API_URL = process.env.API_URL || 'http://localhost:3000/api'
  * Integer Overflow / Underflow Security Tests
  *
  * These tests target arithmetic overflow and underflow vulnerabilities in the
- * Scavenger platform. The Soroban smart contract uses u128, u64, and i128
+ * GreenTrace platform. The Soroban smart contract uses u128, u64, and i128
  * types with checked arithmetic (checked_add, checked_sub). These tests verify
  * that the API layer properly validates numeric boundaries and rejects values
  * that could cause overflows in the contract or in JavaScript's number handling.

@@ -1,4 +1,4 @@
-use scavenger_backend::services::{
+use greentrace_backend::services::{
     ArchivalService, ArchiveQuery, ArchiveStatus, FileSystemArchivalStorage, RetentionPolicy, StorageTier,
 };
 use std::sync::Arc;

@@ -1,6 +1,6 @@
 # Component Implementation Guide
 
-This document describes the implementation of key UI components in the Scavngr frontend.
+This document describes the implementation of key UI components in the GreenTrace frontend.
 
 ## WasteCard Component
 

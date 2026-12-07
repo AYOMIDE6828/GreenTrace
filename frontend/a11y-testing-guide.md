@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide covers automated and manual accessibility testing for the Scavenger platform to ensure WCAG 2.1 AA compliance.
+This guide covers automated and manual accessibility testing for the GreenTrace platform to ensure WCAG 2.1 AA compliance.
 
 ## Automated Testing
 

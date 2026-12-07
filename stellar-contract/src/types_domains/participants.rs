@@ -1,6 +1,6 @@
 use super::*;
 
-/// Represents the role of a participant in the Scavenger ecosystem
+/// Represents the role of a participant in the GreenTrace ecosystem
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ParticipantRole {

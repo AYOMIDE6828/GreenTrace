@@ -1,6 +1,6 @@
-# Scavngr E2E Test Suite
+# GreenTrace E2E Test Suite
 
-End-to-end tests for the Scavngr frontend, running with [Playwright](https://playwright.dev/).
+End-to-end tests for the GreenTrace frontend, running with [Playwright](https://playwright.dev/).
 
 ## ⭐ Canonical Smoke Test
 

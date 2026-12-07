@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/lib/contract'
+import { GreenTraceClient } from '@/lib/contract'
 import { Role, Participant } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -39,7 +39,7 @@ export function useRegisterParticipant(): UseRegisterParticipantResult {
 
   const mutation = useMutation<Participant, Error, RegisterParticipantParams>({
     mutationFn: ({ address, role, name, lat = 0, lon = 0 }) => {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

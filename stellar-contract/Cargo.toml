@@ -1,9 +1,9 @@
 [package]
-name = "stellar-scavngr-contract"
+name = "stellar-greentrace-contract"
 version = "0.1.0"
 edition = "2021"
-authors = ["Scavngr Team"]
-description = "Stellar Soroban smart contract for the Scavngr recycling platform"
+authors = ["GreenTrace Team"]
+description = "Stellar Soroban smart contract for the GreenTrace recycling platform"
 license = "MIT"
 
 # Inherit workspace-wide lint configuration (issue #1308).

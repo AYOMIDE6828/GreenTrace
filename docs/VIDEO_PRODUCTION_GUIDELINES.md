@@ -1,6 +1,6 @@
 # Video Production Guidelines
 
-Standards for creating Scavngr platform tutorial videos.
+Standards for creating GreenTrace platform tutorial videos.
 
 ## Recording Setup
 
@@ -33,7 +33,7 @@ Each video must follow this structure:
 
 ## Visual Standards
 
-- Use the production app at https://app.scavngr.io for all recordings
+- Use the production app at https://app.greentrace.example for all recordings
 - Testnet wallet with pre-funded test accounts (see `demo/demo-accounts.json.example`)
 - Highlight clicks using a screen annotation tool (e.g., Epic Pen)
 - Blur or crop out any personal wallet addresses

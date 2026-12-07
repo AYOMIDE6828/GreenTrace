@@ -1,4 +1,4 @@
-import type { ScavengerClient } from '@/api/client'
+import type { GreenTraceClient } from '@/api/client'
 
 import type { TransferFormData } from './types'
 
@@ -7,7 +7,7 @@ import type { TransferFormData } from './types'
  * touches React, so the submission flow can be unit-tested with a mocked client.
  */
 
-export type TransferClient = Pick<ScavengerClient, 'transferWaste'>
+export type TransferClient = Pick<GreenTraceClient, 'transferWaste'>
 
 export interface SubmitTransferParams {
   wasteId: bigint

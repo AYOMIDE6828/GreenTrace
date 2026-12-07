@@ -2,7 +2,7 @@
 
 ## Overview
 
-Accessibility testing ensures the Scavenger platform is usable by everyone, including people with disabilities. We follow WCAG 2.1 Level AA standards.
+Accessibility testing ensures the GreenTrace platform is usable by everyone, including people with disabilities. We follow WCAG 2.1 Level AA standards.
 
 ## Testing Framework
 

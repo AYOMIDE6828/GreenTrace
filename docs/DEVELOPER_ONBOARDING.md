@@ -1,6 +1,6 @@
 # Developer Onboarding Guide
 
-Welcome to the Scavngr codebase. This guide gets you from zero to a running local environment and your first pull request.
+Welcome to the GreenTrace codebase. This guide gets you from zero to a running local environment and your first pull request.
 
 > **This is the canonical setup guide.** Setup steps for the contract, indexer,
 > frontend, backend, and mobile app all live here. Component READMEs cover what is
@@ -39,10 +39,10 @@ Follow that guide for prerequisites, environment files, Docker, and per-service 
 ## Project Structure Overview
 
 ```
-Scavenger/
+GreenTrace/
 ├── stellar-contract/          # Soroban smart contract (Rust)
 │   ├── src/
-│   │   ├── lib.rs             # ScavengerContract — all public functions
+│   │   ├── lib.rs             # GreenTraceContract — all public functions
 │   │   ├── types.rs           # Waste, Participant, Incentive, etc.
 │   │   ├── errors.rs          # Error enum
 │   │   ├── events.rs          # Event emitters
@@ -238,13 +238,13 @@ cargo test test_register_participant_success
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::ScavengerContractClient;
+use stellar_greentrace_contract::GreenTraceContractClient;
 
-fn setup() -> (Env, Address, ScavengerContractClient<'static>) {
+fn setup() -> (Env, Address, GreenTraceContractClient<'static>) {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register_contract(None, stellar_scavngr_contract::ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, admin, client)
@@ -443,12 +443,12 @@ git diff stellar-contract/test_snapshots/
 
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
-alias scav-deploy='soroban contract deploy \
-  --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+alias greentrace-deploy='soroban contract deploy \
+  --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source local-deployer \
   --network standalone'
 
-alias scav-metrics='soroban contract invoke \
+alias greentrace-metrics='soroban contract invoke \
   --id "$CONTRACT_ID" \
   --source local-deployer \
   --network standalone \

@@ -1,6 +1,6 @@
-# Scavngr Interactive Demo Script
+# GreenTrace Interactive Demo Script
 
-This guide provides a step-by-step walkthrough for demonstrating the Scavngr platform's key features.
+This guide provides a step-by-step walkthrough for demonstrating the GreenTrace platform's key features.
 
 ## Prerequisites
 

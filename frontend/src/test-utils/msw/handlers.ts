@@ -2,7 +2,7 @@
  * MSW request handlers for frontend API tests.
  *
  * These handlers mirror the actual backend API response shapes used by the
- * Scavngr frontend. The ApiClient (src/api/httpClient.ts) makes REST calls
+ * GreenTrace frontend. The ApiClient (src/api/httpClient.ts) makes REST calls
  * to these endpoints; MSW intercepts them during tests.
  *
  * ## Two-layer mocking strategy (#1546)
@@ -10,11 +10,11 @@
  * | Layer | Transport | Mock mechanism |
  * |-------|-----------|----------------|
  * | Backend REST API (`/api/*`) | HTTP fetch | MSW handlers here |
- * | Soroban contract RPC (ScavengerClient) | Soroban JSON-RPC over XDR | vi.mock('@/api/client') using `createMockClient()` from `src/test-utils/mockScavengerClient.ts` |
+ * | Soroban contract RPC (GreenTraceClient) | Soroban JSON-RPC over XDR | vi.mock('@/api/client') using `createMockClient()` from `src/test-utils/mockGreenTraceClient.ts` |
  *
  * MSW cannot intercept Soroban RPC calls because they carry binary XDR and
  * require simulation/polling semantics that go beyond standard HTTP.  For
- * ScavengerClient-based tests use the centralized factory instead.
+ * GreenTraceClient-based tests use the centralized factory instead.
  *
  * To add a REST handler:
  *   1. Inspect the backend endpoint response shape

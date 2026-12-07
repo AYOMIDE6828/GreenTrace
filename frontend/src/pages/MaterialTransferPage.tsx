@@ -118,7 +118,7 @@ function useParticipantWastes() {
     queryKey: cacheKeys.participantWastes(address),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -141,7 +141,7 @@ function useWasteTransferHistory(wasteId: bigint | null) {
     queryKey: cacheKeys.wasteTransferHistory(wasteId?.toString()),
     queryFn: async () => {
       if (wasteId === null) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -161,7 +161,7 @@ function useTransferWaste() {
   return useMutation({
     mutationFn: async ({ wasteId, to, note }: { wasteId: bigint; to: string; note: string }) => {
       if (!address) throw new Error('No wallet connected.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

@@ -1,6 +1,6 @@
 # Design Patterns
 
-Recurring patterns used across the Scavngr frontend. Follow these conventions when building new features.
+Recurring patterns used across the GreenTrace frontend. Follow these conventions when building new features.
 
 ---
 

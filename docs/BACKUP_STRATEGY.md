@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger uses automated daily backups with verification to protect against data loss. Backups are encrypted, stored in S3, and tested weekly via full restore.
+GreenTrace uses automated daily backups with verification to protect against data loss. Backups are encrypted, stored in S3, and tested weekly via full restore.
 
 ## Backup Schedule
 
@@ -15,7 +15,7 @@ Scavenger uses automated daily backups with verification to protect against data
 
 ## Backup Storage
 
-- **Bucket**: `scavenger-backups-<env>-<account_id>` (S3)
+- **Bucket**: `greentrace-backups-<env>-<account_id>` (S3)
 - **Encryption**: AES-256 server-side encryption
 - **Versioning**: Enabled
 - **Public access**: Blocked
@@ -32,11 +32,11 @@ Scavenger uses automated daily backups with verification to protect against data
 
 ```bash
 # Download latest backup
-LATEST=$(aws s3 ls s3://scavenger-backups-prod/database/ --recursive | sort | tail -n1 | awk '{print $4}')
-aws s3 cp "s3://scavenger-backups-prod/$LATEST" /tmp/restore.sql.gz
+LATEST=$(aws s3 ls s3://greentrace-backups-prod/database/ --recursive | sort | tail -n1 | awk '{print $4}')
+aws s3 cp "s3://greentrace-backups-prod/$LATEST" /tmp/restore.sql.gz
 
 # Restore to target database
-gunzip -c /tmp/restore.sql.gz | psql -h "$DB_HOST" -U postgres -d scavenger
+gunzip -c /tmp/restore.sql.gz | psql -h "$DB_HOST" -U postgres -d greentrace
 ```
 
 ### Point-in-time recovery (RDS)
@@ -52,21 +52,21 @@ aws rds restore-db-instance-to-point-in-time \
 
 ```bash
 # List available backups
-aws s3 ls s3://scavenger-backups-prod/database/ --recursive
+aws s3 ls s3://greentrace-backups-prod/database/ --recursive
 
 # Pick a timestamp and restore
-aws s3 cp "s3://scavenger-backups-prod/database/20260115_020000/db_backup_20260115_020000.sql.gz" /tmp/restore.sql.gz
-gunzip -c /tmp/restore.sql.gz | psql -h "$DB_HOST" -U postgres -d scavenger
+aws s3 cp "s3://greentrace-backups-prod/database/20260115_020000/db_backup_20260115_020000.sql.gz" /tmp/restore.sql.gz
+gunzip -c /tmp/restore.sql.gz | psql -h "$DB_HOST" -U postgres -d greentrace
 ```
 
 ## Backup Monitoring
 
 CloudWatch alarms trigger if:
 
-- No successful backup in 24 hours (`scavenger-backup-failure-<env>`)
-- Backup verification failed (`scavenger-backup-verify-failure-<env>`)
+- No successful backup in 24 hours (`greentrace-backup-failure-<env>`)
+- Backup verification failed (`greentrace-backup-verify-failure-<env>`)
 
-The `scavenger-backups-<env>` CloudWatch dashboard shows backup success rate and alarm status.
+The `greentrace-backups-<env>` CloudWatch dashboard shows backup success rate and alarm status.
 
 ## Terraform
 

@@ -1,5 +1,5 @@
 /**
- * Scavngr Design Tokens
+ * GreenTrace Design Tokens
  * Single source of truth for all design decisions.
  * Consumed by Tailwind config, CSS custom properties, and token exports.
  */

@@ -9,8 +9,8 @@ proptest! {
         lon in -180.0f64..=180.0f64,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let participant = Address::generate(&env);
@@ -37,8 +37,8 @@ proptest! {
         lon in -180i32..=180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let participant = Address::generate(&env);
@@ -61,8 +61,8 @@ proptest! {
     #[test]
     fn fuzz_participant_registration_all_roles(role in 0i32..=2i32) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let participant = Address::generate(&env);

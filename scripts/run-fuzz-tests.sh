@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the full fuzzing test suite for the Scavenger smart contract.
+# Run the full fuzzing test suite for the GreenTrace smart contract.
 #
 # Usage: ./scripts/run-fuzz-tests.sh [--help]
 
@@ -23,15 +23,15 @@ echo "================================================"
 
 echo ""
 echo "[1/3] Running comprehensive fuzzing suite..."
-PROPTEST_CASES=$CASES cargo test --package stellar-scavngr-contract --test fuzz_comprehensive -- --nocapture 2>&1 | tee /tmp/fuzz_results.log
+PROPTEST_CASES=$CASES cargo test --package stellar-greentrace-contract --test fuzz_comprehensive -- --nocapture 2>&1 | tee /tmp/fuzz_results.log
 
 echo ""
 echo "[2/3] Running regression tests..."
-cargo test --package stellar-scavngr-contract --test fuzz_regression -- --nocapture 2>&1 | tee -a /tmp/fuzz_results.log
+cargo test --package stellar-greentrace-contract --test fuzz_regression -- --nocapture 2>&1 | tee -a /tmp/fuzz_results.log
 
 echo ""
 echo "[3/3] Running existing fuzz tests..."
-PROPTEST_CASES=$CASES cargo test --package stellar-scavngr-contract fuzz_ -- --nocapture 2>&1 | tee -a /tmp/fuzz_results.log
+PROPTEST_CASES=$CASES cargo test --package stellar-greentrace-contract fuzz_ -- --nocapture 2>&1 | tee -a /tmp/fuzz_results.log
 
 echo ""
 echo "================================================"

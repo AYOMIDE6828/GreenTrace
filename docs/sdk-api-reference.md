@@ -1,7 +1,7 @@
-# Scavenger SDK — API Reference
+# GreenTrace SDK — API Reference
 
-> Package: `@scavngr/sdk`  
-> Source: [`packages/scavenger-sdk`](../packages/scavenger-sdk)  
+> Package: `@greentrace/sdk`\
+> Source: [`packages/greentrace-sdk`](../packages/greentrace-sdk)\
 > Intended audience: **third-party integrators**
 
 ---
@@ -10,7 +10,7 @@
 
 - [Installation](#installation)
 - [Quick Start](#quick-start)
-- [ScavengerClient](#scavengerclient)
+- [GreenTraceClient](#greentraceclient)
   - [Constructor](#constructor)
   - [setSigningStrategy](#setsigningstrategy)
 - [Participants](#participants)
@@ -28,7 +28,7 @@
 ## Installation
 
 ```bash
-npm install @scavngr/sdk @stellar/stellar-sdk
+npm install @greentrace/sdk @stellar/stellar-sdk
 # peer dependency for browser wallet support (optional)
 npm install @stellar/freighter-api
 ```
@@ -38,9 +38,9 @@ npm install @stellar/freighter-api
 ## Quick Start
 
 ```ts
-import { ScavengerClient, Network, resolveNetwork, WasteType } from '@scavngr/sdk'
+import { GreenTraceClient, Network, resolveNetwork, WasteType } from '@greentrace/sdk'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   ...resolveNetwork(Network.Testnet),
   contractId: 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZLKE...'
 })
@@ -52,14 +52,14 @@ console.log(`Total wastes submitted: ${metrics.total_wastes_count}`)
 
 ---
 
-## ScavengerClient
+## GreenTraceClient
 
 The primary entry point for all contract interactions.
 
 ### Constructor
 
 ```ts
-new ScavengerClient(options: ClientOptions)
+new GreenTraceClient(options: ClientOptions)
 ```
 
 | Option              | Type     | Required | Description                                          |
@@ -71,9 +71,9 @@ new ScavengerClient(options: ClientOptions)
 | `pollIntervalMs`    | `number` | —        | Polling interval in ms (default: `1500`)             |
 
 ```ts
-import { ScavengerClient } from '@scavngr/sdk'
+import { GreenTraceClient } from '@greentrace/sdk'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: 'https://soroban-testnet.stellar.org',
   networkPassphrase: 'Test SDF Network ; September 2025',
   contractId: 'CC...'
@@ -108,7 +108,7 @@ registerParticipant(
 ```
 
 ```ts
-import { Role } from '@scavngr/sdk'
+import { Role } from '@greentrace/sdk'
 
 const participant = await client.registerParticipant(
   'GABC...1234',
@@ -172,7 +172,7 @@ submitMaterial(
 ```
 
 ```ts
-import { WasteType } from '@scavngr/sdk'
+import { WasteType } from '@greentrace/sdk'
 
 const material = await client.submitMaterial(
   'GABC...1234',
@@ -325,7 +325,7 @@ import {
   getAvailableNetworks,
   getNetworkLabel,
   Network
-} from '@scavngr/sdk'
+} from '@greentrace/sdk'
 
 // Resolve a preset into { rpcUrl, networkPassphrase }
 const config = resolveNetwork(Network.Testnet)
@@ -358,7 +358,7 @@ Mutating calls (state-changing methods) require a signing strategy.
 ### FreighterSigningStrategy (browser)
 
 ```ts
-import { FreighterSigningStrategy } from '@scavngr/sdk'
+import { FreighterSigningStrategy } from '@greentrace/sdk'
 
 client.setSigningStrategy(new FreighterSigningStrategy())
 ```
@@ -368,7 +368,7 @@ Requires the [Freighter](https://www.freighter.app/) browser extension. Throws `
 ### SecretKeySigningStrategy (server/Node.js)
 
 ```ts
-import { SecretKeySigningStrategy } from '@scavngr/sdk'
+import { SecretKeySigningStrategy } from '@greentrace/sdk'
 
 client.setSigningStrategy(new SecretKeySigningStrategy('SDEMO...SECRETKEY'))
 ```
@@ -380,7 +380,7 @@ client.setSigningStrategy(new SecretKeySigningStrategy('SDEMO...SECRETKEY'))
 Implement the `SigningStrategy` interface:
 
 ```ts
-import type { SigningStrategy } from '@scavngr/sdk'
+import type { SigningStrategy } from '@greentrace/sdk'
 
 class MyWallet implements SigningStrategy {
   name = 'MyWallet'
@@ -411,7 +411,7 @@ import {
   SigningError,
   NetworkError,
   TimeoutError
-} from '@scavngr/sdk'
+} from '@greentrace/sdk'
 
 try {
   await client.submitMaterial(/* … */)
@@ -434,11 +434,11 @@ try {
 
 ## TypeScript Types
 
-All public types are exported from `@scavngr/sdk`:
+All public types are exported from `@greentrace/sdk`:
 
 | Type                | Description                                               |
 | :------------------ | :-------------------------------------------------------- |
-| `ClientOptions`     | Constructor options for `ScavengerClient`                 |
+| `ClientOptions`     | Constructor options for `GreenTraceClient`                 |
 | `Participant`       | Registered participant (address, role, name, coordinates) |
 | `Incentive`         | Active incentive program                                  |
 | `Material`          | Submitted waste material before confirmation              |

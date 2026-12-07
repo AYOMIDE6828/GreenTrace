@@ -1,12 +1,12 @@
 # Blue-Green Deployment Strategy
 
-Scavenger uses blue-green deployment for zero-downtime updates with automatic rollback on failure.
+GreenTrace uses blue-green deployment for zero-downtime updates with automatic rollback on failure.
 
 ## Architecture
 
 - **Blue**: Current production deployment (active)
 - **Green**: New deployment (standby)
-- **Service**: `scavenger` LoadBalancer switching between blue and green via `slot` label selector
+- **Service**: `greentrace` LoadBalancer switching between blue and green via `slot` label selector
 - **Manifests**: `k8s/blue-green-deployment.yaml`
 
 ## Scripts
@@ -32,14 +32,14 @@ Scavenger uses blue-green deployment for zero-downtime updates with automatic ro
 ### Manual Deployment
 
 ```bash
-./scripts/blue-green-deploy.sh scavenger:v1.2.3
+./scripts/blue-green-deploy.sh greentrace:v1.2.3
 ```
 
 ### Environment Variables
 
 | Variable           | Default                   | Description                                 |
 | ------------------ | ------------------------- | ------------------------------------------- |
-| `NAMESPACE`        | `scavenger-prod`          | Target namespace                            |
+| `NAMESPACE`        | `greentrace-prod`          | Target namespace                            |
 | `SMOKE_TEST_URL`   | `http://localhost/health` | URL for smoke tests                         |
 | `MONITOR_DURATION` | `120`                     | Seconds to monitor after traffic switch     |
 | `ERROR_THRESHOLD`  | `10`                      | Max errors in tail-100 logs before rollback |
@@ -61,12 +61,12 @@ The deploy script traps errors via `trap rollback ERR`. Rollback is triggered wh
 
 ```bash
 # Switch traffic back to blue
-kubectl patch service scavenger \
-  -n scavenger-prod \
+kubectl patch service greentrace \
+  -n greentrace-prod \
   -p '{"spec":{"selector":{"slot":"blue"}}}'
 
 # Restore blue replica count
-kubectl scale deployment scavenger-blue --replicas=3 -n scavenger-prod
+kubectl scale deployment greentrace-blue --replicas=3 -n greentrace-prod
 ```
 
 ## Deployment Monitoring
@@ -82,28 +82,28 @@ kubectl scale deployment scavenger-blue --replicas=3 -n scavenger-prod
 
 ```bash
 # Monitor green slot for 3 minutes
-NAMESPACE=scavenger-prod DURATION=180 ./scripts/monitor-deployment.sh green
+NAMESPACE=greentrace-prod DURATION=180 ./scripts/monitor-deployment.sh green
 ```
 
 ### After Deployment
 
 ```bash
 # Check rollout status
-kubectl rollout status deployment/scavenger-green -n scavenger-prod
+kubectl rollout status deployment/greentrace-green -n greentrace-prod
 
 # Tail live logs
-kubectl logs -f -l app=scavenger,slot=green -n scavenger-prod
+kubectl logs -f -l app=greentrace,slot=green -n greentrace-prod
 
 # Check active slot
-kubectl get service scavenger -n scavenger-prod \
+kubectl get service greentrace -n greentrace-prod \
   -o jsonpath='{.spec.selector.slot}'
 ```
 
 ## HPA Behavior During Blue-Green
 
-The `scavenger-hpa` targets `scavenger-blue` by default. After a successful deployment where green becomes active, update the HPA target:
+The `greentrace-hpa` targets `greentrace-blue` by default. After a successful deployment where green becomes active, update the HPA target:
 
 ```bash
-kubectl patch hpa scavenger-hpa -n scavenger-prod \
-  -p '{"spec":{"scaleTargetRef":{"name":"scavenger-green"}}}'
+kubectl patch hpa greentrace-hpa -n greentrace-prod \
+  -p '{"spec":{"scaleTargetRef":{"name":"greentrace-green"}}}'
 ```

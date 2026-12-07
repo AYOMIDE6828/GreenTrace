@@ -1,6 +1,6 @@
 # Integration Tests
 
-Comprehensive integration tests for the Scavenger platform covering all system components.
+Comprehensive integration tests for the GreenTrace platform covering all system components.
 
 ## Overview
 
@@ -75,13 +75,13 @@ Create a `.env` in this directory pointing at your running environment:
 ```env
 API_URL=http://localhost:3000/api
 CONTRACT_ID=your-contract-id
-DATABASE_URL=postgresql://user:password@localhost:5432/scavenger
+DATABASE_URL=postgresql://user:password@localhost:5432/greentrace
 STELLAR_NETWORK=testnet
 ```
 
 Set `CONTRACT_ID` to the contract you deployed during setup. If you brought the stack
 up with `docker compose`, `DATABASE_URL` is
-`postgresql://scavngr:scavngr_dev@localhost:5432/scavngr`.
+`postgresql://greentrace:greentrace_dev@localhost:5432/greentrace`.
 
 ## Running Tests
 

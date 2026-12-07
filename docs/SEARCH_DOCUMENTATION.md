@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the advanced search indexing system implemented for the Scavenger backend using Elasticsearch. The system provides full-text search, filtering, faceted search, and aggregation capabilities.
+This document describes the advanced search indexing system implemented for the GreenTrace backend using Elasticsearch. The system provides full-text search, filtering, faceted search, and aggregation capabilities.
 
 ## Architecture
 
@@ -158,7 +158,7 @@ curl "http://localhost:8080/api/v1/search/suggest?q=haz"
 ### Basic Text Search
 
 ```rust
-use scavenger_backend::search::SearchQueryBuilder;
+use greentrace_backend::search::SearchQueryBuilder;
 
 let query = SearchQueryBuilder::new()
     .match_query("title", "hazardous waste")
@@ -183,7 +183,7 @@ let query = SearchQueryBuilder::new()
 ### Advanced Boolean Query
 
 ```rust
-use scavenger_backend::search::query_builder::QueryType;
+use greentrace_backend::search::query_builder::QueryType;
 use serde_json::json;
 
 let must_queries = vec![
@@ -210,7 +210,7 @@ let query = SearchQueryBuilder::new()
 ### Filtering and Faceting
 
 ```rust
-use scavenger_backend::search::{SearchFilter, Facet, FacetType};
+use greentrace_backend::search::{SearchFilter, Facet, FacetType};
 
 // Create filters
 let filters = vec![
@@ -238,7 +238,7 @@ let facets = vec![
 ### Bulk Indexing
 
 ```rust
-use scavenger_backend::search::IndexingPipeline;
+use greentrace_backend::search::IndexingPipeline;
 use std::sync::Arc;
 
 let pipeline = IndexingPipeline::new(
@@ -263,7 +263,7 @@ println!("Indexed {} documents, {} errors", result.success_count, result.error_c
 ### Waste Documents
 
 ```rust
-use scavenger_backend::search::{IndexMapping, field_builders};
+use greentrace_backend::search::{IndexMapping, field_builders};
 
 let mapping = IndexMapping::new()
     .add_field("title".to_string(), field_builders::text_with_keyword())
@@ -302,7 +302,7 @@ let mapping = IndexMapping::new()
 The search system provides comprehensive error handling:
 
 ```rust
-use scavenger_backend::search::IndexingError;
+use greentrace_backend::search::IndexingError;
 
 match pipeline.index_document("doc-1", &document).await {
     Ok(_) => println!("Document indexed successfully"),

@@ -9,7 +9,7 @@
 
 ## Context
 
-As the Scavenger platform expanded beyond single-network Stellar Soroban deployments to support multi-network settlements (Stellar, Ethereum, Polygon, Arbitrum) and automated smart contract migrations, critical architectural boundaries needed to be defined:
+As the GreenTrace platform expanded beyond single-network Stellar Soroban deployments to support multi-network settlements (Stellar, Ethereum, Polygon, Arbitrum) and automated smart contract migrations, critical architectural boundaries needed to be defined:
 
 1. **Multichain Service Placement**: Should multichain coordination, cross-chain messaging, and network configuration abstraction live in the **Indexer** (`indexer/`) or the **Backend** (`backend/src/services/multichain.rs`)?
 2. **Contract Upgrade & Migration Strategy**: How should smart contract code upgrades and storage layout transformations be orchestrated, validated, and safely rolled back when anomalies occur?

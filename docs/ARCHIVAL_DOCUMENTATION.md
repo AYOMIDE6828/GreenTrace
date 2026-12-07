@@ -309,7 +309,7 @@ GET /api/v1/archival/jobs/{job_id}
 ### Basic Archival Workflow
 
 ```rust
-use scavenger_backend::services::{
+use greentrace_backend::services::{
     ArchivalService, RetentionPolicy, StorageTier,
     FileSystemArchivalStorage,
 };
@@ -356,7 +356,7 @@ let archives = service.query_archives(query)?;
 ### Automated Archival Job
 
 ```rust
-use scavenger_backend::services::{ArchiveJob, ArchiveStatus};
+use greentrace_backend::services::{ArchiveJob, ArchiveStatus};
 use chrono::Utc;
 
 // Create archive job
@@ -398,18 +398,18 @@ service.update_job(&job_id, job)?;
 For development and small deployments:
 
 ```rust
-use scavenger_backend::services::FileSystemArchivalStorage;
+use greentrace_backend::services::FileSystemArchivalStorage;
 use std::path::PathBuf;
 
 let storage = FileSystemArchivalStorage::new(
-    PathBuf::from("/var/scavenger/archives")
+    PathBuf::from("/var/greentrace/archives")
 );
 ```
 
 Directory structure:
 
 ```
-/var/scavenger/archives/
+/var/greentrace/archives/
 ├── wastes/
 │   ├── 2024/
 │   │   ├── 01/
@@ -424,7 +424,7 @@ Directory structure:
 For production with AWS:
 
 ```rust
-use scavenger_backend::services::S3ArchivalStorage;
+use greentrace_backend::services::S3ArchivalStorage;
 
 let storage = S3ArchivalStorage::new(
     "my-archive-bucket".to_string(),
@@ -445,7 +445,7 @@ S3 benefits:
 
 ```bash
 # Archival storage path (for file system)
-ARCHIVAL_STORAGE_PATH=/var/scavenger/archives
+ARCHIVAL_STORAGE_PATH=/var/greentrace/archives
 
 # Or for S3
 ARCHIVAL_S3_BUCKET=my-archive-bucket

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the implementation of Soroban storage traits for the `Participant` struct in the Stellar Scavenger smart contract.
+This document describes the implementation of Soroban storage traits for the `Participant` struct in the Stellar GreenTrace smart contract.
 
 ## Implementation Details
 

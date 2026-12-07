@@ -118,12 +118,12 @@ impl ExportService {
         use printpdf::*;
         use std::io::BufWriter;
 
-        let (document, page1, layer1) = PdfDocument::new("Scavenger Export", Mm(210.0), Mm(297.0), "Layer 1");
+        let (document, page1, layer1) = PdfDocument::new("GreenTrace Export", Mm(210.0), Mm(297.0), "Layer 1");
         let font = document.add_builtin_font(BuiltinFont::Helvetica)?;
         let current_layer = document.get_page(page1).get_layer(layer1);
 
         let mut y_pos = 280.0;
-        current_layer.use_text("Scavenger Data Export", 24.0, Mm(10.0), Mm(y_pos), &font);
+        current_layer.use_text("GreenTrace Data Export", 24.0, Mm(10.0), Mm(y_pos), &font);
         y_pos -= 10.0;
 
         for item in data {

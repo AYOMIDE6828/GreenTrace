@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, vec, Address, Env, Vec};
-use stellar_scavngr_contract::{
-    MaterialComposition, ParticipantRole, ProcessingStatus, ScavengerContract, ScavengerContractClient, WasteType,
+use stellar_greentrace_contract::{
+    MaterialComposition, ParticipantRole, ProcessingStatus, GreenTraceContract, GreenTraceContractClient, WasteType,
 };
 
-fn setup_contract(env: &Env) -> (ScavengerContractClient, Address, Address, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup_contract(env: &Env) -> (GreenTraceContractClient, Address, Address, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
 
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
@@ -34,7 +34,7 @@ fn setup_contract(env: &Env) -> (ScavengerContractClient, Address, Address, Addr
     (client, admin, recycler, collector)
 }
 
-fn submit_waste(client: &ScavengerContractClient, recycler: &Address, waste_type: WasteType, weight: u128) -> u128 {
+fn submit_waste(client: &GreenTraceContractClient, recycler: &Address, waste_type: WasteType, weight: u128) -> u128 {
     client.recycle_waste(&waste_type, &weight, recycler, &1_000_000, &2_000_000)
 }
 

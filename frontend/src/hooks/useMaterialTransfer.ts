@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import type { Waste, WasteTransfer } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
@@ -10,7 +10,7 @@ import { networkConfig } from '@/lib/stellar'
 function useClient() {
   const { config } = useContract()
   return () =>
-    new ScavengerClient({
+    new GreenTraceClient({
       rpcUrl: config.rpcUrl,
       networkPassphrase: networkConfig.networkPassphrase,
       contractId: config.contractId

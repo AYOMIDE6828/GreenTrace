@@ -1,7 +1,7 @@
 {
-    "name": "scavngr-indexer",
+    "name": "greentrace-indexer",
     "version": "1.0.0",
-    "description": "Stellar contract event indexer for Scavngr",
+    "description": "Stellar contract event indexer for GreenTrace",
     "main": "dist/index.js",
     "scripts": {
         "build": "tsc",
@@ -16,7 +16,7 @@
         "test:watch": "jest --watch"
     },
     "dependencies": {
-        "@scavngr/types": "workspace:*",
+        "@greentrace/types": "workspace:*",
         "@stellar/stellar-sdk": "13.1.0",
         "pg": "8.13.3",
         "dotenv": "16.4.7",

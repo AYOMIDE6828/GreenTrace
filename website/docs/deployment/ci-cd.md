@@ -13,7 +13,7 @@ The documentation website is automatically built and deployed via GitHub Actions
 | Environment | Trigger           | URL                         |
 | ----------- | ----------------- | --------------------------- |
 | Preview     | PR opened/updated | PR comment with preview URL |
-| Production  | Push to `main`    | https://docs.scavngr.io     |
+| Production  | Push to `main`    | https://docs.greentrace.example     |
 
 ## Pipeline Steps
 

@@ -8,7 +8,7 @@ Owner: @on-call-team
 
 ## Prerequisites
 
-- `kubectl` with access to the `scavenger-backend` namespace
+- `kubectl` with access to the `greentrace-backend` namespace
 - `aws` CLI with ECS/ECR access
 - Docker logged in to the ECR registry
 - `stellar` CLI for contract deployments
@@ -26,27 +26,27 @@ Owner: @on-call-team
 # 1. Confirm the new image exists in ECR
 IMAGE_TAG="<commit-sha>"
 aws ecr describe-images \
-  --repository-name scavenger-backend \
+  --repository-name greentrace-backend \
   --image-ids imageTag="$IMAGE_TAG" \
   --region us-east-1
 
 # 2. Update the deployment image
-kubectl set image deployment/scavenger-backend \
-  backend=<account-id>.dkr.ecr.us-east-1.amazonaws.com/scavenger-backend:"$IMAGE_TAG" \
-  -n scavenger-backend
+kubectl set image deployment/greentrace-backend \
+  backend=<account-id>.dkr.ecr.us-east-1.amazonaws.com/greentrace-backend:"$IMAGE_TAG" \
+  -n greentrace-backend
 
 # 3. Watch rollout (Kubernetes performs rolling update by default)
-kubectl rollout status deployment/scavenger-backend -n scavenger-backend
+kubectl rollout status deployment/greentrace-backend -n greentrace-backend
 
 # 4. Verify health
-kubectl get pods -n scavenger-backend -l app=scavenger-backend
+kubectl get pods -n greentrace-backend -l app=greentrace-backend
 ```
 
 ### Verification
 
 ```bash
 # Run smoke tests against the API
-curl -f https://api.scavenger.io/api/contracts/stats
+curl -f https://api.greentrace.example/api/contracts/stats
 
 # Check error rate in Grafana for 5 minutes post-deploy
 # grafana.internal/d/api-latency
@@ -55,8 +55,8 @@ curl -f https://api.scavenger.io/api/contracts/stats
 ### Rollback
 
 ```bash
-kubectl rollout undo deployment/scavenger-backend -n scavenger-backend
-kubectl rollout status deployment/scavenger-backend -n scavenger-backend
+kubectl rollout undo deployment/greentrace-backend -n greentrace-backend
+kubectl rollout status deployment/greentrace-backend -n greentrace-backend
 ```
 
 ---
@@ -71,16 +71,16 @@ kubectl rollout status deployment/scavenger-backend -n scavenger-backend
 # 1. Build the frontend
 cd frontend
 npm ci
-VITE_API_BASE_URL=https://api.scavenger.io npm run build
+VITE_API_BASE_URL=https://api.greentrace.example npm run build
 
 # 2. Sync to S3
-aws s3 sync dist/ s3://scavenger-frontend-prod/ \
+aws s3 sync dist/ s3://greentrace-frontend-prod/ \
   --delete \
   --cache-control "public, max-age=31536000, immutable" \
   --exclude "index.html"
 
 # Upload index.html with no-cache so users always get the latest entrypoint
-aws s3 cp dist/index.html s3://scavenger-frontend-prod/index.html \
+aws s3 cp dist/index.html s3://greentrace-frontend-prod/index.html \
   --cache-control "no-cache, no-store, must-revalidate"
 
 # 3. Invalidate CloudFront cache
@@ -93,7 +93,7 @@ aws cloudfront create-invalidation \
 
 ```bash
 # Confirm new bundle version is live
-curl -s https://scavenger.io | grep -o 'assets/index-[a-z0-9]*\.js'
+curl -s https://greentrace.example | grep -o 'assets/index-[a-z0-9]*\.js'
 # Should match the hash in the new build's dist/assets/ directory
 ```
 
@@ -102,8 +102,8 @@ curl -s https://scavenger.io | grep -o 'assets/index-[a-z0-9]*\.js'
 CloudFront serves the S3 objects. To roll back, re-sync the previous build artifact:
 
 ```bash
-aws s3 sync s3://scavenger-frontend-releases/<previous-tag>/ \
-  s3://scavenger-frontend-prod/ \
+aws s3 sync s3://greentrace-frontend-releases/<previous-tag>/ \
+  s3://greentrace-frontend-prod/ \
   --delete
 
 aws cloudfront create-invalidation \
@@ -129,8 +129,8 @@ aws cloudfront create-invalidation \
 ```bash
 # 1. Connect to the migration runner pod (or run via CI)
 kubectl exec -it \
-  $(kubectl get pod -l app=scavenger-backend -n scavenger-backend -o name | head -1) \
-  -n scavenger-backend \
+  $(kubectl get pod -l app=greentrace-backend -n greentrace-backend -o name | head -1) \
+  -n greentrace-backend \
   -- /bin/sh
 
 # 2. Run pending migrations
@@ -173,11 +173,11 @@ git push origin hotfix/sev1-<short-description>
 
 # 3. Deploy following standard backend deploy steps above
 IMAGE_TAG="<fix-commit-sha>"
-kubectl set image deployment/scavenger-backend \
+kubectl set image deployment/greentrace-backend \
   backend=<ecr-url>:"$IMAGE_TAG" \
-  -n scavenger-backend
+  -n greentrace-backend
 
-kubectl rollout status deployment/scavenger-backend -n scavenger-backend
+kubectl rollout status deployment/greentrace-backend -n greentrace-backend
 
 # 4. Merge hotfix branch back to main after the incident is resolved
 ```
@@ -193,16 +193,16 @@ For major version releases that require zero-downtime cutover between incompatib
 kubectl apply -f k8s/green-deployment.yaml
 
 # 2. Smoke test green
-kubectl port-forward service/scavenger-backend-green 8081:8080 -n scavenger-backend &
+kubectl port-forward service/greentrace-backend-green 8081:8080 -n greentrace-backend &
 curl http://localhost:8081/api/contracts/stats
 
 # 3. Switch the Service selector to green
-kubectl patch service scavenger-backend \
-  -n scavenger-backend \
+kubectl patch service greentrace-backend \
+  -n greentrace-backend \
   -p '{"spec": {"selector": {"slot": "green"}}}'
 
 # 4. Monitor for 10 minutes; if healthy, scale down blue
-kubectl scale deployment scavenger-backend-blue --replicas=0 -n scavenger-backend
+kubectl scale deployment greentrace-backend-blue --replicas=0 -n greentrace-backend
 ```
 
 Rollback: patch selector back to `blue` and scale blue up.
@@ -215,7 +215,7 @@ Run after every deploy before closing the deployment ticket:
 
 - [ ] `kubectl get pods` — all pods `Running`, no `CrashLoopBackOff`
 - [ ] `kubectl rollout status` — rollout complete
-- [ ] API smoke test passes: `curl -f https://api.scavenger.io/api/contracts/stats`
+- [ ] API smoke test passes: `curl -f https://api.greentrace.example/api/contracts/stats`
 - [ ] Error rate in Grafana is normal for 5 minutes post-deploy
 - [ ] P95 latency in Grafana is normal for 5 minutes post-deploy
 - [ ] No new alerts firing in PagerDuty

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Performance benchmarks track critical paths in the Scavenger contract to ensure optimal gas usage and execution times.
+Performance benchmarks track critical paths in the GreenTrace contract to ensure optimal gas usage and execution times.
 
 ## Benchmark Scenarios
 

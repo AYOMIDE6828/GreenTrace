@@ -4,7 +4,7 @@
 
 videos:
   - id: '1-1'
-    title: 'Platform Overview — What is Scavngr?'
+    title: 'Platform Overview — What is GreenTrace?'
     series: 1
     episode: 1
     duration_sec: 300
@@ -13,7 +13,7 @@ videos:
     status: planned
     tags: [overview, intro, all-audiences]
     description: >
-      A high-level introduction to Scavngr: what problem it solves,
+      A high-level introduction to GreenTrace: what problem it solves,
       who the participants are, and how the Stellar blockchain enables
       transparent recycling incentives.
 
@@ -40,7 +40,7 @@ videos:
     status: planned
     tags: [wallet, testnet, xlm, friendbot]
     description: >
-      How to connect Freighter to Scavngr, switch to Testnet, and fund
+      How to connect Freighter to GreenTrace, switch to Testnet, and fund
       your test account using Stellar Friendbot.
 
   - id: '1-4'

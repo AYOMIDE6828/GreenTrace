@@ -5,8 +5,8 @@ proptest! {
     #[test]
     fn fuzz_participant_role_updates(new_role in 0i32..=2i32) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let participant = Address::generate(&env);
@@ -24,8 +24,8 @@ proptest! {
     #[test]
     fn fuzz_waste_confirmation_state(waste_id in 0u64..=100u64) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let submitter = Address::generate(&env);
@@ -47,8 +47,8 @@ proptest! {
     #[test]
     fn fuzz_waste_reset_confirmation(waste_id in 0u64..=100u64) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let owner = Address::generate(&env);
@@ -68,8 +68,8 @@ proptest! {
     #[test]
     fn fuzz_waste_deactivation(waste_id in 0u64..=100u64) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
 
@@ -85,8 +85,8 @@ proptest! {
     #[test]
     fn fuzz_incentive_deactivation(incentive_id in 0u64..=100u64) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let manufacturer = Address::generate(&env);

@@ -21,14 +21,14 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, vec, Address, Env, Vec};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── Shared setup ──────────────────────────────────────────────────────────────
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
     let collector = Address::generate(env);

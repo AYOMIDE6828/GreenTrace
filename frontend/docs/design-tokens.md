@@ -1,6 +1,6 @@
 # Design Tokens
 
-All tokens live in `src/design-system/tokens.ts` and are the single source of truth for visual decisions across the Scavngr frontend.
+All tokens live in `src/design-system/tokens.ts` and are the single source of truth for visual decisions across the GreenTrace frontend.
 
 ---
 
@@ -83,7 +83,7 @@ typography.fontSize['3xl'] // ['1.875rem', { lineHeight: '2.25rem' }]
 
 ## Spacing
 
-Scavngr uses the default Tailwind spacing scale (4 px base unit). Key values:
+GreenTrace uses the default Tailwind spacing scale (4 px base unit). Key values:
 
 | Token | Pixel | Tailwind class |
 | ----- | ----- | -------------- |

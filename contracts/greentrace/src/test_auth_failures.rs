@@ -4,17 +4,17 @@
 //!   - `transfer_admin` for a non-admin caller
 //!   - `set_percentages` for a non-admin caller
 //!
-//! Success-path coverage lives in the other `contracts/scavenger/src/test_*.rs`
+//! Success-path coverage lives in the other `contracts/greentrace/src/test_*.rs`
 //! files; negative-path coverage lives in `test_negative_paths.rs`.
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
 
-use crate::{ScavengerContract, ScavengerContractClient};
+use crate::{GreenTraceContract, GreenTraceContractClient};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     env.mock_all_auths();
     client.initialize_admin(&admin);

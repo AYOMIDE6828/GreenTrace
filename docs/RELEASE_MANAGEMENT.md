@@ -103,7 +103,7 @@ git push origin main --tags
 
 Each release produces:
 
-- Docker images: `ghcr.io/xoulomon/scavenger-{service}:{version}`
+- Docker images: `ghcr.io/your-org/greentrace-{service}:{version}`
 - Helm chart: Updated version in `k8s/Chart.yaml`
 - Git tag: `v{version}`
 - GitHub Release with release notes
@@ -114,7 +114,7 @@ Each release produces:
 
 - `k8s/Chart.yaml` - Helm chart version
 - `frontend/package.json` - Frontend version
-- `packages/scavenger-sdk/package.json` - SDK version
+- `packages/greentrace-sdk/package.json` - SDK version
 
 ## Best Practices
 

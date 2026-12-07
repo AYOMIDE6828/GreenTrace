@@ -13,7 +13,7 @@
 ```
 ENVIRONMENT=dev
 SOROBAN_NETWORK=standalone
-DATABASE_URL=postgresql://dev_user:dev_pass@localhost:5432/scavenger_dev
+DATABASE_URL=postgresql://dev_user:dev_pass@localhost:5432/greentrace_dev
 REDIS_URL=redis://localhost:6379/0
 LOG_LEVEL=debug
 ENABLE_PROFILING=true
@@ -25,12 +25,12 @@ CONTRACT_ID=local_contract_dev
 ```
 ENVIRONMENT=staging
 SOROBAN_NETWORK=testnet
-DATABASE_URL=postgresql://staging_user:***@db-staging.internal:5432/scavenger_staging
+DATABASE_URL=postgresql://staging_user:***@db-staging.internal:5432/greentrace_staging
 REDIS_URL=redis://redis-staging.internal:6379/0
 LOG_LEVEL=info
 ENABLE_PROFILING=false
 CONTRACT_ID=staging_contract_id
-S3_BUCKET=scavenger-staging
+S3_BUCKET=greentrace-staging
 BACKUP_RETENTION_DAYS=7
 ```
 
@@ -39,12 +39,12 @@ BACKUP_RETENTION_DAYS=7
 ```
 ENVIRONMENT=prod
 SOROBAN_NETWORK=mainnet
-DATABASE_URL=postgresql://prod_user:***@db-prod.internal:5432/scavenger
+DATABASE_URL=postgresql://prod_user:***@db-prod.internal:5432/greentrace
 REDIS_URL=redis://redis-prod.internal:6379/0
 LOG_LEVEL=warn
 ENABLE_PROFILING=false
 CONTRACT_ID=prod_contract_id
-S3_BUCKET=scavenger-prod
+S3_BUCKET=greentrace-prod
 BACKUP_RETENTION_DAYS=90
 DATABASE_MAX_CONNECTIONS=50
 ```

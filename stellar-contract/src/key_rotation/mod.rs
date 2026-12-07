@@ -1,6 +1,6 @@
 //! Key rotation and lifecycle management (issue #1515).
 //!
-//! This module handles cryptographic key management for the Scavenger contract,
+//! This module handles cryptographic key management for the GreenTrace contract,
 //! including:
 //! - **Installation** of initial keys per purpose
 //! - **Rotation** to new key versions with automatic archival of old versions

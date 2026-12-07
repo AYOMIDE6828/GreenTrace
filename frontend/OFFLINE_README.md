@@ -1,6 +1,6 @@
 # Offline Functionality
 
-This document describes the offline functionality implemented in the Scavenger frontend application.
+This document describes the offline functionality implemented in the GreenTrace frontend application.
 
 ## Features
 

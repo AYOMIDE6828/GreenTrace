@@ -11,7 +11,7 @@
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-Report vulnerabilities via email to **security@scavngr.io** with:
+Use the GreenTrace repository?s **Security ? Report a vulnerability** form when private reporting is enabled. Include:
 
 - Description of the vulnerability and its impact
 - Steps to reproduce

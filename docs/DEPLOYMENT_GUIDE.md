@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Comprehensive guide for deploying Scavenger across all environments.
+Comprehensive guide for deploying GreenTrace across all environments.
 
 ## Table of Contents
 
@@ -27,8 +27,8 @@ Comprehensive guide for deploying Scavenger across all environments.
 1. **Clone and navigate to project:**
 
 ```bash
-git clone https://github.com/Xoulomon/Scavenger.git
-cd Scavenger
+git clone https://github.com/YOUR-ORG/GreenTrace.git
+cd GreenTrace
 ```
 
 2. **Start Stellar standalone network:**
@@ -44,14 +44,14 @@ docker run --rm -it -p 8000:8000 \
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 ```
 
 4. **Deploy contract locally:**
 
 ```bash
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source default \
   --network standalone
 ```
@@ -117,14 +117,14 @@ curl "https://friendbot.stellar.org?addr=$(soroban keys address testnet-deployer
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 ```
 
 4. **Deploy to testnet:**
 
 ```bash
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source testnet-deployer \
   --network testnet
 ```
@@ -175,13 +175,13 @@ jobs:
         run: |
           cd stellar-contract
           cargo build --target wasm32-unknown-unknown --release
-          soroban contract optimize --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+          soroban contract optimize --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
       - name: Deploy to testnet
         env:
           SOROBAN_SECRET_KEY: ${{ secrets.TESTNET_SECRET_KEY }}
         run: |
           soroban contract deploy \
-            --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+            --wasm stellar-contract/target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
             --source testnet-deployer \
             --network testnet
 ```
@@ -228,14 +228,14 @@ soroban keys generate mainnet-deployer
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 ```
 
 4. **Deploy to mainnet:**
 
 ```bash
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source mainnet-deployer \
   --network public
 ```
@@ -424,11 +424,11 @@ git checkout <previous-commit>
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Deploy
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source <deployer> \
   --network <network>
 ```

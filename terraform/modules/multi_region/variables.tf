@@ -53,7 +53,7 @@ variable "db_instance_class" {
 
 variable "db_name" {
   type        = string
-  default     = "scavenger"
+  default     = "greentrace"
   description = "Database name"
 }
 

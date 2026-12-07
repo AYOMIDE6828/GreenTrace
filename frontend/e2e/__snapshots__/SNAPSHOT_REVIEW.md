@@ -1,6 +1,6 @@
 # Snapshot Review Process
 
-This document describes the review process for visual regression snapshots in the Scavenger frontend.
+This document describes the review process for visual regression snapshots in the GreenTrace frontend.
 
 ## Overview
 

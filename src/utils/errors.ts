@@ -7,6 +7,6 @@
  * Update your imports to:
  *   import { ... } from '../../packages/shared/src/errors';
  *   // or, once the package is published:
- *   import { ... } from '@scavngr/shared';
+ *   import { ... } from '@greentrace/shared';
  */
 export * from '../../packages/shared/src/errors'

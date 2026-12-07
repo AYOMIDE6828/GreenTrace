@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scavenger Performance Testing Suite Runner.
+# GreenTrace Performance Testing Suite Runner.
 #
 # Usage: ./performance/run-perf-tests.sh [--help]
 
@@ -31,7 +31,7 @@ REPORTS_DIR="./performance/reports"
 mkdir -p "$REPORTS_DIR"
 
 echo "==========================================="
-echo "  Scavenger Performance Testing Suite      "
+echo "  GreenTrace Performance Testing Suite      "
 echo "==========================================="
 echo "Target URL: $BASE_URL"
 echo "Time: $(date)"

@@ -1,6 +1,6 @@
 # Accessibility Guidelines
 
-Scavngr targets **WCAG 2.1 Level AA** compliance. All new components and features must meet the requirements below.
+GreenTrace targets **WCAG 2.1 Level AA** compliance. All new components and features must meet the requirements below.
 
 ---
 
@@ -106,7 +106,7 @@ Add ARIA only when semantic HTML is insufficient.
 
 ## Motion and Animation
 
-Respect the user's reduced-motion preference. Scavngr animation tokens are pre-set to respect this via Tailwind's `motion-safe:` / `motion-reduce:` variants.
+Respect the user's reduced-motion preference. GreenTrace animation tokens are pre-set to respect this via Tailwind's `motion-safe:` / `motion-reduce:` variants.
 
 ```tsx
 // ✅ Animation only plays when the user has not requested reduced motion

@@ -1,6 +1,6 @@
 # Modal Dialog Accessibility Guidelines
 
-This document outlines accessibility requirements and best practices for all modal dialogs in the Scavenger application.
+This document outlines accessibility requirements and best practices for all modal dialogs in the GreenTrace application.
 
 ## Overview
 
@@ -222,7 +222,7 @@ it('has no accessibility violations', async () => {
 
 ## Radix UI Dialog Component
 
-Scavenger uses Radix UI's Dialog component which provides:
+GreenTrace uses Radix UI's Dialog component which provides:
 
 - Built-in focus trap
 - Automatic `role="dialog"` on content

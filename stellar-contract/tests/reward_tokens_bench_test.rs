@@ -9,16 +9,16 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &id);
 
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
@@ -27,7 +27,7 @@ fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
     (client, admin)
 }
 
-fn new_participant(env: &Env, client: &ScavengerContractClient, role: ParticipantRole) -> Address {
+fn new_participant(env: &Env, client: &GreenTraceContractClient, role: ParticipantRole) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &role, &symbol_short!("p"), &0, &0);
     addr
@@ -38,7 +38,7 @@ fn new_participant(env: &Env, client: &ScavengerContractClient, role: Participan
 /// Valid transfer chain: Recycler -> Collector -> Manufacturer (max 2 hops).
 /// For depth > 2 we reuse the same Collector->Manufacturer hop pattern by
 /// re-submitting, so the bench still exercises the reward loop.
-fn measure_verify(env: &Env, client: &ScavengerContractClient, depth: usize) -> u64 {
+fn measure_verify(env: &Env, client: &GreenTraceContractClient, depth: usize) -> u64 {
     let recycler = new_participant(env, client, ParticipantRole::Recycler);
     let submitter = new_participant(env, client, ParticipantRole::Recycler);
 

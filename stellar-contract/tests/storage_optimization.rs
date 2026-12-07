@@ -4,7 +4,7 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavngrContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContractClient, WasteType};
 
 /// Storage Optimization Opportunities Identified:
 ///
@@ -36,8 +36,8 @@ use stellar_scavngr_contract::{ParticipantRole, ScavngrContractClient, WasteType
 #[test]
 fn storage_optimization_symbol_compression() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
@@ -50,8 +50,8 @@ fn storage_optimization_symbol_compression() {
 #[test]
 fn storage_optimization_batch_operations() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -72,8 +72,8 @@ fn storage_optimization_batch_operations() {
 #[test]
 fn storage_optimization_query_efficiency() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -98,8 +98,8 @@ fn storage_optimization_query_efficiency() {
 #[test]
 fn storage_optimization_incentive_indexing() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -139,8 +139,8 @@ fn storage_optimization_incentive_indexing() {
 #[test]
 fn storage_optimization_transfer_history() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -188,8 +188,8 @@ fn storage_optimization_transfer_history() {
 #[test]
 fn storage_optimization_metrics_consolidation() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);

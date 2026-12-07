@@ -1,4 +1,4 @@
-# Scavenger Smart Contract — Internal Notes
+# GreenTrace Smart Contract — Internal Notes
 
 This page is for contributors working on `stellar-contract/`. It is not the
 consumer reference. External SDK users should read

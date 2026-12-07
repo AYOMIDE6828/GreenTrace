@@ -1,4 +1,4 @@
-//! Storage utility helpers for the Scavngr contract.
+//! Storage utility helpers for the GreenTrace contract.
 //!
 //! # TTL Policy (issue #924)
 //!

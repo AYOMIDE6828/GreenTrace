@@ -7,7 +7,7 @@ const API_URL = process.env.API_URL || 'http://localhost:3000/api'
  * Access Control Security Tests
  *
  * These tests verify the Role-Based Access Control (RBAC) matrix for the
- * Scavenger platform. The contract enforces strict rules about which roles
+ * GreenTrace platform. The contract enforces strict rules about which roles
  * can perform which operations and which transfer paths are valid:
  *   - Recycler can submit waste, transfer to Collector or Manufacturer
  *   - Collector can transfer to Manufacturer only

@@ -4,11 +4,11 @@
 // a clear "Overflow in ..." panic instead of a silent wraparound.
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
-    let client = ScavengerContractClient::new(env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(env, &env.register_contract(None, GreenTraceContract));
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     (client, admin)

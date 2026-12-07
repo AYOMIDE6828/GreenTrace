@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { WasteType } from '@/api/types'
 import type { Waste, Participant } from '@/api/types'
 import { useWallet } from '@/context/WalletContext'
@@ -132,7 +132,7 @@ export function useMapData(filters?: MapFilters) {
     queryKey: cacheKeys.mapWastes(address, filters),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -177,7 +177,7 @@ export function useMapData(filters?: MapFilters) {
     queryKey: cacheKeys.mapParticipant(address, filters),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

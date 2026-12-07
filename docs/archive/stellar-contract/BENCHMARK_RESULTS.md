@@ -9,7 +9,7 @@
 ### Criterion benchmarks (recommended)
 
 ```bash
-cargo bench --package stellar-scavngr-contract
+cargo bench --package stellar-greentrace-contract
 ```
 
 HTML reports are generated in `target/criterion/`. Open `target/criterion/report/index.html` to view results.
@@ -17,7 +17,7 @@ HTML reports are generated in `target/criterion/`. Open `target/criterion/report
 ### Quick performance test
 
 ```bash
-cargo run --example performance_benchmarks --package stellar-scavngr-contract
+cargo run --example performance_benchmarks --package stellar-greentrace-contract
 ```
 
 ## Benchmark Groups
@@ -35,13 +35,13 @@ cargo run --example performance_benchmarks --package stellar-scavngr-contract
 Criterion automatically compares against the last run. To save a baseline:
 
 ```bash
-cargo bench --package stellar-scavngr-contract -- --save-baseline v1
+cargo bench --package stellar-greentrace-contract -- --save-baseline v1
 ```
 
 Compare against a saved baseline:
 
 ```bash
-cargo bench --package stellar-scavngr-contract -- --baseline v1
+cargo bench --package stellar-greentrace-contract -- --baseline v1
 ```
 
 ## Notes

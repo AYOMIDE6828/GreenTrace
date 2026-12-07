@@ -1,8 +1,8 @@
-# Scavngr System Design Document
+# GreenTrace System Design Document
 
 ## Overview
 
-This document provides a detailed technical design of the Scavngr platform — a decentralized recycling ecosystem built on Stellar blockchain using Soroban smart contracts. It covers contract state management, the waste tracking flow, the incentive system design, the reward distribution algorithm, and security considerations.
+This document provides a detailed technical design of the GreenTrace platform — a decentralized recycling ecosystem built on Stellar blockchain using Soroban smart contracts. It covers contract state management, the waste tracking flow, the incentive system design, the reward distribution algorithm, and security considerations.
 
 ---
 
@@ -20,7 +20,7 @@ This document provides a detailed technical design of the Scavngr platform — a
 
 ## System Architecture
 
-Scavngr is composed of four primary layers:
+GreenTrace is composed of four primary layers:
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -67,7 +67,7 @@ ParticipantRole
 
 ### Storage Architecture
 
-The Scavngr contract uses Soroban's **instance storage** and **persistent storage** to maintain on-chain state. The two storage tiers serve different purposes:
+The GreenTrace contract uses Soroban's **instance storage** and **persistent storage** to maintain on-chain state. The two storage tiers serve different purposes:
 
 | Storage Tier | Use Case                                              | TTL                    |
 | ------------ | ----------------------------------------------------- | ---------------------- |

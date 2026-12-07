@@ -33,9 +33,9 @@ services:
       - RUST_LOG=debug
       - LOG_LEVEL=debug
       - PORT=8080
-      - DATABASE_URL=postgresql://scavenger_user:scavenger_pass@postgres:5432/scavenger
+      - DATABASE_URL=postgresql://greentrace_user:greentrace_pass@postgres:5432/greentrace
       - REDIS_URL=redis://redis:6379
-      - S3_BUCKET=scavenger-local
+      - S3_BUCKET=greentrace-local
       - AWS_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-local}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-local}
@@ -57,7 +57,7 @@ services:
       - NODE_ENV=development
       - LOG_LEVEL=debug
       - PORT=3000
-      - DATABASE_URL=postgresql://scavenger_user:scavenger_pass@postgres:5432/scavenger
+      - DATABASE_URL=postgresql://greentrace_user:greentrace_pass@postgres:5432/greentrace
       - REDIS_URL=redis://redis:6379
       - STELLAR_RPC_URL=http://stellar:11626/soroban/rpc
       - STELLAR_NETWORK_PASSPHRASE=Test SDF Network ; September 2015

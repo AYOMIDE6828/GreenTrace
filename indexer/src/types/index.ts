@@ -2,7 +2,7 @@
  * @fileoverview Database row / persistence-layer types for the indexer.
  *
  * These types model the shape of rows returned by PostgreSQL queries —
- * they intentionally differ from the domain types in @scavngr/types:
+ * they intentionally differ from the domain types in @greentrace/types:
  *
  *   - Numeric values (lat/lon, weight, amounts) are returned as `string`
  *     by the `pg` driver's default numeric type handling.
@@ -13,9 +13,9 @@
  *     ('Recycler' | 'Collector' | 'Manufacturer'), not numeric ordinals.
  *
  * For shared domain types (WasteType enum, ParticipantRole enum, Incentive
- * interface, etc.) import from @scavngr/types instead:
+ * interface, etc.) import from @greentrace/types instead:
  *
- *   import { WasteType, ParticipantRole } from '@scavngr/types'
+ *   import { WasteType, ParticipantRole } from '@greentrace/types'
  *
  * See issue #1309 for the type-consolidation context.
  */

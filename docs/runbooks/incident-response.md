@@ -83,18 +83,18 @@ Collect and share in the incident thread:
 
 ```bash
 # Recent deploys
-kubectl rollout history deployment/scavenger-backend -n scavenger-backend
+kubectl rollout history deployment/greentrace-backend -n greentrace-backend
 
 # Pod status
-kubectl get pods -n scavenger-backend
+kubectl get pods -n greentrace-backend
 
 # Recent errors (last 10 minutes)
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=10m \
   | jq 'select(.level == "ERROR")'
 
 # Node resource pressure
 kubectl top nodes
-kubectl top pods -n scavenger-backend
+kubectl top pods -n greentrace-backend
 ```
 
 ---
@@ -109,7 +109,7 @@ Mitigation stops the bleeding. It does not have to be the final fix.
 | ------------------------------ | --------------------------------------------------------------------------------------------------- |
 | Bad deploy causing errors      | **Rollback** — see [deployment.md](./deployment.md#rollback)                                        |
 | Traffic spike causing latency  | **Scale up** — see [common-procedures.md](./common-procedures.md#1-horizontal-scaling)              |
-| Runaway process consuming CPU  | Restart the affected pod: `kubectl delete pod <name> -n scavenger-backend`                          |
+| Runaway process consuming CPU  | Restart the affected pod: `kubectl delete pod <name> -n greentrace-backend`                          |
 | Database connection exhaustion | Restart backend pods to reset connection pool                                                       |
 | Stellar network outage         | Enable read-only mode: set `STELLAR_READ_ONLY=true` env var and restart                             |
 | Compromised credentials        | **Rotate secrets** — see [common-procedures.md](./common-procedures.md#2-secret-rotation-automated) |
@@ -119,11 +119,11 @@ Mitigation stops the bleeding. It does not have to be the final fix.
 When Stellar is unavailable, the backend can serve cached data by setting:
 
 ```bash
-kubectl set env deployment/scavenger-backend \
+kubectl set env deployment/greentrace-backend \
   STELLAR_READ_ONLY=true \
-  -n scavenger-backend
+  -n greentrace-backend
 
-kubectl rollout status deployment/scavenger-backend -n scavenger-backend
+kubectl rollout status deployment/greentrace-backend -n greentrace-backend
 ```
 
 In read-only mode:
@@ -135,9 +135,9 @@ In read-only mode:
 Disable read-only mode once Stellar recovers:
 
 ```bash
-kubectl set env deployment/scavenger-backend \
+kubectl set env deployment/greentrace-backend \
   STELLAR_READ_ONLY=false \
-  -n scavenger-backend
+  -n greentrace-backend
 ```
 
 ---

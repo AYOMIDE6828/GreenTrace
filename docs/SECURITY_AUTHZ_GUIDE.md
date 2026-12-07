@@ -67,7 +67,7 @@ The contract has three tiers of access control:
 ## Running the security test suite
 
 ```bash
-cargo test -p stellar-scavngr-contract authz
+cargo test -p stellar-greentrace-contract authz
 ```
 
 ---
@@ -151,5 +151,5 @@ add a sentinel test.
 Run the full auth suite:
 
 ```bash
-cargo test -p stellar-scavngr-contract auth
+cargo test -p stellar-greentrace-contract auth
 ```

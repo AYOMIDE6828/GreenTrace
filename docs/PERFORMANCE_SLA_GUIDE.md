@@ -1,6 +1,6 @@
 # Performance SLA Guide
 
-This document defines Scavngr's Service Level Agreements (SLAs), explains how they are measured, and provides runbooks for responding to violations.
+This document defines GreenTrace's Service Level Agreements (SLAs), explains how they are measured, and provides runbooks for responding to violations.
 
 ---
 
@@ -79,7 +79,7 @@ Measured at the reverse-proxy (nginx / ALB) level, capturing wall-clock time fro
 Exported as Prometheus metrics:
 
 ```
-scavngr_http_request_duration_ms{handler, method, status}
+greentrace_http_request_duration_ms{handler, method, status}
 ```
 
 ### Web Vitals
@@ -96,7 +96,7 @@ Computed per 1-minute window; rolling 24-hour average reported in SLA dashboard.
 
 ### Throughput
 
-Measured by Prometheus counter `scavngr_waste_submissions_total`, scraped every 15 seconds, rate computed over 1-minute windows.
+Measured by Prometheus counter `greentrace_waste_submissions_total`, scraped every 15 seconds, rate computed over 1-minute windows.
 
 ---
 
@@ -130,7 +130,7 @@ Alert configuration lives in `config/alerting-rules.yml` (Prometheus AlertManage
 
 1. Pull slow-query log: `kubectl exec -it postgres-0 -- psql -c "SELECT * FROM pg_stat_activity WHERE wait_event IS NOT NULL"`
 2. Check Redis hit-rate: `redis-cli INFO stats | grep hit_rate`
-3. Profile hot endpoints: enable `SCAVNGR_TRACE=true` in backend and review Jaeger traces
+3. Profile hot endpoints: enable `GREENTRACE_TRACE=true` in backend and review Jaeger traces
 4. Apply query indexes or result caching as needed
 5. Scale API if CPU-bound: `kubectl scale deployment/backend --replicas=N`
 

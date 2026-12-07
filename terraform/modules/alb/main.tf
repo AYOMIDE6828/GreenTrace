@@ -1,12 +1,12 @@
 resource "aws_lb" "main" {
-  name               = "${var.environment}-scavenger-alb"
+  name               = "${var.environment}-greentrace-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
   subnets            = var.public_subnet_ids
 
   tags = {
-    Name = "${var.environment}-scavenger-alb"
+    Name = "${var.environment}-greentrace-alb"
   }
 }
 

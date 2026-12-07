@@ -4,7 +4,7 @@
 
 ### Health Monitoring
 
-Health checks run every 5 minutes via a CronJob in the scavenger namespace:
+Health checks run every 5 minutes via a CronJob in the greentrace namespace:
 
 ```bash
 # Check region health status

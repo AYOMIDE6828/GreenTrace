@@ -1,6 +1,6 @@
 # Logging Infrastructure
 
-Centralized logging for all Scavngr services using the ELK stack (Elasticsearch, Logstash, Kibana) with Filebeat for log collection.
+Centralized logging for all GreenTrace services using the ELK stack (Elasticsearch, Logstash, Kibana) with Filebeat for log collection.
 
 ## Architecture
 
@@ -56,7 +56,7 @@ All services emit structured JSON logs:
 Set `LOG_FORMAT=json` for JSON output (default in production). Uses `tracing` + `tracing-subscriber`.
 
 ```bash
-LOG_FORMAT=json RUST_LOG=info ./scavenger-backend
+LOG_FORMAT=json RUST_LOG=info ./greentrace-backend
 ```
 
 ### Indexer (TypeScript)
@@ -82,7 +82,7 @@ Logstash (`config/logstash.conf`) handles:
 - JSON parsing for both services
 - Timestamp normalization to `@timestamp`
 - Pino numeric level → string normalization for the indexer
-- Per-service index routing: `scavngr-{service}-YYYY.MM.dd`
+- Per-service index routing: `greentrace-{service}-YYYY.MM.dd`
 - Health-check log suppression (`GET /health`)
 - Error tagging for alerting
 
@@ -104,7 +104,7 @@ Override retention per environment by editing `ilm-policy.json` before starting 
 ### Kibana Discover
 
 1. Open http://localhost:5601
-2. Create index pattern `scavngr-*`
+2. Create index pattern `greentrace-*`
 3. Use the Discover tab to search
 
 ### Common Queries
@@ -127,9 +127,9 @@ service: "indexer" AND message: "ledger"
 
 | Pattern             | Contents                  |
 | ------------------- | ------------------------- |
-| `scavngr-backend-*` | Rust backend logs         |
-| `scavngr-indexer-*` | TypeScript indexer logs   |
-| `scavngr-app-*`     | Unclassified service logs |
+| `greentrace-backend-*` | Rust backend logs         |
+| `greentrace-indexer-*` | TypeScript indexer logs   |
+| `greentrace-app-*`     | Unclassified service logs |
 
 ## Configuration Files
 

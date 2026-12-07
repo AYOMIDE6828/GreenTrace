@@ -3,13 +3,13 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, TryIntoVal,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_reward_calculation_paper() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -41,8 +41,8 @@ fn test_reward_calculation_paper() {
 #[test]
 fn test_reward_calculation_metal() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -74,8 +74,8 @@ fn test_reward_calculation_metal() {
 #[test]
 fn test_reward_calculation_plastic() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -107,8 +107,8 @@ fn test_reward_calculation_plastic() {
 #[test]
 fn test_distribution_to_owner_with_default_percentages() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -140,8 +140,8 @@ fn test_distribution_to_owner_with_default_percentages() {
 #[test]
 fn test_distribution_with_collector() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -200,8 +200,8 @@ fn test_distribution_with_collector() {
 #[test]
 fn test_percentage_calculations() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     env.mock_all_auths();
@@ -220,8 +220,8 @@ fn test_percentage_calculations() {
 #[should_panic(expected = "Total percentages cannot exceed 100")]
 fn test_invalid_percentage_sum_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     env.mock_all_auths();
@@ -233,8 +233,8 @@ fn test_invalid_percentage_sum_fails() {
 #[test]
 fn test_recycler_gets_remainder() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -275,8 +275,8 @@ fn test_recycler_gets_remainder() {
 #[test]
 fn test_chain_with_multiple_collectors() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -349,8 +349,8 @@ fn test_chain_with_multiple_collectors() {
 #[test]
 fn test_short_chain_recycler_to_collector() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -406,8 +406,8 @@ fn test_short_chain_recycler_to_collector() {
 #[test]
 fn test_long_chain_distribution() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -480,8 +480,8 @@ fn test_long_chain_distribution() {
 #[test]
 fn test_statistics_update_after_verification() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -518,8 +518,8 @@ fn test_statistics_update_after_verification() {
 #[test]
 fn test_multiple_verifications_accumulate_tokens() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -560,8 +560,8 @@ fn test_multiple_verifications_accumulate_tokens() {
 #[test]
 fn test_token_reward_event_emission() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -606,8 +606,8 @@ fn test_token_reward_event_emission() {
 #[test]
 fn test_participant_stats_update() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -641,8 +641,8 @@ fn test_participant_stats_update() {
 #[test]
 fn test_zero_weight_zero_reward() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter = Address::generate(&env);
@@ -674,8 +674,8 @@ fn test_zero_weight_zero_reward() {
 #[test]
 fn test_global_token_statistics() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let submitter1 = Address::generate(&env);
@@ -722,8 +722,8 @@ fn test_global_token_statistics() {
 #[test]
 fn test_distribution_with_custom_percentages() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);

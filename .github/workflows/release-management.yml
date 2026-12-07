@@ -62,14 +62,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set registry owner
+        id: registry
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: echo "owner=${REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Build and push ${{ matrix.service }}
         uses: docker/build-push-action@v5
         with:
           context: ./${{ matrix.service }}
           push: true
           tags: |
-            ghcr.io/xoulomon/scavenger-${{ matrix.service }}:${{ github.ref_name }}
-            ghcr.io/xoulomon/scavenger-${{ matrix.service }}:latest
+            ghcr.io/${{ steps.registry.outputs.owner }}/greentrace-${{ matrix.service }}:${{ github.ref_name }}
+            ghcr.io/${{ steps.registry.outputs.owner }}/greentrace-${{ matrix.service }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -117,13 +123,19 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
+      - name: Set registry owner
+        id: registry
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: echo "owner=${REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Update Kubernetes deployment
         run: |
-          aws eks update-kubeconfig --name scavenger-cluster --region us-east-1
-          kubectl set image deployment/scavenger-backend \
-            scavenger-backend=ghcr.io/xoulomon/scavenger-backend:${{ github.ref_name }} \
+          aws eks update-kubeconfig --name greentrace-cluster --region us-east-1
+          kubectl set image deployment/greentrace-backend \
+            greentrace-backend=ghcr.io/${{ steps.registry.outputs.owner }}/greentrace-backend:${{ github.ref_name }} \
             -n staging
-          kubectl rollout status deployment/scavenger-backend -n staging --timeout=5m
+          kubectl rollout status deployment/greentrace-backend -n staging --timeout=5m
 
   notify:
     name: Notify Team

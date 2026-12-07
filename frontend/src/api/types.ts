@@ -1,8 +1,8 @@
 /**
- * Shared domain types for the Scavenger frontend.
+ * Shared domain types for the GreenTrace frontend.
  *
  * These types are the single source of truth for API/contract payloads and are
- * intended to be re-exported from `packages/shared` (or `packages/scavenger-sdk`)
+ * intended to be re-exported from `packages/shared` (or `packages/greentrace-sdk`)
  * so that frontend and backend consumers share one definition.
  *
  * Backwards-compatibility: all previously exported names (Role, WasteType,

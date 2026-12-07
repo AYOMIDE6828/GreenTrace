@@ -1,4 +1,4 @@
-# Scavngr API Reference
+# GreenTrace API Reference
 
 > **Issue:** #752  
 > **Version:** v1.0.1  
@@ -24,13 +24,13 @@
 
 ## Overview
 
-Scavngr exposes two API surfaces:
+GreenTrace exposes two API surfaces:
 
 | Surface              | Base URL                | Purpose                                     |
 | -------------------- | ----------------------- | ------------------------------------------- |
 | **Indexer REST API** | `http://localhost:3001` | Query indexed chain events, replay, metrics |
 | **Soroban Contract** | Stellar RPC             | On-chain state mutations and reads          |
-| **TypeScript SDK**   | `@scavngr/sdk`          | Typed wrapper for both surfaces             |
+| **TypeScript SDK**   | `@greentrace/sdk`          | Typed wrapper for both surfaces             |
 
 All REST responses are JSON. All times are ISO 8601 strings unless stated otherwise.
 
@@ -51,17 +51,17 @@ The Indexer REST API follows the OpenAPI 3.1 schema below.
 ```yaml
 openapi: '3.1.0'
 info:
-  title: Scavngr Indexer API
+  title: GreenTrace Indexer API
   version: '1.0.0'
-  description: REST API for querying indexed Scavngr blockchain events
+  description: REST API for querying indexed GreenTrace blockchain events
   contact:
-    name: Scavngr Developers
-    url: https://github.com/Xoulomon/Scavenger
+    name: GreenTrace Developers
+    url: https://github.com/YOUR-ORG/GreenTrace
 
 servers:
   - url: http://localhost:3001
     description: Local development
-  - url: https://indexer.scavngr.io
+  - url: https://indexer.greentrace.example
     description: Production
 
 tags:
@@ -430,9 +430,9 @@ All state-changing contract calls require a signed Stellar transaction from the 
 **Freighter (browser):**
 
 ```typescript
-import { signWithFreighter } from '@scavngr/sdk'
+import { signWithFreighter } from '@greentrace/sdk'
 
-const client = new ScavengerClient({ ...options })
+const client = new GreenTraceClient({ ...options })
 client.setSigningStrategy(signWithFreighter())
 await client.registerParticipant({ ... })
 ```
@@ -440,7 +440,7 @@ await client.registerParticipant({ ... })
 **Secret Key (server-side / testing):**
 
 ```typescript
-import { signWithSecretKey } from '@scavngr/sdk'
+import { signWithSecretKey } from '@greentrace/sdk'
 
 client.setSigningStrategy(signWithSecretKey(process.env.SECRET_KEY!))
 ```
@@ -524,7 +524,7 @@ Endpoints served by the backend (`backend/src/api`). Route registrations in `bac
 #### Base URL
 
 - Local Development: `http://localhost:8080`
-- Production: `https://api.scavenger.io`
+- Production: `https://api.greentrace.example`
 
 #### Authentication & Headers
 
@@ -922,7 +922,7 @@ Submit a KYC, recycling license, or facility certificate document for review.
 {
   "participant_id": "GBZX...3X4",
   "doc_type": "recycling_license",
-  "url": "https://storage.scavenger.io/docs/lic-99.pdf"
+  "url": "https://storage.greentrace.example/docs/lic-99.pdf"
 }
 ```
 
@@ -1557,17 +1557,17 @@ soroban contract invoke \
 ### Installation
 
 ```bash
-npm install @scavngr/sdk
+npm install @greentrace/sdk
 # or
-yarn add @scavngr/sdk
+yarn add @greentrace/sdk
 ```
 
 ### Setup
 
 ```typescript
-import { ScavengerClient, Network, signWithFreighter } from '@scavngr/sdk'
+import { GreenTraceClient, Network, signWithFreighter } from '@greentrace/sdk'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: 'https://soroban-testnet.stellar.org',
   networkPassphrase: 'Test SDF Network ; September 2025',
   contractId: process.env.VITE_CONTRACT_ID!
@@ -1737,7 +1737,7 @@ interface GlobalMetrics {
 ### Error Handling (SDK)
 
 ```typescript
-import { ContractError, TransactionError, NetworkError } from '@scavngr/sdk'
+import { ContractError, TransactionError, NetworkError } from '@greentrace/sdk'
 
 try {
   await client.transferWaste({ ... })
@@ -1843,7 +1843,7 @@ integrated against v1.0.0 docs, review the following:
 
 - Indexer REST API: `/health`, `/metrics`, `/events`, `/events/stream`, `/replay`, `/alerts`
 - Soroban contract API: full function coverage for admin, participants, waste, incentives, rewards
-- TypeScript SDK (`@scavngr/sdk`): typed wrappers for all contract functions
+- TypeScript SDK (`@greentrace/sdk`): typed wrappers for all contract functions
 - Support for Freighter wallet signing and secret-key signing
 - Network presets: Standalone, Testnet, Futurenet, Mainnet
 - Rate limiting: 100 req/min (indexer), burst 10 req/s

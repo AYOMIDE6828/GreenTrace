@@ -1,5 +1,5 @@
 // Re-export all types from shared package for backward compatibility
-export * from '@scavngr/types'
+export * from '@greentrace/types'
 
 // Frontend-specific extensions and UI types
 export interface UiState {

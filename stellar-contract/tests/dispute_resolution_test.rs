@@ -1,27 +1,27 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{DisputeStatus, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{DisputeStatus, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-fn setup() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, client, admin)
 }
 
-fn register(client: &ScavengerContractClient, env: &Env, role: ParticipantRole) -> Address {
+fn register(client: &GreenTraceContractClient, env: &Env, role: ParticipantRole) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &role, &symbol_short!("p"), &0, &0);
     addr
 }
 
-fn make_waste(client: &ScavengerContractClient, env: &Env, recycler: &Address) -> u128 {
+fn make_waste(client: &GreenTraceContractClient, env: &Env, recycler: &Address) -> u128 {
     client.recycle_waste(&WasteType::Plastic, &10_000, recycler, &0, &0)
 }
 

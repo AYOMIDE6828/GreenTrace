@@ -16,7 +16,7 @@ Arguments:
   slot   Deployment slot to monitor (default: green)
 
 Environment:
-  NAMESPACE          Kubernetes namespace  (default: scavenger-prod)
+  NAMESPACE          Kubernetes namespace  (default: greentrace-prod)
   DURATION           Monitoring duration in seconds (default: 120)
   ERROR_THRESHOLD    Max errors in tail-100 logs before alerting (default: 10)
   PROMETHEUS_URL     Prometheus base URL  (default: http://localhost:9090)
@@ -24,7 +24,7 @@ EOF
   exit 0
 fi
 
-NAMESPACE="${NAMESPACE:-scavenger-prod}"
+NAMESPACE="${NAMESPACE:-greentrace-prod}"
 SLOT="${1:-green}"
 DURATION="${DURATION:-120}"
 ERROR_THRESHOLD="${ERROR_THRESHOLD:-10}"
@@ -50,22 +50,22 @@ query_prometheus() {
 
 check_pods() {
   local ready total
-  ready=$(kubectl get deployment "scavenger-${SLOT}" -n "$NAMESPACE" \
+  ready=$(kubectl get deployment "greentrace-${SLOT}" -n "$NAMESPACE" \
     -o jsonpath='{.status.readyReplicas}' 2>/dev/null || echo "0")
-  total=$(kubectl get deployment "scavenger-${SLOT}" -n "$NAMESPACE" \
+  total=$(kubectl get deployment "greentrace-${SLOT}" -n "$NAMESPACE" \
     -o jsonpath='{.spec.replicas}' 2>/dev/null || echo "0")
   echo "${ready:-0}/${total:-0}"
 }
 
 check_errors() {
-  kubectl logs -l "app=scavenger,slot=${SLOT}" \
+  kubectl logs -l "app=greentrace,slot=${SLOT}" \
     -n "$NAMESPACE" \
     --tail=100 \
     2>/dev/null | grep -ic "error\|exception\|panic" || echo "0"
 }
 
 check_restarts() {
-  kubectl get pods -l "app=scavenger,slot=${SLOT}" \
+  kubectl get pods -l "app=greentrace,slot=${SLOT}" \
     -n "$NAMESPACE" \
     -o jsonpath='{range .items[*]}{.status.containerStatuses[0].restartCount}{"\n"}{end}' \
     2>/dev/null | awk '{s+=$1} END {print s+0}'
@@ -94,8 +94,8 @@ while true; do
   PODS=$(check_pods)
   ERRORS=$(check_errors)
   RESTARTS=$(check_restarts)
-  CPU=$(query_prometheus "avg(rate(container_cpu_usage_seconds_total{pod=~\"scavenger-${SLOT}-.*\",namespace=\"${NAMESPACE}\"}[2m]))")
-  MEM=$(query_prometheus "avg(container_memory_working_set_bytes{pod=~\"scavenger-${SLOT}-.*\",namespace=\"${NAMESPACE}\"})")
+  CPU=$(query_prometheus "avg(rate(container_cpu_usage_seconds_total{pod=~\"greentrace-${SLOT}-.*\",namespace=\"${NAMESPACE}\"}[2m]))")
+  MEM=$(query_prometheus "avg(container_memory_working_set_bytes{pod=~\"greentrace-${SLOT}-.*\",namespace=\"${NAMESPACE}\"})")
 
   printf "%-20s %-12s %-10s %-10s %-10s %-10s\n" \
     "$TIMESTAMP" "$PODS" "$ERRORS" "$RESTARTS" "$CPU" "$MEM"
@@ -113,7 +113,7 @@ done
 echo ""
 if [ "$FAILED" -eq 1 ]; then
   echo "RESULT: DEPLOYMENT UNHEALTHY - consider rollback:"
-  echo "  kubectl patch service scavenger -n ${NAMESPACE} -p '{\"spec\":{\"selector\":{\"slot\":\"blue\"}}}'"
+  echo "  kubectl patch service greentrace -n ${NAMESPACE} -p '{\"spec\":{\"selector\":{\"slot\":\"blue\"}}}'"
   exit 1
 else
   echo "RESULT: DEPLOYMENT HEALTHY"

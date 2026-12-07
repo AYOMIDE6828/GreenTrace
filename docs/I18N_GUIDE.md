@@ -1,6 +1,6 @@
 # i18n Process Guide
 
-This document describes the internationalization (i18n) architecture, translation workflow, and contribution process for the Scavngr frontend.
+This document describes the internationalization (i18n) architecture, translation workflow, and contribution process for the GreenTrace frontend.
 
 ## Supported Languages
 

@@ -36,7 +36,7 @@ jobs:
           cd backend && cargo build --release
 
       - name: Build Frontend
-        run: pnpm --filter scavngr-frontend run build
+        run: pnpm --filter greentrace-frontend run build
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2
@@ -47,15 +47,15 @@ jobs:
       - name: Push to ECR
         run: |
           aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com
-          docker build -t scavenger-backend:latest -f backend/Dockerfile backend/
-          docker tag scavenger-backend:latest ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/scavenger-backend:latest
-          docker push ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/scavenger-backend:latest
+          docker build -t greentrace-backend:latest -f backend/Dockerfile backend/
+          docker tag greentrace-backend:latest ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/greentrace-backend:latest
+          docker push ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.us-east-1.amazonaws.com/greentrace-backend:latest
 
       - name: Deploy to Kubernetes
         run: |
-          aws eks update-kubeconfig --name scavenger-cluster --region us-east-1
+          aws eks update-kubeconfig --name greentrace-cluster --region us-east-1
           kubectl apply -f k8s/deployment.yml
-          kubectl rollout status deployment/scavenger-backend -n default
+          kubectl rollout status deployment/greentrace-backend -n default
 
   test-deployment:
     name: Test Deployment
@@ -71,5 +71,5 @@ jobs:
           node-version: '18'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter scavenger-integration-tests typecheck
-      - run: pnpm --filter scavenger-integration-tests test
+      - run: pnpm --filter greentrace-integration-tests typecheck
+      - run: pnpm --filter greentrace-integration-tests test

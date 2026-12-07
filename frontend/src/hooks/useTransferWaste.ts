@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -51,7 +51,7 @@ export function useTransferWaste(): UseTransferWasteResult {
       if (!StrKey.isValidEd25519PublicKey(to)) throw new Error('Invalid recipient address.')
       if (to === address) throw new Error('Cannot transfer waste to yourself.')
 
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

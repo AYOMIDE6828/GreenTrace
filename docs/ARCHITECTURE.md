@@ -1,8 +1,8 @@
-# Scavngr System Architecture
+# GreenTrace System Architecture
 
 ## Overview
 
-Scavngr is a decentralized recycling platform built on Stellar blockchain using Soroban smart contracts. The system connects recyclers, collectors, and manufacturers in a transparent supply chain with built-in incentive mechanisms.
+GreenTrace is a decentralized recycling platform built on Stellar blockchain using Soroban smart contracts. The system connects recyclers, collectors, and manufacturers in a transparent supply chain with built-in incentive mechanisms.
 
 ## System Architecture Diagram
 

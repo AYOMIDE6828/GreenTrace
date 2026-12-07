@@ -19,7 +19,7 @@
  * | internal                     | 500  | Unexpected server error            |
  */
 
-import type { ErrorEnvelope } from '@scavngr/types'
+import type { ErrorEnvelope } from '@greentrace/types'
 
 // ── Error code registry ───────────────────────────────────────────────────────
 

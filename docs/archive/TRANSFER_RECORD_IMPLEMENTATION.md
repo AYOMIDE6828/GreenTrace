@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the implementation of Soroban storage support for the `TransferRecord` struct, enabling safe and efficient storage of transfer records in the Scavenger smart contract.
+This document describes the implementation of Soroban storage support for the `TransferRecord` struct, enabling safe and efficient storage of transfer records in the GreenTrace smart contract.
 
 ## Implementation Details
 
@@ -320,4 +320,4 @@ Potential improvements:
 
 ## Conclusion
 
-The TransferRecord implementation provides a robust, efficient, and secure foundation for tracking transfers in the Scavenger ecosystem. With comprehensive testing, deterministic storage, and careful attention to gas optimization, it's ready for production use.
+The TransferRecord implementation provides a robust, efficient, and secure foundation for tracking transfers in the GreenTrace ecosystem. With comprehensive testing, deterministic storage, and careful attention to gas optimization, it's ready for production use.

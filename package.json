@@ -1,9 +1,9 @@
 {
-    "name": "scavenger",
+    "name": "greentrace",
     "private": true,
     "packageManager": "pnpm@12.11.2",
     "scripts": {
-        "test:integration": "pnpm --filter scavenger-integration-tests test",
+        "test:integration": "pnpm --filter greentrace-integration-tests test",
         "format": "./frontend/node_modules/.bin/prettier --write .",
         "format:check": "./frontend/node_modules/.bin/prettier --check ."
     },

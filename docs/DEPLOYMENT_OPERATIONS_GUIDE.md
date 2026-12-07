@@ -1,6 +1,6 @@
 # Deployment & Operations Guide
 
-Comprehensive guide for deploying and operating Scavngr across all environments.
+Comprehensive guide for deploying and operating GreenTrace across all environments.
 
 ---
 
@@ -57,7 +57,7 @@ cargo build --target wasm32-unknown-unknown --release
 
 # Optimise (reduces fees)
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Verify output
 ls -lh target/wasm32-unknown-unknown/release/*.optimized.wasm
@@ -67,7 +67,7 @@ ls -lh target/wasm32-unknown-unknown/release/*.optimized.wasm
 
 ```bash
 CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source testnet-deployer \
   --network testnet)
 
@@ -169,17 +169,17 @@ soroban keys generate mainnet-deployer
 cd stellar-contract
 cargo build --target wasm32-unknown-unknown --release
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # Verify WASM hash matches expected (from CI artifact)
-sha256sum target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm
+sha256sum target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm
 ```
 
 ### Step 3 — Deploy to Mainnet
 
 ```bash
 MAINNET_CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source mainnet-deployer \
   --network public)
 
@@ -273,7 +273,7 @@ indexer_ledger_lag_seconds
 ```yaml
 # config/prometheus-rules.yml
 groups:
-  - name: scavngr
+  - name: greentrace
     rules:
       - alert: HighContractErrorRate
         expr: |
@@ -344,7 +344,7 @@ Soroban contracts are immutable — "upgrades" deploy a new contract and migrate
 ```bash
 # 1. Deploy new contract version
 NEW_CONTRACT_ID=$(soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source deployer \
   --network testnet)
 
@@ -536,4 +536,4 @@ echo "Platform resumed at $(date -u)" >> ops-log.txt
 
 ---
 
-_Last updated: June 2026 | Maintained by: Scavngr Core Team_
+_Last updated: June 2026 | Maintained by: GreenTrace Core Team_

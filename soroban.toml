@@ -17,5 +17,5 @@ rpc-url = "https://rpc-futurenet.stellar.org"
 network-passphrase = "Test SDF Future Network ; October 2022"
 
 # Contract configuration
-[contracts.scavngr]
+[contracts.greentrace]
 path = "stellar-contract"

@@ -194,7 +194,7 @@ export function AppShell({ children }: PropsWithChildren) {
     <nav className="flex flex-col gap-1 p-4" data-onboarding="sidebar" aria-label="Main navigation">
       <div className="mb-4 flex items-center gap-2 px-2">
         <Recycle className="h-6 w-6 text-primary" aria-hidden="true" />
-        <span className="text-lg font-bold">Scavngr</span>
+        <span className="text-lg font-bold">GreenTrace</span>
       </div>
       {links.map((link) => {
         const Icon = link.icon
@@ -246,7 +246,7 @@ export function AppShell({ children }: PropsWithChildren) {
       <div className="flex flex-1 flex-col">
         {/* Header */}
         <header className="flex h-14 items-center justify-between border-b px-4">
-          <span className="text-sm font-medium md:hidden">Scavngr</span>
+          <span className="text-sm font-medium md:hidden">GreenTrace</span>
 
           <div className="mx-4 hidden flex-1 md:flex" data-onboarding="search">
             <SearchBar />

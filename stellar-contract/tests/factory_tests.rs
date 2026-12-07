@@ -9,7 +9,7 @@ mod factories;
 use factories::*;
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, WasteType};
 
 // ── ParticipantFactory tests ──────────────────────────────────────────────────
 

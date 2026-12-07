@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Scavngr backend (Rust/serde) and the frontend/indexer (TypeScript) share a
+The GreenTrace backend (Rust/serde) and the frontend/indexer (TypeScript) share a
 type contract through `packages/types/src/index.ts`. Because the two sides are
 maintained independently there is a risk of _silent contract drift_:
 

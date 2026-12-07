@@ -5,13 +5,13 @@ import { Material } from '@/api/types'
 import { useToast } from '@/hooks/useToast'
 import { cacheKeys } from '@/lib/queryClient'
 import { queryCachePolicy } from '@/lib/queryCachePolicy'
-import { useScavengerClient } from '@/hooks/useScavengerClient'
+import { useGreenTraceClient } from '@/hooks/useGreenTraceClient'
 
 /**
  * Contract for `useWasteList`:
  *
  * - Reads the connected wallet address from `WalletContext` and the contract
- *   client from the consolidated `useScavengerClient` hook.
+ *   client from the consolidated `useGreenTraceClient` hook.
  * - Loads the participant's waste materials plus the contract admin address
  *   via a React Query cache entry (which owns loading/error state and reload
  *   semantics).
@@ -27,7 +27,7 @@ export function useWasteList() {
   const { address } = useWallet()
   const toast = useToast()
   const queryClient = useQueryClient()
-  const getClient = useScavengerClient()
+  const getClient = useGreenTraceClient()
 
   const wastesQuery = useQuery({
     queryKey: cacheKeys.wasteList(address ?? ''),

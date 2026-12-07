@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Conflict Resolution Process
 
-This document describes how technical and interpersonal conflicts are handled in the Scavngr project.
+This document describes how technical and interpersonal conflicts are handled in the GreenTrace project.
 
 ---
 

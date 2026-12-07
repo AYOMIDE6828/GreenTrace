@@ -1,6 +1,6 @@
 # Hot Endpoints Load Testing Guide
 
-This document describes the load testing strategy for the high-traffic ("hot") endpoints in the Scavenger platform, as specified in issue #950.
+This document describes the load testing strategy for the high-traffic ("hot") endpoints in the GreenTrace platform, as specified in issue #950.
 
 ## Overview
 

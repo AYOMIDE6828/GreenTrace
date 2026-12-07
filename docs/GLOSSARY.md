@@ -1,8 +1,8 @@
-# Scavngr Glossary and Terminology Guide
+# GreenTrace Glossary and Terminology Guide
 
 ## Overview
 
-This glossary defines **all** technical and domain-specific terms used in the Scavngr project.
+This glossary defines **all** technical and domain-specific terms used in the GreenTrace project.
 Terms are organised alphabetically with cross-references to related documentation and source code.
 
 > **How to read this document**
@@ -43,7 +43,7 @@ The lowest `CertificationLevel` (0–10 wastes processed). Earns a 1.0× reward 
 See: [Certification Levels](#certification-level).
 
 **Blockchain** ⛓  
-The Stellar network's distributed ledger on which the Scavngr smart contract is deployed.
+The Stellar network's distributed ledger on which the GreenTrace smart contract is deployed.
 Each transaction is recorded immutably and visible to all participants.
 
 **Budget** 💰  
@@ -104,7 +104,7 @@ that a waste item's details are correct. Confirmed waste is eligible for incenti
 See: `confirm_waste_details`.
 
 **Contract** ⛓  
-The Scavngr Soroban smart contract, written in Rust and deployed as a WASM binary on the
+The GreenTrace Soroban smart contract, written in Rust and deployed as a WASM binary on the
 Stellar blockchain. Entry point: `stellar-contract/src/lib.rs`.
 
 **Contamination** ♻  
@@ -474,7 +474,7 @@ required. See: [Migration Guide](./MIGRATION_GUIDE.md#version-compatibility-matr
 ## W
 
 **WASM** ⛓  
-WebAssembly. The binary format used to deploy Soroban smart contracts. The Scavngr contract
+WebAssembly. The binary format used to deploy Soroban smart contracts. The GreenTrace contract
 is compiled with `cargo build --target wasm32-unknown-unknown --release` and optimised with
 `soroban contract optimize`.
 

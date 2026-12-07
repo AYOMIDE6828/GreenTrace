@@ -34,14 +34,14 @@ function defaultPollIntervalMs(): number {
 }
 
 /**
- * Main client for interacting with the Scavngr Soroban smart contract.
+ * Main client for interacting with the GreenTrace Soroban smart contract.
  *
  * Provides typed wrappers for all contract functions, handling
  * transaction building, simulation, signing, submission, and polling.
  *
  * @example
  * ```ts
- * const client = new ScavengerClient({
+ * const client = new GreenTraceClient({
  *   rpcUrl: 'https://soroban-testnet.stellar.org',
  *   networkPassphrase: 'Test SDF Network ; September 2025',
  *   contractId: 'CC...',
@@ -51,7 +51,7 @@ function defaultPollIntervalMs(): number {
  * console.log(metrics.total_wastes_count)
  * ```
  */
-export class ScavengerClient {
+export class GreenTraceClient {
   private contract: Contract
   private server: SorobanRpc.Server
   private networkPassphrase: string
@@ -60,7 +60,7 @@ export class ScavengerClient {
   private signingStrategy: SigningStrategy | null = null
 
   /**
-   * Create a new ScavengerClient.
+   * Create a new GreenTraceClient.
    *
    * @param options - Connection and configuration options.
    */

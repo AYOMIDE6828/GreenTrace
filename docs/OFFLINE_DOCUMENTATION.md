@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Scavenger application includes comprehensive offline mode capabilities, allowing users to continue working even when they lose internet connectivity. All changes made offline are automatically synchronized when the connection is restored.
+The GreenTrace application includes comprehensive offline mode capabilities, allowing users to continue working even when they lose internet connectivity. All changes made offline are automatically synchronized when the connection is restored.
 
 ## Architecture
 

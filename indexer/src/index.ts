@@ -12,7 +12,7 @@ async function main() {
   // #1159: Fail fast on startup if required vars are missing.
   validateConfig()
 
-  logger.info('Starting Scavngr indexer', {
+  logger.info('Starting GreenTrace indexer', {
     rpcUrl: config.stellar.rpcUrl,
     contractId: config.stellar.contractId
   })

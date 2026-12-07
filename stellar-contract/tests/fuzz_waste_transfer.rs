@@ -5,8 +5,8 @@ proptest! {
     #[test]
     fn fuzz_waste_transfer_valid_ids(waste_id in 0u64..=1000u64) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let from = Address::generate(&env);
@@ -32,8 +32,8 @@ proptest! {
         lon in -180i32..=180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let from = Address::generate(&env);
@@ -55,8 +55,8 @@ proptest! {
     #[test]
     fn fuzz_waste_transfer_note_lengths(note_len in 0usize..=1000usize) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, stellar_scavngr_contract::Contract);
-        let client = stellar_scavngr_contract::Client::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, stellar_greentrace_contract::Contract);
+        let client = stellar_greentrace_contract::Client::new(&env, &contract_id);
 
         let admin = Address::generate(&env);
         let from = Address::generate(&env);

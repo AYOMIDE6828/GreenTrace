@@ -1,4 +1,4 @@
-# Scavenger Backend — Structured Logging Convention
+# GreenTrace Backend — Structured Logging Convention
 
 > Issue #1074 · Updated by #1313
 
@@ -80,13 +80,13 @@ log::warn!(
 
 ```logql
 # All errors across all services
-{app="scavenger-backend"} | json | outcome="error"
+{app="greentrace-backend"} | json | outcome="error"
 
 # Errors in the notifications service only
-{app="scavenger-backend"} | json | service="notifications", outcome="error"
+{app="greentrace-backend"} | json | service="notifications", outcome="error"
 
 # All operations for a specific user
-{app="scavenger-backend"} | json | user_id="user-123"
+{app="greentrace-backend"} | json | user_id="user-123"
 ```
 
 ## Banned Patterns
@@ -120,7 +120,7 @@ emits a **single-line JSON object** to stdout (debug/info) or stderr (warn/error
 {
   "timestamp": "2026-09-30T08:20:16.429Z",
   "level": "info",
-  "message": "Starting Scavngr indexer",
+  "message": "Starting GreenTrace indexer",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "contractId": "CA..."
 }

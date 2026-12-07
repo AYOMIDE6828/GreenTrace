@@ -2,7 +2,7 @@
 
 ## Stack Overview
 
-Scavenger uses a comprehensive monitoring stack:
+GreenTrace uses a comprehensive monitoring stack:
 
 - **Prometheus**: Metrics collection and time-series storage
 - **Grafana**: Visualization and dashboarding
@@ -90,7 +90,7 @@ docker-compose -f docker-compose.monitoring.yml -f docker-compose.observability.
 Deploy monitoring with Helm:
 
 ```bash
-helm install scavenger-monitoring ./k8s/monitoring
+helm install greentrace-monitoring ./k8s/monitoring
 ```
 
 ## Best Practices
@@ -116,10 +116,10 @@ Violations are automatically alerted.
 
 ### Service Down Alert
 
-1. Check pod status: `kubectl get pods -n scavenger`
-2. View logs: `kubectl logs deployment/scavenger-backend`
+1. Check pod status: `kubectl get pods -n greentrace`
+2. View logs: `kubectl logs deployment/greentrace-backend`
 3. Check resource limits: `kubectl describe deployment`
-4. Restart if needed: `kubectl rollout restart deployment/scavenger-backend`
+4. Restart if needed: `kubectl rollout restart deployment/greentrace-backend`
 
 ### High Error Rate Alert
 

@@ -21,18 +21,18 @@
 #![allow(dead_code)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 
 /// Register a fresh contract instance and return a client for it.
-pub fn make_client(env: &Env) -> ScavengerContractClient<'_> {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    ScavengerContractClient::new(env, &contract_id)
+pub fn make_client(env: &Env) -> GreenTraceContractClient<'_> {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    GreenTraceContractClient::new(env, &contract_id)
 }
 
 /// Register a fresh contract, mock all auths, and initialize an admin.
 ///
 /// Returns `(client, admin)`.
-pub fn setup_admin(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+pub fn setup_admin(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
     let client = make_client(env);
     let admin = Address::generate(env);
@@ -43,7 +43,7 @@ pub fn setup_admin(env: &Env) -> (ScavengerContractClient<'_>, Address) {
 /// Register a participant with the given role using a short, deterministic name.
 pub fn register_participant_with_role(
     env: &Env,
-    client: &ScavengerContractClient,
+    client: &GreenTraceContractClient,
     role: ParticipantRole,
     name: &str,
 ) -> Address {
@@ -55,7 +55,7 @@ pub fn register_participant_with_role(
 /// `setup_admin` plus a single registered recycler participant.
 ///
 /// Returns `(client, admin, recycler)`.
-pub fn setup_with_recycler(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
+pub fn setup_with_recycler(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
     let (client, admin) = setup_admin(env);
     let recycler = register_participant_with_role(env, &client, ParticipantRole::Recycler, "recycler");
     (client, admin, recycler)
@@ -64,7 +64,7 @@ pub fn setup_with_recycler(env: &Env) -> (ScavengerContractClient<'_>, Address, 
 /// `setup_admin` plus one registered participant of each common role.
 ///
 /// Returns `(client, admin, recycler, collector, manufacturer)`.
-pub fn setup_full_env(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address, Address) {
+pub fn setup_full_env(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address, Address) {
     let (client, admin) = setup_admin(env);
     let recycler = register_participant_with_role(env, &client, ParticipantRole::Recycler, "recycler");
     let collector = register_participant_with_role(env, &client, ParticipantRole::Collector, "col");

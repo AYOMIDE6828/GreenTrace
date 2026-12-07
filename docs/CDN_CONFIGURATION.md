@@ -1,6 +1,6 @@
 # CDN Configuration
 
-Scavenger uses AWS CloudFront for global content delivery, optimized cache policies, and monitored invalidation workflows.
+GreenTrace uses AWS CloudFront for global content delivery, optimized cache policies, and monitored invalidation workflows.
 
 ## Architecture
 
@@ -38,9 +38,9 @@ The CloudFront distribution is configured with path-based cache behavior:
 1. **Create S3 Origin**
 
 ```bash
-aws s3 mb s3://scavenger-app-cdn
+aws s3 mb s3://greentrace-app-cdn
 aws s3api put-bucket-versioning \
-  --bucket scavenger-app-cdn \
+  --bucket greentrace-app-cdn \
   --versioning-configuration Status=Enabled
 ```
 
@@ -55,7 +55,7 @@ aws cloudfront create-distribution-with-tags \
 
 ```bash
 # Point CNAME to CloudFront domain
-# scavenger.example.com -> d111111abcdef8.cloudfront.net
+# greentrace.example.com -> d111111abcdef8.cloudfront.net
 ```
 
 ## Cache Invalidation

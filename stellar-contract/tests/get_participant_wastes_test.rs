@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env, String, Vec};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_get_participant_wastes_returns_owned_ids() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Test waste");
@@ -40,8 +40,8 @@ fn test_get_participant_wastes_returns_owned_ids() {
 #[test]
 fn test_get_participant_wastes_empty_result() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     env.mock_all_auths();
@@ -65,8 +65,8 @@ fn test_get_participant_wastes_empty_result() {
 #[test]
 fn test_get_participant_wastes_unregistered_participant() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let unregistered_user = Address::generate(&env);
 
@@ -80,8 +80,8 @@ fn test_get_participant_wastes_unregistered_participant() {
 #[test]
 fn test_get_participant_wastes_multiple_participants() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -135,8 +135,8 @@ fn test_get_participant_wastes_multiple_participants() {
 #[test]
 fn test_get_participant_wastes_updates_after_transfer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let sender = Address::generate(&env);
     let receiver = Address::generate(&env);
@@ -194,8 +194,8 @@ fn test_get_participant_wastes_updates_after_transfer() {
 #[test]
 fn test_get_participant_wastes_after_multiple_transfers() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -262,8 +262,8 @@ fn test_get_participant_wastes_after_multiple_transfers() {
 #[test]
 fn test_get_participant_wastes_all_waste_types() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "All types test");
@@ -300,8 +300,8 @@ fn test_get_participant_wastes_all_waste_types() {
 #[test]
 fn test_get_participant_wastes_large_number() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Large test");
@@ -343,8 +343,8 @@ fn test_get_participant_wastes_large_number() {
 #[test]
 fn test_get_participant_wastes_consistency() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Consistency test");
@@ -381,8 +381,8 @@ fn test_get_participant_wastes_consistency() {
 #[test]
 fn test_get_participant_wastes_after_verification() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let submitter = Address::generate(&env);
     let verifier = Address::generate(&env);
@@ -425,8 +425,8 @@ fn test_get_participant_wastes_after_verification() {
 #[test]
 fn test_get_participant_wastes_order() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Order test");
@@ -459,8 +459,8 @@ fn test_get_participant_wastes_order() {
 #[test]
 fn test_get_participant_wastes_no_side_effects() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "Side effects test");

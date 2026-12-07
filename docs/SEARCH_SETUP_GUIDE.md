@@ -30,8 +30,8 @@ Expected response:
 
 ```json
 {
-  "name" : "scavenger-node-1",
-  "cluster_name" : "scavenger-cluster",
+  "name" : "greentrace-node-1",
+  "cluster_name" : "greentrace-cluster",
   "version" : { ... }
 }
 ```
@@ -105,7 +105,7 @@ brew services start elastic/tap/elasticsearch-full
 Create indices for different document types:
 
 ```rust
-use scavenger_backend::search::{SearchClient, SearchIndex, IndexConfig, IndexMapping, field_builders};
+use greentrace_backend::search::{SearchClient, SearchIndex, IndexConfig, IndexMapping, field_builders};
 
 // Connect to Elasticsearch
 let config = SearchClientConfig {

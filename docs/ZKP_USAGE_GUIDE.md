@@ -1,6 +1,6 @@
 # Zero-Knowledge Proof Usage Guide
 
-_Issue #816 — Scavngr Soroban Contract_
+_Issue #816 — GreenTrace Soroban Contract_
 
 ## Overview
 

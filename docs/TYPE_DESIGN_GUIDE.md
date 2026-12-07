@@ -1,6 +1,6 @@
 # Type Design Guide
 
-_Issue #815 — Scavngr Soroban Contract_
+_Issue #815 — GreenTrace Soroban Contract_
 
 ## Principles
 

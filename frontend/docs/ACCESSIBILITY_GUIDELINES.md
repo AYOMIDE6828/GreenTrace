@@ -1,6 +1,6 @@
 # Accessibility Guidelines for Form Components
 
-This document outlines accessibility requirements and best practices for all form components in the Scavenger application.
+This document outlines accessibility requirements and best practices for all form components in the GreenTrace application.
 
 ## Overview
 

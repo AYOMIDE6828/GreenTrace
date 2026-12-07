@@ -1,6 +1,6 @@
 # Getting Started
 
-This is the single authoritative guide for setting up Scavenger locally.
+This is the single authoritative guide for setting up GreenTrace locally.
 If you find setup instructions elsewhere in the repo, treat them as
 outdated pointers to this file.
 
@@ -50,8 +50,8 @@ picks it up automatically inside the repo.
 ## Clone and install
 
 ```bash
-git clone <repo-url> scavenger
-cd scavenger
+git clone <repo-url> greentrace
+cd greentrace
 ```
 
 Install dependencies in each workspace you will run:
@@ -104,7 +104,7 @@ Compose starts these services:
 | Service    | Port | Purpose                                                                                      |
 | ---------- | ---- | -------------------------------------------------------------------------------------------- |
 | `stellar`  | 8000 | Standalone Stellar network (Horizon + Soroban RPC)                                           |
-| `postgres` | 5432 | Indexer database (`scavngr`; `scripts/seed-test-data.sql` creates the schema on first start) |
+| `postgres` | 5432 | Indexer database (`greentrace`; `scripts/seed-test-data.sql` creates the schema on first start) |
 | `redis`    | 6379 | Cache                                                                                        |
 | `backend`  | 8080 | REST API                                                                                     |
 | `indexer`  | 3001 | Event indexer                                                                                |
@@ -135,7 +135,7 @@ curl "http://localhost:8000/friendbot?addr=$(soroban keys address local-deployer
 # Build and deploy
 cargo build --target wasm32-unknown-unknown --release
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source local-deployer \
   --network standalone
 
@@ -176,7 +176,7 @@ cargo test --test '*'            # integration tests
 
 ```bash
 cd backend
-cargo run --bin scavenger-backend
+cargo run --bin greentrace-backend
 cargo test
 ```
 
@@ -240,7 +240,7 @@ docker compose stop                              # stop, keep volumes
 docker compose down -v                           # stop and destroy volumes (fresh start)
 docker compose exec backend cargo test
 docker compose exec indexer npm test
-docker compose exec postgres psql -U scavngr scavngr
+docker compose exec postgres psql -U greentrace greentrace
 docker compose exec redis redis-cli FLUSHALL
 ```
 

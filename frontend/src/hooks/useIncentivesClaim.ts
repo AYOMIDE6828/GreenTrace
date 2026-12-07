@@ -34,7 +34,7 @@ export function useIncentivesClaim() {
     mutationFn: async (_incentiveId: number) => {
       // The actual on-chain claim is handled by distributeRewards in the contract.
       // Here we simulate the claim action — in a real integration this would call
-      // ScavengerClient.distributeRewards or a dedicated claim endpoint.
+      // GreenTraceClient.distributeRewards or a dedicated claim endpoint.
       // For now we resolve immediately; the optimistic update handles the UI.
       return Promise.resolve()
     },

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide documents security best practices for developers and users of the Scavenger platform, following OWASP guidelines and Stellar security standards.
+This guide documents security best practices for developers and users of the GreenTrace platform, following OWASP guidelines and Stellar security standards.
 
 ## Secure Coding Guidelines
 
@@ -170,8 +170,8 @@ async function authenticateWithWallet() {
   const challenge = StellarSdk.Utils.buildChallenge({
     serverPublicKey: SERVER_PUBLIC_KEY,
     clientPublicKey: userPublicKey,
-    homeDomain: 'scavenger.app',
-    web_auth_domain: 'scavenger.app',
+    homeDomain: 'greentrace.example',
+    web_auth_domain: 'greentrace.example',
     timeout: 300
   })
 
@@ -218,8 +218,8 @@ import QRCode from 'qrcode'
 
 async function setupTOTP(userId: string) {
   const secret = speakeasy.generateSecret({
-    name: `Scavenger (${userId})`,
-    issuer: 'Scavenger',
+    name: `GreenTrace (${userId})`,
+    issuer: 'GreenTrace',
     length: 32
   })
 
@@ -483,7 +483,7 @@ pub fn add_weight(env: &Env, waste_id: u64, weight: u128) -> Result<(), Error> {
 
 ## Access Control Patterns
 
-Correct access control is the single most important security property of the Scavngr contract. Every state-mutating function must verify **who is calling** and **what they are permitted to do**.
+Correct access control is the single most important security property of the GreenTrace contract. Every state-mutating function must verify **who is calling** and **what they are permitted to do**.
 
 ### Principle of Least Privilege
 

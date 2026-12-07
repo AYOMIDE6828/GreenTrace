@@ -2,13 +2,13 @@ mod common;
 use common::event_helpers::*;
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, IntoVal, Symbol, TryIntoVal, Vec};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── shared setup ─────────────────────────────────────────────────────────────
 
-fn setup_recycler(env: &Env) -> (ScavengerContractClient<'_>, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup_recycler(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let recycler = Address::generate(env);
     env.mock_all_auths();
     client.register_participant(
@@ -80,8 +80,8 @@ fn test_waste_registered_event_fields() {
 #[test]
 fn test_waste_registered_event_multiple_wastes() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let recycler1 = Address::generate(&env);
     let recycler2 = Address::generate(&env);
     env.mock_all_auths();

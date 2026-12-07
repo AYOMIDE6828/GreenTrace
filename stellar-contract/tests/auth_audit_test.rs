@@ -11,13 +11,13 @@
 #[cfg(test)]
 use soroban_sdk::{testutils::Address as _, Address, Env, String, Symbol, Vec};
 
-use crate::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use crate::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 fn setup() -> (
     Env,
-    ScavengerContractClient<'static>,
+    GreenTraceContractClient<'static>,
     Address,
     Address,
     Address,
@@ -26,8 +26,8 @@ fn setup() -> (
     let env = Env::default();
     env.mock_all_auths();
 
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -147,8 +147,8 @@ fn test_set_token_address_unauthorized() {
 fn test_register_participant_no_auth() {
     let env = Env::default();
     // No mock_all_auths — auth will fail
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
 
     // Initialize with mocked auth just for setup
     env.mock_all_auths();
@@ -494,13 +494,13 @@ fn test_end_auction_creator_authorized() {
 #[cfg(test)]
 use soroban_sdk::{testutils::Address as _, Address, Env, String, Symbol, Vec};
 
-use crate::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use crate::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 fn setup() -> (
     Env,
-    ScavengerContractClient<'static>,
+    GreenTraceContractClient<'static>,
     Address,
     Address,
     Address,
@@ -509,8 +509,8 @@ fn setup() -> (
     let env = Env::default();
     env.mock_all_auths();
 
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -630,8 +630,8 @@ fn test_set_token_address_unauthorized() {
 fn test_register_participant_no_auth() {
     let env = Env::default();
     // No mock_all_auths — auth will fail
-    let id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &id);
+    let id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &id);
 
     // Initialize with mocked auth just for setup
     env.mock_all_auths();

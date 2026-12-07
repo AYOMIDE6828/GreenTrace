@@ -81,8 +81,8 @@ impl<R: SigningRepository> SigningService for DefaultSigningService<R> {
     fn documentation(&self) -> serde_json::Value {
         serde_json::json!({
             "signing_architecture": "client-side",
-            "sdk_module": "packages/scavenger-sdk/src/signing.ts",
-            "description": "Transaction signing is performed client-side using the Freighter browser wallet or a secret-key strategy via the scavenger-sdk. The server exposes only a stateless /verify endpoint for audit use-cases.",
+            "sdk_module": "packages/greentrace-sdk/src/signing.ts",
+            "description": "Transaction signing is performed client-side using the Freighter browser wallet or a secret-key strategy via the greentrace-sdk. The server exposes only a stateless /verify endpoint for audit use-cases.",
             "server_endpoints": [
                 {
                     "method": "POST",

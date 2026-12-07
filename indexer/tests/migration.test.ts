@@ -11,7 +11,7 @@
  *
  * ── How to run ──────────────────────────────────────────────────────────────
  *   # From /indexer:
- *   DATABASE_URL=postgres://postgres:postgres@localhost:5432/scavngr_test \
+ *   DATABASE_URL=postgres://postgres:postgres@localhost:5432/greentrace_test \
  *     npx jest tests/migration.test.ts --runInBand
  *
  *   # In CI (assumes DATABASE_URL is set in the environment):
@@ -37,7 +37,7 @@ import * as path from 'path'
 // ─── Configuration ────────────────────────────────────────────────────────────
 
 const DATABASE_URL =
-  process.env.DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/scavngr_test'
+  process.env.DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/greentrace_test'
 
 const MIGRATIONS_DIR = path.join(__dirname, '../src/db/migrations')
 

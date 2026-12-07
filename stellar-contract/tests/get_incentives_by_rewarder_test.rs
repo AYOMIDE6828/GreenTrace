@@ -1,11 +1,11 @@
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_get_incentives_by_rewarder_empty() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -25,8 +25,8 @@ fn test_get_incentives_by_rewarder_empty() {
 #[test]
 fn test_get_incentives_by_rewarder_single() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -53,8 +53,8 @@ fn test_get_incentives_by_rewarder_single() {
 #[test]
 fn test_get_incentives_by_rewarder_multiple() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -102,8 +102,8 @@ fn test_get_incentives_by_rewarder_multiple() {
 #[test]
 fn test_get_incentives_by_rewarder_multiple_manufacturers() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer1 = Address::generate(&env);
     let manufacturer2 = Address::generate(&env);
@@ -170,8 +170,8 @@ fn test_get_incentives_by_rewarder_multiple_manufacturers() {
 #[test]
 fn test_get_incentives_by_rewarder_includes_inactive() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -218,8 +218,8 @@ fn test_get_incentives_by_rewarder_includes_inactive() {
 #[test]
 fn test_get_incentives_by_rewarder_returns_full_structs() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -253,8 +253,8 @@ fn test_get_incentives_by_rewarder_returns_full_structs() {
 #[test]
 fn test_get_incentives_by_rewarder_unregistered_address() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let unregistered = Address::generate(&env);
     env.mock_all_auths();
@@ -266,8 +266,8 @@ fn test_get_incentives_by_rewarder_unregistered_address() {
 #[test]
 fn test_get_incentives_by_rewarder_after_update() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -296,8 +296,8 @@ fn test_get_incentives_by_rewarder_after_update() {
 #[test]
 fn test_get_incentives_by_rewarder_preserves_order() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -327,8 +327,8 @@ fn test_get_incentives_by_rewarder_preserves_order() {
 #[test]
 fn test_get_incentives_by_rewarder_all_waste_types() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -379,8 +379,8 @@ fn test_get_incentives_by_rewarder_all_waste_types() {
 #[test]
 fn test_get_incentives_by_rewarder_no_side_effects() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -418,8 +418,8 @@ fn test_get_incentives_by_rewarder_no_side_effects() {
 #[test]
 fn test_get_incentives_by_rewarder_large_number() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -456,8 +456,8 @@ fn test_get_incentives_by_rewarder_large_number() {
 #[test]
 fn test_get_incentives_by_rewarder_with_varying_budgets() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();

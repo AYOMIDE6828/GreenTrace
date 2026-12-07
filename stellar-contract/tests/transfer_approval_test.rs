@@ -1,14 +1,14 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{
-    ParticipantRole, PendingTransferStatus, ScavengerContract, ScavengerContractClient, WasteType,
+use stellar_greentrace_contract::{
+    ParticipantRole, PendingTransferStatus, GreenTraceContract, GreenTraceContractClient, WasteType,
 };
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
     let collector = Address::generate(env);
@@ -19,7 +19,7 @@ fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) 
     (client, admin, recycler, collector)
 }
 
-fn submit_waste(client: &ScavengerContractClient<'_>, recycler: &Address) -> u128 {
+fn submit_waste(client: &GreenTraceContractClient<'_>, recycler: &Address) -> u128 {
     client.recycle_waste(&WasteType::Plastic, &5_000u128, recycler, &1_000_000, &2_000_000)
 }
 

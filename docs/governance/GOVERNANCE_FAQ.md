@@ -6,13 +6,13 @@ sidebar_position: 5
 
 # Governance FAQ
 
-Common questions about how the Scavngr project is run.
+Common questions about how the GreenTrace project is run.
 
 ---
 
 **Q: Who controls the project?**
 
-Scavngr is governed by its maintainers — a group of contributors with write access to the repository who share responsibility for code review, releases, and governance. There is no single controlling entity. The current maintainers are listed in [`.github/CODEOWNERS`](https://github.com/Xoulomon/Scavenger/blob/main/.github/CODEOWNERS).
+GreenTrace is governed by its maintainers — a group of contributors with write access to the repository who share responsibility for code review, releases, and governance. There is no single controlling entity. Repository administrators can assign review owners in [`.github/CODEOWNERS`](../../.github/CODEOWNERS).
 
 ---
 
@@ -42,19 +42,19 @@ Send a private message to any maintainer (contact information is in `SECURITY.md
 
 **Q: Can the project be forked?**
 
-Yes. Scavngr is MIT-licensed. You may fork, modify, and redistribute the codebase under the terms of the [MIT License](https://github.com/Xoulomon/Scavenger/blob/main/LICENSE).
+Yes. GreenTrace is MIT-licensed. You may fork, modify, and redistribute the codebase under the terms of the [MIT License](../../LICENSE).
 
 ---
 
 **Q: How does the project handle security vulnerabilities?**
 
-Please do **not** open a public GitHub issue for security vulnerabilities. Follow the responsible disclosure process described in [`SECURITY.md`](https://github.com/Xoulomon/Scavenger/blob/main/SECURITY.md). Maintainers will acknowledge receipt within 48 hours and aim to release a fix within 30 days for critical issues.
+Please do **not** open a public GitHub issue for security vulnerabilities. Follow the responsible disclosure process described in [`SECURITY.md`](../../SECURITY.md). Maintainers will acknowledge receipt within 48 hours and aim to release a fix within 30 days for critical issues.
 
 ---
 
 **Q: Is this project affiliated with the Stellar Development Foundation?**
 
-Scavngr is built on Stellar and participates in the Stellar Wave program, but it is an independent open-source project and is not affiliated with, endorsed by, or sponsored by the Stellar Development Foundation.
+GreenTrace is built on Stellar and participates in the Stellar Wave program, but it is an independent open-source project and is not affiliated with, endorsed by, or sponsored by the Stellar Development Foundation.
 
 ---
 
@@ -66,7 +66,7 @@ Very. All governance discussions happen on GitHub (public issues with the `gover
 
 **Q: Where can I follow project announcements?**
 
-Watch the [GitHub repository](https://github.com/Xoulomon/Scavenger) for releases and governance decisions. Subscribe to notifications on issues tagged `governance` or `release`.
+Watch the [GitHub repository](https://github.com/YOUR-ORG/GreenTrace) for releases and governance decisions. Subscribe to notifications on issues tagged `governance` or `release`.
 
 ---
 
@@ -78,4 +78,4 @@ Open a GitHub issue with the `enhancement` label. Describe the feature, its moti
 
 **Q: How are releases scheduled?**
 
-Scavngr follows a loose "release when ready" cadence rather than a fixed calendar schedule. Significant features and security fixes are released as they're ready. Patch releases for bug fixes are made promptly. All releases are tagged on GitHub and announced in the repository's Releases page.
+GreenTrace follows a loose "release when ready" cadence rather than a fixed calendar schedule. Significant features and security fixes are released as they're ready. Patch releases for bug fixes are made promptly. All releases are tagged on GitHub and announced in the repository's Releases page.

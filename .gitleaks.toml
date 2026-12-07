@@ -1,4 +1,4 @@
-# Gitleaks configuration for the Scavenger project
+# Gitleaks configuration for the GreenTrace project
 # Comprehensive secret scanning with allowlist for test fixtures
 #
 # Last reviewed: 2024-06-01 (see docs/DEPENDENCY_AUDIT.md)
@@ -42,7 +42,7 @@ regexes = [
   '''user:pass(word)?@''',
   # Known non-production dev credentials documented in the repo; these are
   # local-only and never valid against production systems.
-  '''scavenger_pass|scavngr_dev|dev_pass|dev_user''',
+  '''greentrace_pass|greentrace_dev|dev_pass|dev_user''',
   # Supabase anon key placeholder (public anon keys are not secrets, but the
   # placeholder form is allowlisted to avoid noise).
   '''SBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX''',

@@ -1,19 +1,19 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: scavenger
+  name: greentrace
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: scavenger
-  namespace: scavenger
+  name: greentrace
+  namespace: greentrace
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: scavenger-role
-  namespace: scavenger
+  name: greentrace-role
+  namespace: greentrace
 rules:
   - apiGroups: ['']
     resources: ['configmaps']
@@ -31,21 +31,21 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: scavenger-rolebinding
-  namespace: scavenger
+  name: greentrace-rolebinding
+  namespace: greentrace
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: scavenger-role
+  name: greentrace-role
 subjects:
   - kind: ServiceAccount
-    name: scavenger
-    namespace: scavenger
+    name: greentrace
+    namespace: greentrace
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: scavenger-cluster-role
+  name: greentrace-cluster-role
 rules:
   - apiGroups: ['']
     resources: ['nodes']
@@ -57,32 +57,32 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: scavenger-cluster-rolebinding
+  name: greentrace-cluster-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: scavenger-cluster-role
+  name: greentrace-cluster-role
 subjects:
   - kind: ServiceAccount
-    name: scavenger
-    namespace: scavenger
+    name: greentrace
+    namespace: greentrace
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: scavenger-pdb
-  namespace: scavenger
+  name: greentrace-pdb
+  namespace: greentrace
 spec:
   minAvailable: 2
   selector:
     matchLabels:
-      app: scavenger-contract
+      app: greentrace-contract
 ---
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: scavenger-quota
-  namespace: scavenger
+  name: greentrace-quota
+  namespace: greentrace
 spec:
   hard:
     requests.cpu: '10'

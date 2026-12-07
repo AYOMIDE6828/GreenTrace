@@ -1,6 +1,6 @@
 # Contributor Onboarding Guide
 
-Welcome to Scavngr! This guide walks new contributors through everything needed to go from zero to a merged pull request: environment setup, project structure, conventions, testing requirements, code review guidelines, and commit message standards.
+Welcome to GreenTrace! This guide walks new contributors through everything needed to go from zero to a merged pull request: environment setup, project structure, conventions, testing requirements, code review guidelines, and commit message standards.
 
 > For the full contribution policy, see [`CONTRIBUTING.md`](../CONTRIBUTING.md) at the repo root.
 
@@ -70,11 +70,11 @@ cargo install cargo-watch
 
 ```bash
 # 1. Fork the repo on GitHub, then clone your fork
-git clone https://github.com/<your-username>/Scavenger.git
-cd Scavenger
+git clone https://github.com/<your-username>/GreenTrace.git
+cd GreenTrace
 
 # 2. Add the upstream remote
-git remote add upstream https://github.com/Xoulomon/Scavenger.git
+git remote add upstream https://github.com/YOUR-ORG/GreenTrace.git
 
 # 3. Build the smart contract
 cargo build
@@ -142,7 +142,7 @@ cp frontend/.env.example frontend/.env
 ### Repository Layout
 
 ```
-Scavenger/
+GreenTrace/
 ├── stellar-contract/       # Soroban smart contract (Rust) — canonical logic
 │   └── src/
 │       ├── lib.rs          # Main contract: all public entry points
@@ -504,7 +504,7 @@ PR
 
 ## Getting Help
 
-- **GitHub Issues** — [github.com/Xoulomon/Scavenger/issues](https://github.com/Xoulomon/Scavenger/issues)
+- **GitHub Issues** — [github.com/YOUR-ORG/GreenTrace/issues](https://github.com/YOUR-ORG/GreenTrace/issues)
 - **GitHub Discussions** — ask questions and share ideas
 - **PR comments** — ideal for change-specific discussions
 - **Documentation** — see `docs/` for technical references
@@ -524,4 +524,4 @@ PR
 
 ---
 
-Thank you for contributing to Scavngr! Every contribution — whether a typo fix or a major feature — helps build a more sustainable planet. 🌍♻️
+Thank you for contributing to GreenTrace! Every contribution — whether a typo fix or a major feature — helps build a more sustainable planet. 🌍♻️

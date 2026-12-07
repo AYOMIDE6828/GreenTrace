@@ -23,7 +23,7 @@ describe('indexer config schema (#1786)', () => {
     expect(issues).toEqual([]);
     expect(value).toEqual({
       database: {
-        url: 'postgresql://localhost/scavenger',
+        url: 'postgresql://localhost/greentrace',
         maxConnections: 20,
         minConnections: 2,
         idleTimeoutMs: 30000,

@@ -1,8 +1,8 @@
-# Scavenger Documentation
+# GreenTrace Documentation
 
 - [Getting Started](getting-started.md) — single authoritative setup guide covering Rust, pnpm, Soroban CLI and docker-compose
 - [Contract Reference](contract-reference.md) — table of every contract entrypoint, arguments, auth requirements and error codes
-- [SDK API Reference](sdk-api-reference.md) — public API reference for `@scavngr/sdk` third-party integrators
+- [SDK API Reference](sdk-api-reference.md) — public API reference for `@greentrace/sdk` third-party integrators
 - [Backend REST API (OpenAPI)](api/openapi.json) — published OpenAPI specification for the backend REST API
 
 ## Architecture Decision Records

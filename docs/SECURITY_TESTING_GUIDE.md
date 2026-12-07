@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger uses two layers of security validation:
+GreenTrace uses two layers of security validation:
 
 1. **Security Tests** — executable test suites that verify security behaviour at runtime (this guide).
 2. **Security Scanning** — static analysis, dependency audits, and secrets scanning handled by `.github/workflows/security-scanning.yml` (SAST/CodeQL, npm audit, gitleaks, Trivy, OSSF Scorecard).

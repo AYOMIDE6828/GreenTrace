@@ -141,7 +141,7 @@ describe('Onboarding Functionality', () => {
       const steps = getOnboardingSteps('Recycler')
 
       expect(steps.length).toBeGreaterThan(5)
-      expect(steps[0].content).toContain('Welcome to Scavenger')
+      expect(steps[0].content).toContain('Welcome to GreenTrace')
       expect(steps.some((step) => step.target === '[data-onboarding="submit-waste"]')).toBe(true)
     })
 
@@ -183,7 +183,7 @@ describe('Onboarding Functionality', () => {
     it('should show welcome dialog when visible and not completed', () => {
       render(<OnboardingTutorial userRole="Recycler" isVisible={true} onComplete={() => {}} />)
 
-      expect(screen.getByText('Welcome to Scavenger!')).toBeInTheDocument()
+      expect(screen.getByText('Welcome to GreenTrace!')).toBeInTheDocument()
       expect(screen.getByText('Start Tour')).toBeInTheDocument()
       expect(screen.getByText('Skip Tutorial')).toBeInTheDocument()
     })
@@ -191,7 +191,7 @@ describe('Onboarding Functionality', () => {
     it('should not show dialog when not visible', () => {
       render(<OnboardingTutorial userRole="Recycler" isVisible={false} onComplete={() => {}} />)
 
-      expect(screen.queryByText('Welcome to Scavenger!')).not.toBeInTheDocument()
+      expect(screen.queryByText('Welcome to GreenTrace!')).not.toBeInTheDocument()
     })
 
     it('should handle "Don\'t show again" checkbox', () => {
@@ -222,7 +222,7 @@ describe('Onboarding Functionality', () => {
       fireEvent.click(startButton)
 
       // Dialog should close
-      expect(screen.queryByText('Welcome to Scavenger!')).not.toBeInTheDocument()
+      expect(screen.queryByText('Welcome to GreenTrace!')).not.toBeInTheDocument()
     })
   })
 
@@ -255,7 +255,7 @@ describe('Onboarding Functionality', () => {
       // Tutorial should be running (we can't easily test Joyride steps in unit tests)
       // but the dialog should be closed
       await waitFor(() => {
-        expect(screen.queryByText('Welcome to Scavenger!')).not.toBeInTheDocument()
+        expect(screen.queryByText('Welcome to GreenTrace!')).not.toBeInTheDocument()
       })
     })
 

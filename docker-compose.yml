@@ -1,4 +1,4 @@
-# Scavngr local development environment
+# GreenTrace local development environment
 #
 # This is the single base Compose file. Optional stacks are gated behind
 # Compose profiles so developers never have to guess a `-f` combination:
@@ -24,7 +24,7 @@
 # Kibana:               http://localhost:5601   (profile: logging)
 # Jaeger UI:            http://localhost:16686  (profile: logging)
 
-name: scavngr-dev
+name: greentrace-dev
 
 services:
   # ── Stellar standalone network ──────────────────────────────────────────────
@@ -46,16 +46,16 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: scavngr
-      POSTGRES_PASSWORD: scavngr_dev
-      POSTGRES_DB: scavngr
+      POSTGRES_USER: greentrace
+      POSTGRES_PASSWORD: greentrace_dev
+      POSTGRES_DB: greentrace
     ports:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/seed-test-data.sql:/docker-entrypoint-initdb.d/seed.sql:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U scavngr']
+      test: ['CMD-SHELL', 'pg_isready -U greentrace']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -82,7 +82,7 @@ services:
       - '8080:8080'
     environment:
       RUST_LOG: debug
-      DATABASE_URL: postgresql://scavngr:scavngr_dev@postgres:5432/scavngr
+      DATABASE_URL: postgresql://greentrace:greentrace_dev@postgres:5432/greentrace
       REDIS_URL: redis://redis:6379
       STORAGE_PATH: /tmp
       AWS_REGION: us-east-1
@@ -110,7 +110,7 @@ services:
     ports:
       - '3001:3001'
     environment:
-      DATABASE_URL: postgresql://scavngr:scavngr_dev@postgres:5432/scavngr
+      DATABASE_URL: postgresql://greentrace:greentrace_dev@postgres:5432/greentrace
       REDIS_URL: redis://redis:6379
       STELLAR_RPC_URL: http://stellar:8000/soroban/rpc
       NETWORK_PASSPHRASE: 'Standalone Network ; February 2017'

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive Participant data structure implementation for the Scavenger smart contract. The implementation provides role-based access control, location tracking, and statistics management for all participants in the recycling ecosystem.
+This document describes the comprehensive Participant data structure implementation for the GreenTrace smart contract. The implementation provides role-based access control, location tracking, and statistics management for all participants in the recycling ecosystem.
 
 ## Data Structure
 
@@ -419,4 +419,4 @@ Potential improvements:
 
 ## Conclusion
 
-The Participant implementation provides a robust, secure, and efficient foundation for managing participants in the Scavenger ecosystem. It enforces proper access control, maintains accurate statistics, and ensures data integrity through deterministic storage and overflow protection.
+The Participant implementation provides a robust, secure, and efficient foundation for managing participants in the GreenTrace ecosystem. It enforces proper access control, maintains accurate statistics, and ensures data integrity through deterministic storage and overflow protection.

@@ -7,9 +7,9 @@ use soroban_sdk::{
     testutils::{Address as _, Ledger},
     vec, Address, Env,
 };
-use stellar_scavngr_contract::{Error, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{Error, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn register_collector(client: &ScavengerContractClient, env: &Env) -> Address {
+fn register_collector(client: &GreenTraceContractClient, env: &Env) -> Address {
     let collector = Address::generate(env);
     client.register_participant(
         &collector,

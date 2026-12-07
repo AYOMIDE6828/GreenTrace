@@ -1,25 +1,25 @@
-# Authoritative Deployment manifest for the Scavenger backend.
+# Authoritative Deployment manifest for the GreenTrace backend.
 # Environment-specific values (replicas, image tags, resource sizing, env vars)
 # are provided by the Kustomize overlays in k8s/overlays/{dev,staging,prod}.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: scavenger-config
+  name: greentrace-config
   namespace: default
   labels:
-    app: scavenger-contract
+    app: greentrace-contract
 data:
   stellar_network: 'testnet'
-  api_url: 'http://scavenger-contract.default.svc.cluster.local'
+  api_url: 'http://greentrace-contract.default.svc.cluster.local'
   log_level: 'info'
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: scavenger-contract
+  name: greentrace-contract
   namespace: default
   labels:
-    app: scavenger-contract
+    app: greentrace-contract
     version: v1
 spec:
   replicas: 3
@@ -30,17 +30,17 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: scavenger-contract
+      app: greentrace-contract
   template:
     metadata:
       labels:
-        app: scavenger-contract
+        app: greentrace-contract
         version: v1
     spec:
-      serviceAccountName: scavenger-contract
+      serviceAccountName: greentrace-contract
       containers:
         - name: contract
-          image: ghcr.io/xoulomon/scavenger:latest
+          image: ghcr.io/your-org/greentrace-backend:latest
           imagePullPolicy: Always
           ports:
             - name: http
@@ -55,12 +55,12 @@ spec:
             - name: STELLAR_NETWORK
               valueFrom:
                 configMapKeyRef:
-                  name: scavenger-config
+                  name: greentrace-config
                   key: stellar_network
             - name: CONTRACT_ID
               valueFrom:
                 secretKeyRef:
-                  name: scavenger-secrets
+                  name: greentrace-secrets
                   key: contract_id
           resources:
             requests:
@@ -97,20 +97,20 @@ spec:
             - name: tmp
               mountPath: /tmp
             - name: config
-              mountPath: /etc/scavenger
+              mountPath: /etc/greentrace
               readOnly: true
             - name: secrets
-              mountPath: /etc/scavenger/secrets
+              mountPath: /etc/greentrace/secrets
               readOnly: true
       volumes:
         - name: tmp
           emptyDir: {}
         - name: config
           configMap:
-            name: scavenger-config
+            name: greentrace-config
         - name: secrets
           secret:
-            secretName: scavenger-secrets
+            secretName: greentrace-secrets
             optional: true
       affinity:
         podAntiAffinity:
@@ -122,16 +122,16 @@ spec:
                     - key: app
                       operator: In
                       values:
-                        - scavenger-contract
+                        - greentrace-contract
                 topologyKey: kubernetes.io/hostname
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: scavenger-contract
+  name: greentrace-contract
   namespace: default
   labels:
-    app: scavenger-contract
+    app: greentrace-contract
 spec:
   type: ClusterIP
   ports:
@@ -144,15 +144,15 @@ spec:
       targetPort: metrics
       protocol: TCP
   selector:
-    app: scavenger-contract
+    app: greentrace-contract
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: scavenger-frontend
+  name: greentrace-frontend
   namespace: default
   labels:
-    app: scavenger-frontend
+    app: greentrace-frontend
     version: v1
 spec:
   replicas: 2
@@ -163,16 +163,16 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: scavenger-frontend
+      app: greentrace-frontend
   template:
     metadata:
       labels:
-        app: scavenger-frontend
+        app: greentrace-frontend
         version: v1
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/xoulomon/scavenger-frontend:latest
+          image: ghcr.io/your-org/greentrace-frontend:latest
           imagePullPolicy: Always
           ports:
             - name: http
@@ -182,7 +182,7 @@ spec:
             - name: NEXT_PUBLIC_API_URL
               valueFrom:
                 configMapKeyRef:
-                  name: scavenger-config
+                  name: greentrace-config
                   key: api_url
           resources:
             requests:
@@ -216,10 +216,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: scavenger-frontend
+  name: greentrace-frontend
   namespace: default
   labels:
-    app: scavenger-frontend
+    app: greentrace-frontend
 spec:
   type: ClusterIP
   ports:
@@ -228,18 +228,18 @@ spec:
       targetPort: http
       protocol: TCP
   selector:
-    app: scavenger-frontend
+    app: greentrace-frontend
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: scavenger-contract-hpa
+  name: greentrace-contract-hpa
   namespace: default
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: scavenger-contract
+    name: greentrace-contract
   minReplicas: 3
   maxReplicas: 10
   metrics:
@@ -276,12 +276,12 @@ spec:
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: scavenger-contract-pdb
+  name: greentrace-contract-pdb
   namespace: default
   labels:
-    app: scavenger-contract
+    app: greentrace-contract
 spec:
   minAvailable: 2
   selector:
     matchLabels:
-      app: scavenger-contract
+      app: greentrace-contract

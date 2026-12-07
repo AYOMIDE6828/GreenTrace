@@ -2,7 +2,7 @@
 ///
 /// Comprehensive tests for performance tracking and regression detection,
 /// including baseline establishment, comparison scripts, and threshold documentation.
-use stellar_scavngr_contract::benchmark_regression::{
+use stellar_greentrace_contract::benchmark_regression::{
     BenchmarkResult, BenchmarkSuite, MetricType, PerformanceBaseline, PerformanceThresholds, RegressionDetector,
 };
 
@@ -584,7 +584,7 @@ fn test_performance_tracking_methodology() {
 // Regression Enforcement Tests (Issue #1271)
 // ═════════════════════════════════════════════════════════════════════════════
 
-use stellar_scavngr_contract::benchmark_regression::{BenchmarkResult, BenchmarkSuite, MetricType, RegressionDetector};
+use stellar_greentrace_contract::benchmark_regression::{BenchmarkResult, BenchmarkSuite, MetricType, RegressionDetector};
 
 #[test]
 fn test_assert_no_regression_passes_when_no_regression() {
@@ -694,7 +694,7 @@ fn test_threshold_enforcement_documentation() {
     ## Updating Thresholds
     When intentionally updating thresholds:
     1. Document the reason in the commit message
-    2. Run `cargo test --package stellar-scavngr-contract benchmark_regression_test`
+    2. Run `cargo test --package stellar-greentrace-contract benchmark_regression_test`
     3. Verify no false positives with `cargo bench`
     4. Update `PerformanceThresholds::default()` values accordingly
     "#;

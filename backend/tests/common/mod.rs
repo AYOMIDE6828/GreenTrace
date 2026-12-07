@@ -53,7 +53,7 @@ impl TestEnv {
             Postgres::default()
                 .with_env_var("POSTGRES_USER", "test")
                 .with_env_var("POSTGRES_PASSWORD", "test")
-                .with_env_var("POSTGRES_DB", "scavenger_test"),
+                .with_env_var("POSTGRES_DB", "greentrace_test"),
         )
         .await
         .expect("failed to start Postgres container");
@@ -64,7 +64,7 @@ impl TestEnv {
 
         let pg_host = pg_container.get_host().await.expect("pg host");
         let pg_port = pg_container.get_host_port_ipv4(5432).await.expect("pg port");
-        let pg_url = format!("host={pg_host} port={pg_port} user=test password=test dbname=scavenger_test");
+        let pg_url = format!("host={pg_host} port={pg_port} user=test password=test dbname=greentrace_test");
 
         let redis_host = redis_container.get_host().await.expect("redis host");
         let redis_port = redis_container.get_host_port_ipv4(6379).await.expect("redis port");

@@ -1,6 +1,6 @@
 # Factory Helpers Guide
 
-This guide describes the factory pattern used across Scavenger for building test data. Factories provide type-safe, reusable builders for creating test entities with sensible defaults.
+This guide describes the factory pattern used across GreenTrace for building test data. Factories provide type-safe, reusable builders for creating test entities with sensible defaults.
 
 ## Overview
 
@@ -388,5 +388,5 @@ When writing a new test:
 ## Running the factory tests
 
 ```bash
-cargo test -p stellar-scavngr-contract factory
+cargo test -p stellar-greentrace-contract factory
 ```

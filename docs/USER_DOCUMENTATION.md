@@ -1,4 +1,4 @@
-# Scavngr User Documentation
+# GreenTrace User Documentation
 
 Complete guide for platform end users — recyclers, collectors, and manufacturers.
 
@@ -20,9 +20,9 @@ Complete guide for platform end users — recyclers, collectors, and manufacture
 
 ## Getting Started
 
-### What is Scavngr?
+### What is GreenTrace?
 
-Scavngr is a decentralised recycling platform on the Stellar blockchain. It connects three types of participants in a transparent supply chain:
+GreenTrace is a decentralised recycling platform on the Stellar blockchain. It connects three types of participants in a transparent supply chain:
 
 - **Recyclers** — collect waste materials and submit them to the platform
 - **Collectors** — receive, sort, and verify materials from recyclers
@@ -44,7 +44,7 @@ Every action — registration, submission, transfer, reward — is recorded on-c
 1. **Install Freighter** → https://www.freighter.app
 2. **Create an account** in Freighter and save your secret key securely
 3. **Fund your account** — on testnet: visit https://friendbot.stellar.org and enter your address
-4. **Open Scavngr** → connect your wallet → register your role
+4. **Open GreenTrace** → connect your wallet → register your role
 5. **Start submitting waste or creating incentives**
 
 ---
@@ -422,8 +422,8 @@ A: The manufacturer's budget ran out. They need to create a new incentive or add
 | **Ledger**              | A block in the Stellar blockchain; new ledger every ~5 seconds            |
 | **Stroop**              | The smallest unit of XLM: 1 XLM = 10,000,000 stroops                      |
 | **Freighter**           | The recommended Stellar browser wallet extension                          |
-| **Soroban**             | Stellar's smart contract platform, which powers Scavngr                   |
-| **Contract ID**         | The on-chain address of the Scavngr smart contract                        |
+| **Soroban**             | Stellar's smart contract platform, which powers GreenTrace                   |
+| **Contract ID**         | The on-chain address of the GreenTrace smart contract                        |
 | **Transaction Hash**    | A unique identifier for each blockchain transaction                       |
 | **Gas / Fee**           | Transaction fee paid in XLM to process actions on Stellar                 |
 | **Deactivated**         | A waste item removed from circulation (cannot be transferred or verified) |
@@ -433,14 +433,14 @@ A: The manufacturer's budget ran out. They need to create a new incentive or add
 
 ## Video Tutorials List
 
-The following video tutorials are planned or available for the Scavngr platform.
+The following video tutorials are planned or available for the GreenTrace platform.
 
 ### Getting Started
 
 | #   | Title                                    | Duration | Topics                                             |
 | --- | ---------------------------------------- | -------- | -------------------------------------------------- |
 | 1   | Setting Up Your Stellar Wallet           | 5 min    | Install Freighter, create account, fund on testnet |
-| 2   | Connecting to Scavngr for the First Time | 3 min    | Connect wallet, navigate the UI                    |
+| 2   | Connecting to GreenTrace for the First Time | 3 min    | Connect wallet, navigate the UI                    |
 | 3   | Registering as a Recycler                | 4 min    | Registration form, approving in Freighter          |
 
 ### Recycler Tutorials
@@ -475,7 +475,7 @@ The following video tutorials are planned or available for the Scavngr platform.
 | 14  | Carbon Credit Calculation Explained    | 4 min    | CO₂ rates, how credits are calculated |
 | 15  | Security Best Practices                | 6 min    | Key management, avoiding scams        |
 
-> 📹 Videos are hosted on the [Scavngr YouTube channel](https://youtube.com/@scavngr). Community-contributed tutorials are welcome — see CONTRIBUTING.md.
+> Community-contributed tutorials are welcome. See CONTRIBUTING.md.
 
 ---
 

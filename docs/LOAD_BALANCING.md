@@ -143,10 +143,10 @@ Caching: Cache static assets
 
 ```bash
 # Using Apache Bench
-ab -n 10000 -c 100 https://api.scavenger.com/health
+ab -n 10000 -c 100 https://api.greentrace.example/health
 
 # Using wrk
-wrk -t12 -c400 -d30s https://api.scavenger.com/health
+wrk -t12 -c400 -d30s https://api.greentrace.example/health
 ```
 
 ### Failover Testing

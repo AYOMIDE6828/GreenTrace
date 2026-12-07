@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the changes made to implement comprehensive Soroban storage support for the Waste struct in the Scavenger smart contract for issue #23.
+This document summarizes the changes made to implement comprehensive Soroban storage support for the Waste struct in the GreenTrace smart contract for issue #23.
 
 ## Changes Made
 

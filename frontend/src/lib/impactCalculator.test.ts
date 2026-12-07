@@ -81,6 +81,6 @@ describe('buildShareText', () => {
     expect(text).toContain('km not driven')
     expect(text).toContain('trees')
     expect(text).toContain('200 litres')
-    expect(text).toContain('#Scavngr')
+    expect(text).toContain('#GreenTrace')
   })
 })

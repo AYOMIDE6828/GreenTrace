@@ -1,5 +1,5 @@
 -- Migration: 001_initial_schema
--- Scavngr indexer schema
+-- GreenTrace indexer schema
 
 CREATE TABLE IF NOT EXISTS sync_status (
   id SERIAL PRIMARY KEY,

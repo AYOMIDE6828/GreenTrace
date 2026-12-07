@@ -9,7 +9,7 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   cat <<EOF
 Usage: $(basename "$0") [region] [action] [--help]
 
-Perform or query multi-region Route53 failover for the Scavenger platform.
+Perform or query multi-region Route53 failover for the GreenTrace platform.
 
 Arguments:
   region   Target region for failover (default: reads from env)
@@ -18,7 +18,7 @@ Arguments:
 Environment:
   PRIMARY_REGION     Primary AWS region    (default: us-east-1)
   SECONDARY_REGION   Secondary AWS region  (default: us-east-2)
-  DOMAIN             Application domain    (default: scavenger.app)
+  DOMAIN             Application domain    (default: greentrace.example)
   AWS_PROFILE        AWS CLI profile       (default: default)
 EOF
   exit 0
@@ -29,7 +29,7 @@ ACTION="${2:-status}"
 
 PRIMARY_REGION="${PRIMARY_REGION:-us-east-1}"
 SECONDARY_REGION="${SECONDARY_REGION:-us-east-2}"
-DOMAIN="${DOMAIN:-scavenger.app}"
+DOMAIN="${DOMAIN:-greentrace.example}"
 PROFILE="${AWS_PROFILE:-default}"
 
 failover_to_secondary() {
@@ -37,7 +37,7 @@ failover_to_secondary() {
   
   echo "Checking secondary region health..."
   aws route53 health-check-status \
-    --health-check-id "$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$SECONDARY_REGION-scavenger.$DOMAIN'].Id" --output text --profile "$PROFILE")" \
+    --health-check-id "$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$SECONDARY_REGION-greentrace.$DOMAIN'].Id" --output text --profile "$PROFILE")" \
     --profile "$PROFILE"
   
   echo "Updating Route53 failover records..."
@@ -52,10 +52,10 @@ failover_to_secondary() {
             "Type": "A",
             "SetIdentifier": "primary",
             "Failover": "PRIMARY",
-            "HealthCheckId": "'"$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$PRIMARY_REGION-scavenger.$DOMAIN'].Id" --output text --profile "$PROFILE")"'",
+            "HealthCheckId": "'"$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$PRIMARY_REGION-greentrace.$DOMAIN'].Id" --output text --profile "$PROFILE")"'",
             "AliasTarget": {
-              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names scavenger-primary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
-              "DNSName": "'"$(aws elbv2 describe-load-balancers --names scavenger-primary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
+              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names greentrace-primary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
+              "DNSName": "'"$(aws elbv2 describe-load-balancers --names greentrace-primary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
               "EvaluateTargetHealth": true
             },
             "Failover": "PRIMARY",
@@ -69,10 +69,10 @@ failover_to_secondary() {
             "Type": "A",
             "SetIdentifier": "secondary",
             "Failover": "SECONDARY",
-            "HealthCheckId": "'"$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$SECONDARY_REGION-scavenger.$DOMAIN'].Id" --output text --profile "$PROFILE")"'",
+            "HealthCheckId": "'"$(aws route53 list-health-checks --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='$SECONDARY_REGION-greentrace.$DOMAIN'].Id" --output text --profile "$PROFILE")"'",
             "AliasTarget": {
-              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names scavenger-secondary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$SECONDARY_REGION")"'",
-              "DNSName": "'"$(aws elbv2 describe-load-balancers --names scavenger-secondary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$SECONDARY_REGION")"'",
+              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names greentrace-secondary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$SECONDARY_REGION")"'",
+              "DNSName": "'"$(aws elbv2 describe-load-balancers --names greentrace-secondary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$SECONDARY_REGION")"'",
               "EvaluateTargetHealth": true
             },
             "Failover": "SECONDARY",
@@ -100,8 +100,8 @@ failover_to_primary() {
             "SetIdentifier": "primary",
             "Failover": "PRIMARY",
             "AliasTarget": {
-              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names scavenger-primary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
-              "DNSName": "'"$(aws elbv2 describe-load-balancers --names scavenger-primary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
+              "HostedZoneId": "'"$(aws elbv2 describe-load-balancers --names greentrace-primary --query "LoadBalancers[0].CanonicalHostedZoneId" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
+              "DNSName": "'"$(aws elbv2 describe-load-balancers --names greentrace-primary --query "LoadBalancers[0].DNSName" --output text --profile "$PROFILE" --region "$PRIMARY_REGION")"'",
               "EvaluateTargetHealth": true
             }
           }
@@ -120,11 +120,11 @@ status() {
   echo ""
   
   echo "Route53 health checks:"
-  aws route53 list-health-checks --query "HealthChecks[?contains(HealthCheckConfig.FullyQualifiedDomainName, 'scavenger')].[Id,HealthCheckConfig.FullyQualifiedDomainName,HealthCheckConfig.Type]" --output table --profile "$PROFILE"
+  aws route53 list-health-checks --query "HealthChecks[?contains(HealthCheckConfig.FullyQualifiedDomainName, 'greentrace')].[Id,HealthCheckConfig.FullyQualifiedDomainName,HealthCheckConfig.Type]" --output table --profile "$PROFILE"
   
   echo ""
   echo "VPC Peering connections:"
-  aws ec2 describe-vpc-peering-connections --filters "Name=tag:Project,Values=scavenger" --query "VpcPeeringConnections[*].[VpcPeeringConnectionId,Status.Code]" --output table --profile "$PROFILE" --region "$PRIMARY_REGION"
+  aws ec2 describe-vpc-peering-connections --filters "Name=tag:Project,Values=greentrace" --query "VpcPeeringConnections[*].[VpcPeeringConnectionId,Status.Code]" --output table --profile "$PROFILE" --region "$PRIMARY_REGION"
 }
 
 case "$ACTION" in

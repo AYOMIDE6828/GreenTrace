@@ -12,7 +12,7 @@ Usage: $(basename "$0") [url] [threads] [connections]
 Run a wrk load test against the given URL.
 
 Arguments:
-  url          Target URL         (default: https://api.scavenger.com)
+  url          Target URL         (default: https://api.greentrace.example)
   threads      Thread count       (default: 12)
   connections  Connection count   (default: 400)
 EOF

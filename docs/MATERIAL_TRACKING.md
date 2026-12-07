@@ -1,7 +1,7 @@
 # Material Tracking System
 
 The `Material` struct provides a comprehensive system for tracking recyclable materials
-in the Scavngr ecosystem.
+in the GreenTrace ecosystem.
 
 ## Material Struct
 

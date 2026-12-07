@@ -6,7 +6,7 @@ const API_URL = process.env.API_URL || 'http://localhost:3000/api'
 /**
  * Reentrancy Security Tests
  *
- * These tests target reentrancy vulnerabilities in the Scavenger platform.
+ * These tests target reentrancy vulnerabilities in the GreenTrace platform.
  * Reentrancy attacks occur when an external call re-enters a contract function
  * before the first invocation completes, potentially allowing double-spending,
  * duplicate state mutations, or logic bypass.

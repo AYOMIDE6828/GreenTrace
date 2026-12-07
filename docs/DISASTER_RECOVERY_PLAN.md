@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the comprehensive disaster recovery procedures for the Scavenger platform, including backup strategies, recovery procedures, and incident response runbooks.
+This document outlines the comprehensive disaster recovery procedures for the GreenTrace platform, including backup strategies, recovery procedures, and incident response runbooks.
 
 ## Recovery Objectives
 

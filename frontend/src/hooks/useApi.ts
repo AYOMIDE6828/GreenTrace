@@ -1,10 +1,10 @@
 /**
- * useApi — returns a ready-to-use ScavengerClient built from the current
+ * useApi — returns a ready-to-use GreenTraceClient built from the current
  * ContractContext config and Stellar network settings.
  *
  * Contract:
  *   Inputs:  none (reads `config` from `ContractContext`).
- *   Outputs: a memoized `ScavengerClient` instance.
+ *   Outputs: a memoized `GreenTraceClient` instance.
  *   Semantics:
  *     - The client is re-created only when `config.rpcUrl`,
  *       `config.contractId`, or `networkConfig.networkPassphrase` change;
@@ -44,7 +44,7 @@
  * For REST calls, use the centralized typed client from '@/services/apiClient'
  * (see `useApiClient` below) instead of ad-hoc fetch calls.
  *
- * Backwards-compatibility: the public signature `useApi(): ScavengerClient`
+ * Backwards-compatibility: the public signature `useApi(): GreenTraceClient`
  * is unchanged. The returned client is the same instance consumed by the
  * shared transaction-status module (see `@/hooks/useTransactionStatus`), so
  * existing callers require no changes.
@@ -53,19 +53,19 @@
  *   passphrase, ensuring the client is rebuilt if network settings change.
  */
 import { useMemo } from 'react'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
 import { ApiClient, createApiClient } from '@/services/apiClient'
 
-export function useApi(): ScavengerClient {
+export function useApi(): GreenTraceClient {
   const { config } = useContract()
   const { rpcUrl, contractId } = config
   const { networkPassphrase } = networkConfig
 
   return useMemo(
     () =>
-      new ScavengerClient({
+      new GreenTraceClient({
         rpcUrl,
         networkPassphrase,
         contractId

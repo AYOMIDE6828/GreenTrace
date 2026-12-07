@@ -42,4 +42,4 @@ Deserialize)]` and are exercised transitively by the remaining round-trip
 test and by any handler-level test that touches these types. No unique
 branch of application logic was only reachable through the removed tests
 — they asserted properties of derived trait implementations, not of
-`scavenger_backend` business logic. No coverage regression expected.
+`greentrace_backend` business logic. No coverage regression expected.

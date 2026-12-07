@@ -27,9 +27,9 @@ resource "aws_vpc_peering_connection" "cross_region" {
   auto_accept   = false
 
   tags = {
-    Name        = "scavenger-cross-region-${var.environment}"
+    Name        = "greentrace-cross-region-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -39,9 +39,9 @@ resource "aws_vpc_peering_connection_accepter" "cross_region" {
   auto_accept               = true
 
   tags = {
-    Name        = "scavenger-cross-region-${var.environment}"
+    Name        = "greentrace-cross-region-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -65,7 +65,7 @@ resource "aws_route" "secondary_to_primary" {
 # Primary region ALB
 resource "aws_lb" "primary" {
   provider           = aws.primary
-  name               = "scavenger-primary-${var.environment}"
+  name               = "greentrace-primary-${var.environment}"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_primary.id]
@@ -74,15 +74,15 @@ resource "aws_lb" "primary" {
   enable_deletion_protection = var.environment == "prod"
 
   tags = {
-    Name        = "scavenger-primary-alb-${var.environment}"
+    Name        = "greentrace-primary-alb-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
 resource "aws_lb_target_group" "primary" {
   provider     = aws.primary
-  name         = "scavenger-primary-${var.environment}"
+  name         = "greentrace-primary-${var.environment}"
   port         = var.container_port
   protocol     = "HTTP"
   vpc_id       = var.vpc_id_primary
@@ -100,7 +100,7 @@ resource "aws_lb_target_group" "primary" {
 
   tags = {
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -121,7 +121,7 @@ resource "aws_lb_listener" "primary_https" {
 # Secondary region ALB
 resource "aws_lb" "secondary" {
   provider           = aws.secondary
-  name               = "scavenger-secondary-${var.environment}"
+  name               = "greentrace-secondary-${var.environment}"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_secondary.id]
@@ -130,15 +130,15 @@ resource "aws_lb" "secondary" {
   enable_deletion_protection = var.environment == "prod"
 
   tags = {
-    Name        = "scavenger-secondary-alb-${var.environment}"
+    Name        = "greentrace-secondary-alb-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
 resource "aws_lb_target_group" "secondary" {
   provider     = aws.secondary
-  name         = "scavenger-secondary-${var.environment}"
+  name         = "greentrace-secondary-${var.environment}"
   port         = var.container_port
   protocol     = "HTTP"
   vpc_id       = var.vpc_id_secondary
@@ -156,7 +156,7 @@ resource "aws_lb_target_group" "secondary" {
 
   tags = {
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -187,9 +187,9 @@ resource "aws_route53_health_check" "primary" {
   child_health_threshold    = 2
 
   tags = {
-    Name        = "scavenger-primary-health-${var.environment}"
+    Name        = "greentrace-primary-health-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -205,16 +205,16 @@ resource "aws_route53_health_check" "secondary" {
   child_health_threshold    = 2
 
   tags = {
-    Name        = "scavenger-secondary-health-${var.environment}"
+    Name        = "greentrace-secondary-health-${var.environment}"
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
 # Security groups
 resource "aws_security_group" "alb_primary" {
   provider    = aws.primary
-  name        = "scavenger-alb-primary-${var.environment}"
+  name        = "greentrace-alb-primary-${var.environment}"
   description = "Security group for primary ALB"
   vpc_id      = var.vpc_id_primary
 
@@ -241,13 +241,13 @@ resource "aws_security_group" "alb_primary" {
 
   tags = {
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
 resource "aws_security_group" "alb_secondary" {
   provider    = aws.secondary
-  name        = "scavenger-alb-secondary-${var.environment}"
+  name        = "greentrace-alb-secondary-${var.environment}"
   description = "Security group for secondary ALB"
   vpc_id      = var.vpc_id_secondary
 
@@ -274,7 +274,7 @@ resource "aws_security_group" "alb_secondary" {
 
   tags = {
     Environment = var.environment
-    Project     = "scavenger"
+    Project     = "greentrace"
   }
 }
 
@@ -320,7 +320,7 @@ resource "aws_route53_record" "app_secondary" {
 # Cross-region data replication - S3 bucket
 resource "aws_s3_bucket" "replication" {
   provider   = aws.primary
-  bucket     = "scavenger-replication-${var.environment}-primary"
+  bucket     = "greentrace-replication-${var.environment}-primary"
   force_destroy = var.environment != "prod"
 }
 
@@ -348,7 +348,7 @@ resource "aws_s3_bucket_replication_configuration" "cross_region" {
 
 resource "aws_s3_bucket" "replication_secondary" {
   provider   = aws.secondary
-  bucket     = "scavenger-replication-${var.environment}-secondary"
+  bucket     = "greentrace-replication-${var.environment}-secondary"
   force_destroy = var.environment != "prod"
 }
 
@@ -363,7 +363,7 @@ resource "aws_s3_bucket_versioning" "replication_secondary" {
 # IAM role for replication
 resource "aws_iam_role" "replication" {
   provider = aws.primary
-  name     = "scavenger-replication-${var.environment}"
+  name     = "greentrace-replication-${var.environment}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"

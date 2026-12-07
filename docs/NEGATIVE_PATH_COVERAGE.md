@@ -13,7 +13,7 @@ issue #1544: every listed test function exists in
 `stellar-contract/tests/negative_path_tests.rs` and the suite passes with
 
 ```bash
-cargo test -p stellar-scavngr-contract negative_path
+cargo test -p stellar-greentrace-contract negative_path
 ```
 
 ---
@@ -60,7 +60,7 @@ and alert the developer to update expected behaviour.
 ## Running the negative-path suite
 
 ```bash
-cargo test -p stellar-scavngr-contract negative_path
+cargo test -p stellar-greentrace-contract negative_path
 ```
 
 ## Coverage check (CI enforcement)

@@ -1,6 +1,6 @@
 # Frontend Developer Guide
 
-A quick-start reference for contributors to the Scavenger frontend.
+A quick-start reference for contributors to the GreenTrace frontend.
 
 ---
 
@@ -8,7 +8,7 @@ A quick-start reference for contributors to the Scavenger frontend.
 
 ```
 frontend/src/
-├── api/            # ScavengerClient, types, and API index
+├── api/            # GreenTraceClient, types, and API index
 ├── components/
 │   ├── layout/     # AppShell, navigation
 │   ├── modals/     # Transaction modals (RegisterWaste, TransferWaste, CreateIncentive)
@@ -95,14 +95,14 @@ The `PageFallback` wrapper in `ProtectedLayout` automatically shows a skeleton w
 
 ## Adding a New Contract Integration
 
-All contract calls go through `ScavengerClient` in `src/api/client.ts`. The pattern is:
+All contract calls go through `GreenTraceClient` in `src/api/client.ts`. The pattern is:
 
 ### Read (query)
 
 ```ts
 // src/hooks/useMyData.ts
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -114,7 +114,7 @@ export function useMyData() {
   return useQuery({
     queryKey: ['my-data', address],
     queryFn: async () => {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -131,7 +131,7 @@ export function useMyData() {
 ```ts
 // src/hooks/useMyAction.ts
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -144,7 +144,7 @@ export function useMyAction() {
   return useMutation({
     mutationFn: async (params: { foo: string }) => {
       if (!address) throw new Error('Wallet not connected.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -174,7 +174,7 @@ import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDial
 />
 ```
 
-### Adding a new method to ScavengerClient
+### Adding a new method to GreenTraceClient
 
 Add the method to `src/api/client.ts` following the existing pattern:
 

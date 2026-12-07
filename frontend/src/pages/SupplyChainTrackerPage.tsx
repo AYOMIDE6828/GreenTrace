@@ -1,7 +1,7 @@
 import { useState, useRef, useMemo } from 'react'
 import { Search, CheckCircle2, Clock, XCircle, Package } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { Waste } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -57,7 +57,7 @@ function useWasteById(wasteId: bigint | null) {
   return useQuery<Waste | null>({
     queryKey: cacheKeys.waste(wasteId?.toString()),
     queryFn: async () => {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

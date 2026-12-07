@@ -1,6 +1,6 @@
-# Scavenger Indexer
+# GreenTrace Indexer
 
-Stellar blockchain indexer for the Scavenger recycling platform.
+Stellar blockchain indexer for the GreenTrace recycling platform.
 
 ## Directory Structure
 

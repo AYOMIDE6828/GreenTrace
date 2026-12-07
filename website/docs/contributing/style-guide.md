@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Documentation Style Guide
 
-This guide establishes writing and formatting standards for Scavngr documentation.
+This guide establishes writing and formatting standards for GreenTrace documentation.
 
 ## Voice and Tone
 

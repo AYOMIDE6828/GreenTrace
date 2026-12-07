@@ -6,13 +6,13 @@ Property-based testing uses randomized inputs to verify that contract invariants
 
 ```bash
 # Run all property tests
-cargo test --package stellar-scavngr-contract --test property_tests
+cargo test --package stellar-greentrace-contract --test property_tests
 
 # Run with output
-cargo test --package stellar-scavngr-contract --test property_tests -- --nocapture
+cargo test --package stellar-greentrace-contract --test property_tests -- --nocapture
 
 # Run with more cases
-PROPTEST_CASES=1000 cargo test --package stellar-scavngr-contract --test property_tests
+PROPTEST_CASES=1000 cargo test --package stellar-greentrace-contract --test property_tests
 ```
 
 ## Invariants Tested

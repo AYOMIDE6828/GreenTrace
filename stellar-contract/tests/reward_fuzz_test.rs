@@ -37,7 +37,7 @@ proptest! {
     ///              behaviour.
     ///
     /// Percentages are constrained so collector_pct + owner_pct <= 100,
-    /// matching the guard in `ScavengerContract::initialize`.
+    /// matching the guard in `GreenTraceContract::initialize`.
     ///
     /// Corpus broadened (issue #929): weight_grams now includes the 0–999 g
     /// sub-kilogram range, reward_points extends to u64::MAX, and
@@ -78,7 +78,7 @@ proptest! {
     }
 
     /// Fuzz target mirroring the percentage-sum guard in
-    /// `ScavengerContract::set_percentages` / `set_collector_percentage` /
+    /// `GreenTraceContract::set_percentages` / `set_collector_percentage` /
     /// `set_owner_percentage` (issue #926's checked-add fix): `checked_add`
     /// must report overflow exactly when the true (widened) sum exceeds
     /// `u32::MAX`, and must otherwise report the exact widened sum — never a

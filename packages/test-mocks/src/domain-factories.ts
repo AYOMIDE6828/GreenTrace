@@ -10,7 +10,7 @@
  *
  * Usage:
  * ```ts
- * import { createParticipant, createWaste } from '@scavenger/test-mocks';
+ * import { createParticipant, createWaste } from '@greentrace/test-mocks';
  *
  * const recycler = createParticipant({ role: ParticipantRole.Recycler });
  * const waste = createWaste({ current_owner: recycler.address });

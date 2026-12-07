@@ -33,7 +33,7 @@ Use this guide to diagnose symptoms. For active incidents follow [incident-respo
 
 ```bash
 # Check recent error codes in structured logs
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=5m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=5m \
   | jq 'select(.status >= 500) | {code: .error_code, path: .path}' \
   | sort | uniq -c | sort -rn | head -20
 ```
@@ -45,16 +45,16 @@ kubectl logs -l app=scavenger-backend -n scavenger-backend --since=5m \
 curl -s https://horizon-testnet.stellar.org/ | jq '.network'
 
 # S3 connectivity
-aws s3 ls s3://scavenger-prod/ --region us-east-1
+aws s3 ls s3://greentrace-prod/ --region us-east-1
 
 # Database connectivity
-psql -h "$DB_HOST" -U "$DB_USER" -d scavenger_prod -c "SELECT 1;"
+psql -h "$DB_HOST" -U "$DB_USER" -d greentrace_prod -c "SELECT 1;"
 ```
 
 ### Step 3 — Correlate with recent deploys
 
 ```bash
-kubectl rollout history deployment/scavenger-backend -n scavenger-backend
+kubectl rollout history deployment/greentrace-backend -n greentrace-backend
 ```
 
 If a recent deploy correlates with the spike, trigger [Rollback](./deployment.md#rollback).
@@ -77,7 +77,7 @@ If a recent deploy correlates with the spike, trigger [Rollback](./deployment.md
 ### Step 1 — Identify slow endpoints
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=10m \
   | jq 'select(.duration_ms > 2000) | {path: .path, duration_ms: .duration_ms}' \
   | sort -t: -k2 -rn | head -20
 ```
@@ -85,7 +85,7 @@ kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
 ### Step 2 — Check resource pressure
 
 ```bash
-kubectl top pods -n scavenger-backend
+kubectl top pods -n greentrace-backend
 kubectl top nodes
 ```
 
@@ -94,7 +94,7 @@ If CPU > 80 %: scale up replicas (see [common-procedures.md](./common-procedures
 ### Step 3 — Check cache hit rate
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=5m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=5m \
   | jq 'select(.cache_hit != null) | .cache_hit' \
   | sort | uniq -c
 ```
@@ -122,7 +122,7 @@ If > 3 s, the Stellar RPC node is slow. Check status.stellar.org and consider sw
 ### Step 1 — Count active connections
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=5m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=5m \
   | jq 'select(.event == "ws_connected" or .event == "ws_disconnected")' \
   | jq -s 'group_by(.event) | map({(.[0].event): length}) | add'
 ```
@@ -153,7 +153,7 @@ curl -v -N \
   -H "Upgrade: websocket" \
   -H "Sec-WebSocket-Key: $(openssl rand -base64 16)" \
   -H "Sec-WebSocket-Version: 13" \
-  https://api.scavenger.io/ws 2>&1 | head -30
+  https://api.greentrace.example/ws 2>&1 | head -30
 ```
 
 Expected: `HTTP/1.1 101 Switching Protocols`.
@@ -205,7 +205,7 @@ Map the result code to a `ContractError` variant using [docs/ERROR_CODES.md](../
 ### Step 1 — Check export service logs
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=10m \
   | jq 'select(.service == "export")'
 ```
 
@@ -213,21 +213,21 @@ kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
 
 ```bash
 kubectl exec -it \
-  $(kubectl get pod -l app=scavenger-backend -n scavenger-backend -o name | head -1) \
-  -n scavenger-backend \
+  $(kubectl get pod -l app=greentrace-backend -n greentrace-backend -o name | head -1) \
+  -n greentrace-backend \
   -- df -h /tmp
 ```
 
 Large PDF exports write to `/tmp`. If disk is full, clear old export files:
 
 ```bash
-kubectl exec -it <pod-name> -n scavenger-backend -- find /tmp -name "*.pdf" -mmin +60 -delete
+kubectl exec -it <pod-name> -n greentrace-backend -- find /tmp -name "*.pdf" -mmin +60 -delete
 ```
 
 ### Step 3 — Verify S3 upload path
 
 ```bash
-aws s3 ls s3://scavenger-exports/ --region us-east-1
+aws s3 ls s3://greentrace-exports/ --region us-east-1
 ```
 
 If missing, the S3 bucket may be unreachable. Check IAM role and bucket policy.
@@ -275,7 +275,7 @@ curl -X DELETE "https://api.sendgrid.com/v3/suppression/bounces/user@example.com
 ### Step 1 — Identify affected IP
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=10m \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=10m \
   | jq 'select(.error_code == "rate_limit.exceeded") | .remote_addr' \
   | sort | uniq -c | sort -rn | head -10
 ```
@@ -305,7 +305,7 @@ CSRF tokens expire with the session. If the user has had the page open for a lon
 ### Step 3 — Check CORS configuration
 
 ```bash
-kubectl get deployment scavenger-backend -n scavenger-backend -o yaml \
+kubectl get deployment greentrace-backend -n greentrace-backend -o yaml \
   | grep ALLOWED_ORIGINS
 ```
 
@@ -319,10 +319,10 @@ The `ALLOWED_ORIGINS` env var must include the exact origin of the frontend (pro
 
 ```bash
 # Get crash reason
-kubectl describe pod <pod-name> -n scavenger-backend | grep -A 5 "Last State"
+kubectl describe pod <pod-name> -n greentrace-backend | grep -A 5 "Last State"
 
 # Get last startup logs
-kubectl logs <pod-name> -n scavenger-backend --previous
+kubectl logs <pod-name> -n greentrace-backend --previous
 ```
 
 Common causes:
@@ -343,7 +343,7 @@ Common causes:
 ### Step 1 — Check audit service logs
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=1h \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=1h \
   | jq 'select(.service == "audit")'
 ```
 
@@ -354,13 +354,13 @@ The audit service writes to an internal buffer. If the buffer fills (high-throug
 ### Step 3 — Check for database write errors
 
 ```bash
-kubectl logs -l app=scavenger-backend -n scavenger-backend --since=1h \
+kubectl logs -l app=greentrace-backend -n greentrace-backend --since=1h \
   | jq 'select(.error_code != null and .service == "audit")'
 ```
 
 If database errors, the database may have run out of connections. Check the connection pool:
 
 ```bash
-psql -h "$DB_HOST" -U "$DB_USER" -d scavenger_prod \
+psql -h "$DB_HOST" -U "$DB_USER" -d greentrace_prod \
   -c "SELECT count(*), state FROM pg_stat_activity GROUP BY state;"
 ```

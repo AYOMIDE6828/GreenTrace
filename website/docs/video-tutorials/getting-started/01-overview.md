@@ -1,6 +1,6 @@
 ---
 id: 01-overview
-title: 'Platform Overview — What is Scavngr?'
+title: 'Platform Overview — What is GreenTrace?'
 series: Getting Started
 episode: 1
 duration: '5:00'
@@ -8,7 +8,7 @@ youtube_id: ''
 sidebar_position: 1
 ---
 
-# Platform Overview — What is Scavngr?
+# Platform Overview — What is GreenTrace?
 
 **Duration**: ~5 minutes | **Audience**: All roles | **Prerequisites**: None
 
@@ -17,11 +17,11 @@ sidebar_position: 1
 
 ## Transcript
 
-**[0:00]** Welcome to Scavngr — the decentralized recycling platform built on the Stellar blockchain. In the next five minutes, I'll give you a high-level overview of what Scavngr is, who it's for, and how it works.
+**[0:00]** Welcome to GreenTrace — the decentralized recycling platform built on the Stellar blockchain. In the next five minutes, I'll give you a high-level overview of what GreenTrace is, who it's for, and how it works.
 
 **[0:20]** The recycling industry has a transparency problem. When you drop off a bag of plastic bottles, you have no way to verify it was actually recycled. Manufacturers who want to source recycled materials have no reliable way to track provenance. And recyclers often receive payments that are inconsistent or delayed.
 
-**[0:45]** Scavngr solves this by recording every step of the recycling supply chain on the Stellar blockchain. Every waste submission, every transfer, every reward payment is a public, immutable on-chain transaction.
+**[0:45]** GreenTrace solves this by recording every step of the recycling supply chain on the Stellar blockchain. Every waste submission, every transfer, every reward payment is a public, immutable on-chain transaction.
 
 **[1:05]** The platform has three types of participants. First, the **Recycler** — this is anyone who collects recyclable materials and submits them to the platform. Second, the **Collector** — they aggregate materials from multiple recyclers and transport them. Third, the **Manufacturer** — companies that process recycled materials and create incentive programs to attract the waste types they need.
 
@@ -45,7 +45,7 @@ sidebar_position: 1
 
 ## Key Concepts Covered
 
-- Scavngr platform overview and mission
+- GreenTrace platform overview and mission
 - Three participant roles: Recycler, Collector, Manufacturer
 - How the recycling supply chain works on-chain
 - Stellar blockchain and Soroban smart contracts
@@ -56,4 +56,4 @@ sidebar_position: 1
 
 - [Architecture Overview](/docs/architecture/overview)
 - [Getting Started: Install Freighter](/docs/video-tutorials/getting-started/02-freighter)
-- [GitHub Repository](https://github.com/Xoulomon/Scavenger)
+- [GitHub Repository](https://github.com/YOUR-ORG/GreenTrace)

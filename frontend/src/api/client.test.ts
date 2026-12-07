@@ -15,7 +15,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { ScavengerClient, type ClientOptions } from './client'
+import { GreenTraceClient, type ClientOptions } from './client'
 import { WasteType, Role } from './types'
 import type { Participant, Material, Incentive, GlobalMetrics, ParticipantStats } from './types'
 
@@ -116,23 +116,23 @@ const makeMetrics = (overrides: Partial<GlobalMetrics> = {}): GlobalMetrics => (
 //  Constructor
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — constructor', () => {
+describe('GreenTraceClient — constructor', () => {
   it('creates an instance with valid options', () => {
-    expect(() => new ScavengerClient(mockClientOptions)).not.toThrow()
+    expect(() => new GreenTraceClient(mockClientOptions)).not.toThrow()
   })
 
   it('stores RPC URL from options', () => {
-    const client = new ScavengerClient(mockClientOptions)
+    const client = new GreenTraceClient(mockClientOptions)
     expect(client).toBeDefined()
   })
 
   it('stores network passphrase from options', () => {
-    const client = new ScavengerClient(mockClientOptions)
+    const client = new GreenTraceClient(mockClientOptions)
     expect(client).toBeDefined()
   })
 
   it('initializes Contract with contractId', () => {
-    const client = new ScavengerClient(mockClientOptions)
+    const client = new GreenTraceClient(mockClientOptions)
     expect(client).toBeDefined()
   })
 })
@@ -141,11 +141,11 @@ describe('ScavengerClient — constructor', () => {
 //  Admin operations
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Admin operations', () => {
-  let client: ScavengerClient
+describe('GreenTraceClient — Admin operations', () => {
+  let client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -192,11 +192,11 @@ describe('ScavengerClient — Admin operations', () => {
 //  Participant operations
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Participant operations', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Participant operations', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -251,11 +251,11 @@ describe('ScavengerClient — Participant operations', () => {
 //  Material/Waste operations
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Material/Waste operations', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Material/Waste operations', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -356,11 +356,11 @@ describe('ScavengerClient — Material/Waste operations', () => {
 //  Incentive operations
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Incentive operations', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Incentive operations', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -437,11 +437,11 @@ describe('ScavengerClient — Incentive operations', () => {
 //  Metrics and stats
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Metrics and stats', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Metrics and stats', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -478,11 +478,11 @@ describe('ScavengerClient — Metrics and stats', () => {
 //  Legacy method aliases (deprecated)
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Legacy aliases (deprecated)', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Legacy aliases (deprecated)', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -517,11 +517,11 @@ describe('ScavengerClient — Legacy aliases (deprecated)', () => {
 //  Parameter validation
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Parameter validation', () => {
-  let _client: ScavengerClient
+describe('GreenTraceClient — Parameter validation', () => {
+  let _client: GreenTraceClient
 
   beforeEach(() => {
-    client = new ScavengerClient(mockClientOptions)
+    client = new GreenTraceClient(mockClientOptions)
     vi.clearAllMocks()
   })
 
@@ -568,14 +568,14 @@ describe('ScavengerClient — Parameter validation', () => {
 //  Client initialization variants
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe('ScavengerClient — Initialization variants', () => {
+describe('GreenTraceClient — Initialization variants', () => {
   it('initializes with testnet configuration', () => {
     const testnetOptions: ClientOptions = {
       rpcUrl: 'https://soroban-testnet.stellar.org',
       networkPassphrase: 'Test SDF Network ; September 2015',
       contractId: 'CBDTF4XOJBQ5EKMKQO3DYYOZWSX7LFQFQSLVGF3Z2DXFWW3OOQXCVLE'
     }
-    expect(() => new ScavengerClient(testnetOptions)).not.toThrow()
+    expect(() => new GreenTraceClient(testnetOptions)).not.toThrow()
   })
 
   it('initializes with mainnet configuration', () => {
@@ -584,11 +584,11 @@ describe('ScavengerClient — Initialization variants', () => {
       networkPassphrase: 'Public Global Stellar Network ; September 2015',
       contractId: 'CBDTF4XOJBQ5EKMKQO3DYYOZWSX7LFQFQSLVGF3Z2DXFWW3OOQXCVLE'
     }
-    expect(() => new ScavengerClient(mainnetOptions)).not.toThrow()
+    expect(() => new GreenTraceClient(mainnetOptions)).not.toThrow()
   })
 
   it('stores contract ID correctly', () => {
-    const client = new ScavengerClient(mockClientOptions)
+    const client = new GreenTraceClient(mockClientOptions)
     expect(client).toBeDefined()
   })
 })

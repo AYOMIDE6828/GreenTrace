@@ -9,7 +9,7 @@
 
 use actix_web::{test, web, App, HttpResponse};
 
-use scavenger_backend::middleware::{
+use greentrace_backend::middleware::{
     IdempotencyMiddleware, RateLimitConfig, RateLimitMiddleware, RequestIdMiddleware, ValidationMiddleware,
 };
 

@@ -1,15 +1,15 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{
-    calculate_carbon_credits, Material, ParticipantRole, RecyclingStats, ScavengerContract, ScavengerContractClient,
+use stellar_greentrace_contract::{
+    calculate_carbon_credits, Material, ParticipantRole, RecyclingStats, GreenTraceContract, GreenTraceContractClient,
     WasteType,
 };
 
-fn setup(env: &Env) -> (ScavengerContractClient, Address, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
     let name = symbol_short!("test");

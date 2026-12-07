@@ -26,16 +26,16 @@ vi.mock('@/lib/cacheKeys', () => ({
   }
 }))
 
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-// ScavengerClient speaks Soroban RPC (not REST HTTP) so MSW cannot intercept
+// ── Centralised GreenTraceClient mock (#1546) ──────────────────────────────────
+// GreenTraceClient speaks Soroban RPC (not REST HTTP) so MSW cannot intercept
 // its requests.  We use the shared mock factory so the mock shape is defined
 // in one place across all test files.
-import { createMockClient } from '@/test-utils/mockScavengerClient'
+import { createMockClient } from '@/test-utils/mockGreenTraceClient'
 
 const mockGetMetrics = vi.fn()
 
 vi.mock('@/api/client', () => ({
-  ScavengerClient: vi
+  GreenTraceClient: vi
     .fn()
     .mockImplementation(() => createMockClient({ getMetrics: mockGetMetrics }))
 }))

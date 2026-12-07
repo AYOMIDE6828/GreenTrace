@@ -19,8 +19,8 @@ test.describe('Complete Recycling Workflow', () => {
 
   test('User can complete full recycling workflow', async () => {
     // 1. Landing page loads successfully
-    await expect(page).toHaveTitle(/Scavngr/)
-    await expect(page.locator('h1')).toContainText('Scavngr')
+    await expect(page).toHaveTitle(/GreenTrace/)
+    await expect(page.locator('h1')).toContainText('GreenTrace')
 
     // 2. Connect wallet
     await page.click('button:has-text("Connect Wallet")')

@@ -5,11 +5,11 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     vec, Address, Env, IntoVal,
 };
-use stellar_scavngr_contract::{ScavengerContract, ScavengerContractClient};
+use stellar_greentrace_contract::{GreenTraceContract, GreenTraceContractClient};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
-    let client = ScavengerContractClient::new(env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(env, &env.register_contract(None, GreenTraceContract));
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     (client, admin)

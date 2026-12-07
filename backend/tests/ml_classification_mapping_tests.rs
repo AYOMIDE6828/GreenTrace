@@ -2,7 +2,7 @@
 //! (issue #1480). Exercises the public mapping surface only.
 
 use chrono::Utc;
-use scavenger_backend::services::ml_classification::{
+use greentrace_backend::services::ml_classification::{
     ClassificationPrediction, ClassificationRequest, ClassificationService, MockInferenceEngine, ModelVersion,
     WasteCategory,
 };
@@ -76,7 +76,7 @@ fn ready_service() -> ClassificationService {
 
 async fn classify_fixture(
     service: &ClassificationService,
-) -> scavenger_backend::services::ml_classification::ClassificationResult {
+) -> greentrace_backend::services::ml_classification::ClassificationResult {
     service
         .classify(ClassificationRequest {
             image: "fixture-image".to_string(),

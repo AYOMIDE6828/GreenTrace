@@ -2,27 +2,27 @@
 //! Transfer path validation test helpers.
 
 use crate::types::{ParticipantRole, WasteType};
-use crate::{ScavengerContract, ScavengerContractClient};
+use crate::{GreenTraceContract, GreenTraceContractClient};
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
-fn setup() -> (Env, ScavengerContractClient<'static>) {
+fn setup() -> (Env, GreenTraceContractClient<'static>) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract {});
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract {});
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     (env, client)
 }
 
-fn register(client: &ScavengerContractClient, env: &Env, role: ParticipantRole) -> Address {
+fn register(client: &GreenTraceContractClient, env: &Env, role: ParticipantRole) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &role, &symbol_short!("name"), &0, &0);
     addr
 }
 
 /// Create waste owned by a Recycler (the only role that can call recycle_waste).
-fn create_waste(client: &ScavengerContractClient, recycler: &Address) -> u128 {
+fn create_waste(client: &GreenTraceContractClient, recycler: &Address) -> u128 {
     client.recycle_waste(&WasteType::Plastic, &1000, recycler, &0, &0)
 }
 

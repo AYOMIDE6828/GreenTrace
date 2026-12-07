@@ -9,7 +9,7 @@
 
 use proptest::prelude::*;
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 const MAX_WASTE_WEIGHT: u128 = 1_000_000_000;
 
@@ -24,7 +24,7 @@ fn waste_type_from_index(i: u8) -> WasteType {
 }
 
 fn assert_owner_and_membership(
-    client: &ScavengerContractClient<'_>,
+    client: &GreenTraceContractClient<'_>,
     waste_id: u128,
     expected_owner: &Address,
     previous_owner: &Address,
@@ -60,7 +60,7 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let client = ScavengerContractClient::new(&env, &env.register_contract(None, ScavengerContract));
+        let client = GreenTraceContractClient::new(&env, &env.register_contract(None, GreenTraceContract));
 
         let recycler = Address::generate(&env);
         let manufacturer = Address::generate(&env);
@@ -88,7 +88,7 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let client = ScavengerContractClient::new(&env, &env.register_contract(None, ScavengerContract));
+        let client = GreenTraceContractClient::new(&env, &env.register_contract(None, GreenTraceContract));
 
         let recycler = Address::generate(&env);
         let collector = Address::generate(&env);
@@ -118,7 +118,7 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let client = ScavengerContractClient::new(&env, &env.register_contract(None, ScavengerContract));
+        let client = GreenTraceContractClient::new(&env, &env.register_contract(None, GreenTraceContract));
 
         let collector = Address::generate(&env);
         let recycler = Address::generate(&env);

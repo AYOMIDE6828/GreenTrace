@@ -32,7 +32,7 @@ export function RegistrationSuccess({
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">
-            Welcome to Scavngr, <span className="font-semibold">{displayName}</span>! Your account
+            Welcome to GreenTrace, <span className="font-semibold">{displayName}</span>! Your account
             has been created as a <Badge variant="secondary">{role ? roleLabel(role) : ''}</Badge>.
           </p>
           <div className="flex flex-col gap-3 pt-2">

@@ -13,8 +13,8 @@ describe('useAppTitle', () => {
   })
 
   it('sets document.title to the provided title on mount', () => {
-    renderHook(() => useAppTitle('Scavenger – Dashboard'))
-    expect(document.title).toBe('Scavenger – Dashboard')
+    renderHook(() => useAppTitle('GreenTrace – Dashboard'))
+    expect(document.title).toBe('GreenTrace – Dashboard')
   })
 
   it('updates document.title when the title prop changes', () => {
@@ -39,8 +39,8 @@ describe('useAppTitle', () => {
   })
 
   it('handles special characters in title', () => {
-    renderHook(() => useAppTitle('Status: 100% ✓ | Scavenger'))
-    expect(document.title).toBe('Status: 100% ✓ | Scavenger')
+    renderHook(() => useAppTitle('Status: 100% ✓ | GreenTrace'))
+    expect(document.title).toBe('Status: 100% ✓ | GreenTrace')
   })
 
   it('updates when rerendered with a new title', () => {

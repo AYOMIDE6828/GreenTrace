@@ -4,9 +4,9 @@ title: Introduction
 sidebar_position: 1
 ---
 
-# Scavngr Documentation
+# GreenTrace Documentation
 
-**Scavngr** is a decentralized recycling platform built on the [Stellar](https://stellar.org) blockchain using [Soroban](https://soroban.stellar.org) smart contracts. It connects recyclers, collectors, and manufacturers in a transparent and efficient ecosystem.
+**GreenTrace** is a decentralized recycling platform built on the [Stellar](https://stellar.org) blockchain using [Soroban](https://soroban.stellar.org) smart contracts. It connects recyclers, collectors, and manufacturers in a transparent and efficient ecosystem.
 
 ## What You'll Find Here
 
@@ -22,14 +22,14 @@ sidebar_position: 1
 
 | Resource             | Link                                                        |
 | -------------------- | ----------------------------------------------------------- |
-| GitHub Repository    | [Xoulomon/Scavenger](https://github.com/Xoulomon/Scavenger) |
+| GitHub Repository    | [YOUR-ORG/GreenTrace](https://github.com/YOUR-ORG/GreenTrace) |
 | Architecture Diagram | [Architecture Overview](/docs/architecture/overview)        |
 | API Reference        | [API Overview](/docs/api/overview)                          |
 | Contributing Guide   | [Contributing](/docs/contributing/index)                    |
 
 ## Platform Roles
 
-Scavngr uses three participant roles:
+GreenTrace uses three participant roles:
 
 - **Recycler** — Submits waste materials to the platform.
 - **Collector** — Collects and transports waste materials.

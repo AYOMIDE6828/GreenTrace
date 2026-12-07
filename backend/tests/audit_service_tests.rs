@@ -2,7 +2,7 @@
 //! Tests for audit entries, queries, summaries, and report generation
 
 use chrono::Utc;
-use scavenger_backend::services::audit::{
+use greentrace_backend::services::audit::{
     AuditAction, AuditEntry, AuditEventType, AuditQuery, AuditReport, AuditSummary,
 };
 use std::collections::HashMap;

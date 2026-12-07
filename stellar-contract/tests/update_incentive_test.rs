@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_update_incentive_success() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -48,8 +48,8 @@ fn test_update_incentive_success() {
 #[should_panic(expected = "Incentive not found")]
 fn test_update_incentive_not_found() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -70,8 +70,8 @@ fn test_update_incentive_not_found() {
 #[should_panic(expected = "Incentive is not active")]
 fn test_update_incentive_inactive() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -96,8 +96,8 @@ fn test_update_incentive_inactive() {
 #[should_panic(expected = "Reward must be greater than zero")]
 fn test_update_incentive_zero_reward() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -120,8 +120,8 @@ fn test_update_incentive_zero_reward() {
 #[should_panic(expected = "Total budget must be greater than zero")]
 fn test_update_incentive_zero_max_waste() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -143,8 +143,8 @@ fn test_update_incentive_zero_max_waste() {
 #[test]
 fn test_update_incentive_minimum_values() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();
@@ -168,8 +168,8 @@ fn test_update_incentive_minimum_values() {
 #[test]
 fn test_update_incentive_multiple_times() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     env.mock_all_auths();

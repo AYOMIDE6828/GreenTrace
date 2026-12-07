@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** see git history
-- **Deciders:** Scavenger maintainers
+- **Deciders:** GreenTrace maintainers
 - **Issue:** #1474
 
 ## Context

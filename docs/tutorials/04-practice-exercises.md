@@ -91,7 +91,7 @@ fn ex3_confirmation_after_30_ledgers_fails() { /* ... */ }
 
 ## Exercise 4 — Charity Split (Advanced)
 
-**Context:** The Scavenger protocol donates a percentage of rewards to a configured charity address.
+**Context:** The GreenTrace protocol donates a percentage of rewards to a configured charity address.
 
 **Task:**
 

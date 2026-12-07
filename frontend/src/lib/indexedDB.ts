@@ -1,6 +1,6 @@
 import { openDB, DBSchema, IDBPDatabase } from 'idb'
 
-interface ScavengerDB extends DBSchema {
+interface GreenTraceDB extends DBSchema {
   queries: {
     key: string
     value: {
@@ -30,11 +30,11 @@ interface ScavengerDB extends DBSchema {
   }
 }
 
-let dbPromise: Promise<IDBPDatabase<ScavengerDB>> | null = null
+let dbPromise: Promise<IDBPDatabase<GreenTraceDB>> | null = null
 
 export function getDB() {
   if (!dbPromise) {
-    dbPromise = openDB<ScavengerDB>('scavenger-db', 1, {
+    dbPromise = openDB<GreenTraceDB>('scavenger-db', 1, {
       upgrade(db) {
         // Queries store for React Query persistence
         if (!db.objectStoreNames.contains('queries')) {

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide covers deploying Scavenger on a Kubernetes cluster with complete manifests for production-grade setup.
+This guide covers deploying GreenTrace on a Kubernetes cluster with complete manifests for production-grade setup.
 
 ## Prerequisites
 
@@ -44,8 +44,8 @@ This guide covers deploying Scavenger on a Kubernetes cluster with complete mani
 
 ```bash
 # Build and push Docker images
-docker build -t YOUR_ECR_URI/scavenger-backend:latest backend/
-docker push YOUR_ECR_URI/scavenger-backend:latest
+docker build -t YOUR_ECR_URI/greentrace-backend:latest backend/
+docker push YOUR_ECR_URI/greentrace-backend:latest
 ```
 
 ### 2. Update Manifests
@@ -69,13 +69,13 @@ kubectl apply -f k8s/ingress-complete.yml
 bash k8s/test-k8s-deployment.sh
 
 # Check pod status
-kubectl get pods -n scavenger
+kubectl get pods -n greentrace
 
 # Check service endpoints
-kubectl get svc -n scavenger
+kubectl get svc -n greentrace
 
 # View logs
-kubectl logs -n scavenger deployment/scavenger-backend
+kubectl logs -n greentrace deployment/greentrace-backend
 ```
 
 ## Configuration
@@ -115,7 +115,7 @@ strategy:
 ### Manual Scaling
 
 ```bash
-kubectl scale deployment scavenger-backend --replicas=5 -n scavenger
+kubectl scale deployment greentrace-backend --replicas=5 -n greentrace
 ```
 
 ### Autoscaling
@@ -130,13 +130,13 @@ HPA automatically scales between 3-10 replicas based on:
 ### View logs
 
 ```bash
-kubectl logs -f deployment/scavenger-backend -n scavenger
+kubectl logs -f deployment/greentrace-backend -n greentrace
 ```
 
 ### Port forwarding
 
 ```bash
-kubectl port-forward svc/scavenger-backend 8080:80 -n scavenger
+kubectl port-forward svc/greentrace-backend 8080:80 -n greentrace
 ```
 
 ### Pod disruption budget
@@ -148,21 +148,21 @@ Ensures minimum 2 replicas are always available during maintenance.
 ### Pods not starting
 
 ```bash
-kubectl describe pod POD_NAME -n scavenger
-kubectl logs POD_NAME -n scavenger
+kubectl describe pod POD_NAME -n greentrace
+kubectl logs POD_NAME -n greentrace
 ```
 
 ### Service not accessible
 
 ```bash
-kubectl get endpoints scavenger-backend -n scavenger
-kubectl get svc scavenger-backend -n scavenger
+kubectl get endpoints greentrace-backend -n greentrace
+kubectl get svc greentrace-backend -n greentrace
 ```
 
 ### Storage issues
 
 ```bash
-kubectl get pvc -n scavenger
+kubectl get pvc -n greentrace
 kubectl get pv
 ```
 
@@ -180,5 +180,5 @@ kubectl get pv
 
 ```bash
 # Delete all resources in namespace
-kubectl delete namespace scavenger
+kubectl delete namespace greentrace
 ```

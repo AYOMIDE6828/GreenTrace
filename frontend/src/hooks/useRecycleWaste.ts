@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { WasteType } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -26,7 +26,7 @@ export function useRecycleWaste() {
 
   const mutation = useMutation<bigint, Error, RecycleWasteParams>({
     mutationFn: async ({ recycler, wasteType, weightGrams, latitude, longitude }) => {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

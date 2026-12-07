@@ -1,6 +1,6 @@
-# Scavngr Documentation Website
+# GreenTrace Documentation Website
 
-This directory contains the source for the [Scavngr documentation website](https://docs.scavngr.io), built with [Docusaurus 3](https://docusaurus.io/).
+This directory contains the source for the [GreenTrace documentation website](https://docs.greentrace.example), built with [Docusaurus 3](https://docusaurus.io/).
 
 ## Local Development
 

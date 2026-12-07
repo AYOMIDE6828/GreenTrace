@@ -1,5 +1,5 @@
 // Re-export all shared types
-export * from '@scavngr/types'
+export * from '@greentrace/types'
 
 // Re-export shared domain types explicitly so consumers (e.g. the frontend)
 // can import them from the SDK without duplicating definitions.
@@ -12,13 +12,13 @@ export type {
   ParticipantStats,
   GlobalMetrics,
   ContractError
-} from '@scavngr/types'
+} from '@greentrace/types'
 
 // SDK-specific types and client extensions
-import type { ClientOptions as BaseClientOptions } from '@scavngr/types'
+import type { ClientOptions as BaseClientOptions } from '@greentrace/types'
 
 /**
- * Enhanced client options for the `ScavengerClient`.
+ * Enhanced client options for the `GreenTraceClient`.
  *
  * Extends the base `ClientOptions` (contractId, network, rpcUrl,
  * networkPassphrase) with SDK-level concerns like retry policies and logging.
@@ -42,7 +42,7 @@ export interface SdkClientOptions extends BaseClientOptions {
   enableLogging?: boolean
   /**
    * Custom `User-Agent` string for HTTP requests.
-   * Defaults to `@scavngr/sdk/<version>`.
+   * Defaults to `@greentrace/sdk/<version>`.
    */
   userAgent?: string
 }

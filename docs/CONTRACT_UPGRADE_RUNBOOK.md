@@ -1,6 +1,6 @@
 # Contract Upgrade Runbook
 
-This document describes the procedure for safely upgrading the Scavngr Soroban smart contract with zero downtime.
+This document describes the procedure for safely upgrading the GreenTrace Soroban smart contract with zero downtime.
 
 ## Overview
 
@@ -122,7 +122,7 @@ soroban contract invoke --id <contract_id> --fn get_contract_version
 
 ## Testing Upgrades
 
-1. **Unit tests** – `cargo test -p scavenger-backend` exercises all service paths including failure and rollback scenarios.
+1. **Unit tests** – `cargo test -p greentrace-backend` exercises all service paths including failure and rollback scenarios.
 2. **Integration test** – Deploy to `standalone` network, execute upgrade, verify state.
 3. **Property check** – Validate migration is bijective (no data loss) for Rename/Copy transforms.
 

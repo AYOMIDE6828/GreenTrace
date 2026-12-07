@@ -40,7 +40,7 @@ export interface ClientOptions {
  */
 export type InvokeResult<T> = T | undefined
 
-export class ScavengerClient {
+export class GreenTraceClient {
   private contract: Contract
   private server: SorobanRpc.Server
   private networkPassphrase: string
@@ -517,7 +517,7 @@ export class ScavengerClient {
 
 /**
  * Backwards-compatibility note:
- * - Public method signatures on `ScavengerClient` are unchanged.
+ * - Public method signatures on `GreenTraceClient` are unchanged.
  * - Transaction confirmation now delegates to the shared `pollTransactionStatus`
  *   hook/module; failures still surface as `ContractError` with the same messages
  *   ("Transaction failed on-chain" / "Transaction confirmation timeout").

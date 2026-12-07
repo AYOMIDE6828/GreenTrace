@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide documents the monitoring setup, key metrics, dashboard configuration, and alerting procedures for the Scavenger platform.
+This guide documents the monitoring setup, key metrics, dashboard configuration, and alerting procedures for the GreenTrace platform.
 
 ## Monitoring Architecture
 
@@ -28,14 +28,14 @@ docker-compose -f docker-compose.monitoring.yml up -d
 
 | Metric                               | Description                   | Type    | Alert Threshold |
 | ------------------------------------ | ----------------------------- | ------- | --------------- |
-| `scavenger_participants_total`       | Total registered participants | Gauge   | N/A             |
-| `scavenger_waste_submitted_total`    | Total waste submissions       | Counter | N/A             |
-| `scavenger_waste_verified_total`     | Total verified waste          | Counter | N/A             |
-| `scavenger_incentives_active`        | Active incentives count       | Gauge   | < 5             |
-| `scavenger_tokens_distributed_total` | Total tokens distributed      | Counter | N/A             |
-| `scavenger_contract_calls_total`     | Total contract calls          | Counter | N/A             |
-| `scavenger_contract_errors_total`    | Total contract errors         | Counter | > 10/min        |
-| `scavenger_gas_used_total`           | Total gas consumed            | Counter | N/A             |
+| `greentrace_participants_total`       | Total registered participants | Gauge   | N/A             |
+| `greentrace_waste_submitted_total`    | Total waste submissions       | Counter | N/A             |
+| `greentrace_waste_verified_total`     | Total verified waste          | Counter | N/A             |
+| `greentrace_incentives_active`        | Active incentives count       | Gauge   | < 5             |
+| `greentrace_tokens_distributed_total` | Total tokens distributed      | Counter | N/A             |
+| `greentrace_contract_calls_total`     | Total contract calls          | Counter | N/A             |
+| `greentrace_contract_errors_total`    | Total contract errors         | Counter | > 10/min        |
+| `greentrace_gas_used_total`           | Total gas consumed            | Counter | N/A             |
 
 ### System Metrics
 
@@ -131,44 +131,44 @@ The canonical alerts are:
 
 ```yaml
 groups:
-  - name: scavenger_contracts
+  - name: greentrace_contracts
     interval: 30s
     rules:
-      - alert: ScavengerContractErrorRateHigh
-        expr: rate(scavenger_contract_errors_total[5m]) > 0.1
+      - alert: GreenTraceContractErrorRateHigh
+        expr: rate(greentrace_contract_errors_total[5m]) > 0.1
         for: 5m
         annotations:
           summary: 'High contract error rate'
           description: 'Error rate: {{ $value }}'
 
-      - alert: ScavengerActiveIncentivesLow
-        expr: scavenger_incentives_active < 5
+      - alert: GreenTraceActiveIncentivesLow
+        expr: greentrace_incentives_active < 5
         for: 10m
         annotations:
           summary: 'Low active incentives'
           description: 'Active incentives: {{ $value }}'
 
-  - name: scavenger_system
+  - name: greentrace_system
     interval: 30s
     rules:
-      - alert: ScavengerCPUUsageHigh
+      - alert: GreenTraceCPUUsageHigh
         expr: node_cpu_seconds_total > 0.8
         for: 5m
         annotations:
           summary: 'High CPU usage'
           description: 'CPU: {{ $value }}%'
 
-      - alert: ScavengerDiskSpaceLow
+      - alert: GreenTraceDiskSpaceLow
         expr: node_disk_avail_bytes / node_disk_size_bytes < 0.1
         for: 5m
         annotations:
           summary: 'Low disk space'
           description: 'Available: {{ $value }}%'
 
-  - name: scavenger_application
+  - name: greentrace_application
     interval: 30s
     rules:
-      - alert: ScavengerRequestLatencyHigh
+      - alert: GreenTraceRequestLatencyHigh
         expr: histogram_quantile(0.95, http_request_duration_seconds) > 5
         for: 5m
         annotations:
@@ -246,10 +246,10 @@ receivers:
 
 **High Contract Error Rate:**
 
-1. Check contract logs: `docker logs scavenger-contract`
+1. Check contract logs: `docker logs greentrace-contract`
 2. Verify network connectivity
 3. Check Stellar network status
-4. Restart contract if needed: `docker restart scavenger-contract`
+4. Restart contract if needed: `docker restart greentrace-contract`
 5. Escalate if errors persist
 
 **Low Disk Space:**
@@ -279,12 +279,12 @@ receivers:
 
 **Resolution:**
 
-1. Check contract logs: `docker logs scavenger-contract`
+1. Check contract logs: `docker logs greentrace-contract`
 2. Verify contract address: `soroban contract info --id <CONTRACT_ID>`
 3. Redeploy if necessary:
    ```bash
    soroban contract deploy \
-     --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+     --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
      --source deployer \
      --network testnet
    ```
@@ -318,7 +318,7 @@ receivers:
 **Resolution:**
 
 1. Monitor memory: `watch -n 1 'free -h'`
-2. Check process memory: `ps aux | grep scavenger`
+2. Check process memory: `ps aux | grep greentrace`
 3. Enable memory profiling
 4. Identify leaking component
 5. Restart service if critical
@@ -363,13 +363,13 @@ receivers:
 
 ```promql
 # Contract error rate
-rate(scavenger_contract_errors_total[5m])
+rate(greentrace_contract_errors_total[5m])
 
 # Waste submission rate
-rate(scavenger_waste_submitted_total[1h])
+rate(greentrace_waste_submitted_total[1h])
 
 # Average gas per transaction
-rate(scavenger_gas_used_total[1h]) / rate(scavenger_contract_calls_total[1h])
+rate(greentrace_gas_used_total[1h]) / rate(greentrace_contract_calls_total[1h])
 
 # Request latency percentiles
 histogram_quantile(0.95, http_request_duration_seconds)

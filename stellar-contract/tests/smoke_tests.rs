@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavngrContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContractClient, WasteType};
 
 #[test]
 fn smoke_test_participant_registration() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let participant = Address::generate(&env);
@@ -29,8 +29,8 @@ fn smoke_test_participant_registration() {
 #[test]
 fn smoke_test_waste_submission_flow() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -46,8 +46,8 @@ fn smoke_test_waste_submission_flow() {
 #[test]
 fn smoke_test_waste_transfer_flow() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -81,8 +81,8 @@ fn smoke_test_waste_transfer_flow() {
 #[test]
 fn smoke_test_incentive_creation_and_distribution() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -107,8 +107,8 @@ fn smoke_test_incentive_creation_and_distribution() {
 #[test]
 fn smoke_test_metrics_retrieval() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);

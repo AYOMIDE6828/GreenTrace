@@ -109,8 +109,8 @@
 
    ```bash
    # Revert the Kubernetes deployment
-   kubectl set image deployment/scavenger-backend \
-     scavenger-backend=ghcr.io/xoulomon/scavenger-backend:v1.0.0 \
+   kubectl set image deployment/greentrace-backend \
+     greentrace-backend=ghcr.io/your-org/greentrace-backend:v1.0.0 \
      -n prod
    ```
 

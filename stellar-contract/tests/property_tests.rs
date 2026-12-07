@@ -2,16 +2,16 @@
 
 use proptest::prelude::*;
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String as SorobanString};
-use stellar_scavngr_contract::{
-    calculate_carbon_credits, CertificationLevel, ParticipantRole, ScavengerContract, ScavengerContractClient,
+use stellar_greentrace_contract::{
+    calculate_carbon_credits, CertificationLevel, ParticipantRole, GreenTraceContract, GreenTraceContractClient,
     WasteType,
 };
 
-fn setup_env() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup_env() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, client, admin)
@@ -100,8 +100,8 @@ proptest! {
     fn waste_count_matches_submissions(n in 1u32..8) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -130,8 +130,8 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -157,8 +157,8 @@ proptest! {
     fn transfer_preserves_waste_properties(weight in 100u64..50_000) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -196,8 +196,8 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -221,8 +221,8 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -251,8 +251,8 @@ proptest! {
     fn metrics_waste_count_increments(n in 1u32..6) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -278,8 +278,8 @@ proptest! {
     fn double_registration_panics(role in 0u32..3) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 
@@ -312,8 +312,8 @@ proptest! {
     ) {
         let env = Env::default();
         env.mock_all_auths();
-        let contract_id = env.register_contract(None, ScavengerContract);
-        let client = ScavengerContractClient::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContractClient::new(&env, &contract_id);
         let admin = Address::generate(&env);
         client.initialize_admin(&admin);
 

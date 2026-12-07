@@ -218,7 +218,7 @@ function CertificateDetailPanel({
   const certHistory = getCertificateHistory(history, cert.id)
 
   function handleDownload() {
-    const content = `SCAVNGR WASTE CERTIFICATE\n\nID: ${cert.id}\nWaste Type: ${wasteTypeLabel(cert.wasteType)}\nWeight: ${cert.weight} kg\nHolder: ${cert.holder}\nIssuer: ${cert.issuer}\nIssued: ${formatDate(cert.issuedAt)}\nExpires: ${formatDate(cert.expiresAt)}\nStatus: ${cert.status.toUpperCase()}\nBlockchain TX: ${cert.blockchainTxId}`
+    const content = `GREENTRACE WASTE CERTIFICATE\n\nID: ${cert.id}\nWaste Type: ${wasteTypeLabel(cert.wasteType)}\nWeight: ${cert.weight} kg\nHolder: ${cert.holder}\nIssuer: ${cert.issuer}\nIssued: ${formatDate(cert.issuedAt)}\nExpires: ${formatDate(cert.expiresAt)}\nStatus: ${cert.status.toUpperCase()}\nBlockchain TX: ${cert.blockchainTxId}`
     const blob = new Blob([content], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

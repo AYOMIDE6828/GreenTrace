@@ -6,13 +6,13 @@ sidebar_position: 3
 
 # Contribution Process
 
-This document describes the end-to-end process for contributing to Scavngr, from identifying something to work on through to having your code merged.
+This document describes the end-to-end process for contributing to GreenTrace, from identifying something to work on through to having your code merged.
 
 ---
 
 ## Before You Start
 
-1. **Read the [Contributing Guide](https://github.com/Xoulomon/Scavenger/blob/main/CONTRIBUTING.md)** — covers code style, testing requirements, and commit conventions.
+1. **Read the [Contributing Guide](../../CONTRIBUTING.md)** — covers code style, testing requirements, and commit conventions.
 2. **Check open issues** — look for issues labelled `good first issue` or `help wanted` if you're new.
 3. **Discuss before building** — for significant features, open an issue to discuss the approach before investing time in implementation. A maintainer can confirm whether the feature fits the project direction.
 

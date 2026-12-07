@@ -1,4 +1,4 @@
-# @scavenger/test-mocks
+# @greentrace/test-mocks
 
 Shared Stellar RPC mock library for frontend and indexer tests.
 
@@ -14,7 +14,7 @@ This package provides:
 ## Installation
 
 ```bash
-npm install --save-dev @scavenger/test-mocks
+npm install --save-dev @greentrace/test-mocks
 ```
 
 ## Usage
@@ -26,7 +26,7 @@ import {
   createGetEventsResponse,
   createGetLedgerResponse,
   createSimulateTransactionResponse
-} from '@scavenger/test-mocks'
+} from '@greentrace/test-mocks'
 
 // Create a default response
 const eventsResponse = createGetEventsResponse()
@@ -42,7 +42,7 @@ const customResponse = createGetEventsResponse({
 
 ```typescript
 import { setupServer } from 'msw/node'
-import { createStellarRpcHandlers } from '@scavenger/test-mocks'
+import { createStellarRpcHandlers } from '@greentrace/test-mocks'
 
 // In your test setup file
 export const server = setupServer(...createStellarRpcHandlers('http://localhost:8000'))
@@ -61,7 +61,7 @@ import {
   createWasteTransferredEvent,
   createTokensRewardedEvent,
   createEventsBatchResponse
-} from '@scavenger/test-mocks'
+} from '@greentrace/test-mocks'
 
 // Create individual event fixtures
 const wasteEvent = createWasteRegisteredEvent()
@@ -180,7 +180,7 @@ import { setupServer } from 'msw/node';
 import {
   createStellarRpcHandlers,
   createWasteRegisteredEvent,
-} from '@scavenger/test-mocks';
+} from '@greentrace/test-mocks';
 
 const server = setupServer(
   ...createStellarRpcHandlers('http://localhost:8000', {
@@ -201,7 +201,7 @@ test('displays waste events', async () => {
 ### Indexer Test
 
 ```typescript
-import { createGetEventsResponse } from '@scavenger/test-mocks'
+import { createGetEventsResponse } from '@greentrace/test-mocks'
 
 test('processes waste events', async () => {
   const mockResponse = createGetEventsResponse({

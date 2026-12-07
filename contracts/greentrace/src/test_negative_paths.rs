@@ -1,6 +1,6 @@
 //! Negative-path coverage — issue #1754.
 //!
-//! Happy-path coverage lives in the other `contracts/scavenger/src/test_*.rs`
+//! Happy-path coverage lives in the other `contracts/greentrace/src/test_*.rs`
 //! files. These tests pin the refusal paths:
 //!   - `register_participant` while the contract is paused
 //!   - `register_participant` for an already-registered address
@@ -10,11 +10,11 @@
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
 
-use crate::{ParticipantRole, ScavengerContract, ScavengerContractClient};
+use crate::{ParticipantRole, GreenTraceContract, GreenTraceContractClient};
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     env.mock_all_auths();
     client.initialize_admin(&admin);

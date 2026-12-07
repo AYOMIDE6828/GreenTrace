@@ -15,7 +15,7 @@ Cross-Origin Resource Sharing (CORS) is configured in `backend/src/main.rs`.
 To add a production origin:
 
 ```
-ALLOWED_ORIGINS=https://app.scavngr.io,https://staging.scavngr.io
+ALLOWED_ORIGINS=https://app.greentrace.example,https://staging.greentrace.example
 ```
 
 ## CSRF Protection

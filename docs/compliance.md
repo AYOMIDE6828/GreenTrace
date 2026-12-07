@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger provides a built-in compliance monitoring system to track regulatory requirements.
+GreenTrace provides a built-in compliance monitoring system to track regulatory requirements.
 
 ## Components
 
@@ -17,7 +17,7 @@ Scavenger provides a built-in compliance monitoring system to track regulatory r
 ### Create Checklist
 
 ```rust
-use scavenger_backend::compliance::ComplianceChecklist;
+use greentrace_backend::compliance::ComplianceChecklist;
 
 let mut checklist = ComplianceChecklist::new("gdpr-baseline".to_string());
 checklist.add_requirement(ComplianceRequirement {
@@ -33,7 +33,7 @@ checklist.add_requirement(ComplianceRequirement {
 ### Run Compliance Check
 
 ```rust
-use scavenger_backend::compliance::ComplianceMonitor;
+use greentrace_backend::compliance::ComplianceMonitor;
 
 let monitor = ComplianceMonitor::new();
 let report = monitor.evaluate_checklist(&checklist);
@@ -43,7 +43,7 @@ println!("Compliance score: {}", report.summary.compliance_score);
 ### Alerts
 
 ```rust
-use scavenger_backend::compliance::{ComplianceAlertingService, AlertRule, AlertSeverity};
+use greentrace_backend::compliance::{ComplianceAlertingService, AlertRule, AlertSeverity};
 
 let mut alerting = ComplianceAlertingService::new();
 alerting.add_rule(AlertRule {

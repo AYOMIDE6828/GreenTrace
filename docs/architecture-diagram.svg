@@ -4,7 +4,7 @@
   <rect width="1100" height="820" fill="#f8fafc" rx="12"/>
 
   <!-- Title -->
-  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e293b">Scavngr – System Architecture</text>
+  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e293b">GreenTrace – System Architecture</text>
   <text x="550" y="58" text-anchor="middle" font-size="12" fill="#64748b">Stellar Recycling Platform · Component &amp; Data-Flow Overview</text>
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -274,5 +274,5 @@
   <text x="735" y="425" font-size="9" fill="#16a34a">poll events</text>
 
   <!-- Footer -->
-  <text x="550" y="785" text-anchor="middle" font-size="11" fill="#94a3b8">Generated for Scavngr · Issue #533 · Updated: 2026-05-26</text>
+  <text x="550" y="785" text-anchor="middle" font-size="11" fill="#94a3b8">Generated for GreenTrace · Issue #533 · Updated: 2026-05-26</text>
 </svg>

@@ -1,10 +1,10 @@
 # API Playground
 
-The Scavenger API Playground is an in-browser REST client for exploring and testing all backend endpoints without leaving the app.
+The GreenTrace API Playground is an in-browser REST client for exploring and testing all backend endpoints without leaving the app.
 
 ## Accessing the Playground
 
-Navigate to `/playground` in the Scavenger web app. No additional installation is required.
+Navigate to `/playground` in the GreenTrace web app. No additional installation is required.
 
 For local development:
 
@@ -15,7 +15,7 @@ http://localhost:3000/playground
 The playground reads `VITE_API_BASE_URL` at build time. To target a different environment, set that variable before building:
 
 ```bash
-VITE_API_BASE_URL=https://api.staging.scavenger.io npm run build
+VITE_API_BASE_URL=https://api.staging.greentrace.example npm run build
 ```
 
 ---
@@ -141,7 +141,7 @@ Use cases:
 
 ## Error Responses
 
-All errors from the Scavenger backend follow the unified error format:
+All errors from the GreenTrace backend follow the unified error format:
 
 ```json
 {

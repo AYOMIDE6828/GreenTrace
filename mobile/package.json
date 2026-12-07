@@ -1,5 +1,5 @@
 {
-    "name": "scavenger-mobile",
+    "name": "greentrace-mobile",
     "version": "0.1.0",
     "private": true,
     "scripts": {
@@ -9,7 +9,7 @@
         "test": "jest",
         "lint": "eslint .",
         "build:android": "cd android && ./gradlew assembleRelease",
-        "build:ios": "cd ios && xcodebuild -workspace Scavenger.xcworkspace -scheme Scavenger -configuration Release"
+        "build:ios": "cd ios && xcodebuild -workspace GreenTrace.xcworkspace -scheme GreenTrace -configuration Release"
     },
     "dependencies": {
         "@react-native-async-storage/async-storage": "^1.17.0",

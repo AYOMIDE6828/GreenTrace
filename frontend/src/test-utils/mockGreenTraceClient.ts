@@ -1,25 +1,25 @@
 /**
- * Centralised ScavengerClient mock factory — issue #1546.
+ * Centralised GreenTraceClient mock factory — issue #1546.
  *
  * Import this file and call `vi.mock('@/api/client', mockClientModule)` (or
  * use the pre-wired `setupClientMock` helper) so every test file that needs a
- * ScavengerClient mock gets the same, type-safe shape.
+ * GreenTraceClient mock gets the same, type-safe shape.
  *
  * Why not MSW?
- * ScavengerClient speaks the Stellar Soroban JSON-RPC protocol, not a REST/HTTP
+ * GreenTraceClient speaks the Stellar Soroban JSON-RPC protocol, not a REST/HTTP
  * API.  MSW intercepts standard fetch calls (REST), but Soroban RPC requests
  * carry binary XDR and require special simulation/polling semantics.  Mocking
- * the ScavengerClient class directly is therefore the correct strategy here.
+ * the GreenTraceClient class directly is therefore the correct strategy here.
  * MSW IS used for the backend REST HTTP layer (see src/test-utils/msw/handlers.ts).
  *
  * Usage in a test file:
  *
- *   import { createMockClient, setupClientMock } from '@/test-utils/mockScavengerClient'
+ *   import { createMockClient, setupClientMock } from '@/test-utils/mockGreenTraceClient'
  *
  *   // Option A – full control (access to individual method spies):
  *   const mockGetParticipant = vi.fn()
  *   vi.mock('@/api/client', () => ({
- *     ScavengerClient: vi.fn().mockImplementation(() =>
+ *     GreenTraceClient: vi.fn().mockImplementation(() =>
  *       createMockClient({ getParticipant: mockGetParticipant })
  *     ),
  *   }))
@@ -36,7 +36,7 @@ import { vi } from 'vitest'
 // ---------------------------------------------------------------------------
 
 /**
- * Partial record of ScavengerClient method spies.  Any method not listed will
+ * Partial record of GreenTraceClient method spies.  Any method not listed will
  * be replaced with a default `vi.fn()` that resolves to `undefined`.
  */
 export type ClientMethodOverrides = Partial<{
@@ -132,7 +132,7 @@ const ALL_METHODS: Array<keyof ClientMethodOverrides> = [
 // ---------------------------------------------------------------------------
 
 /**
- * Build a mock ScavengerClient instance.
+ * Build a mock GreenTraceClient instance.
  *
  * Every method not listed in `overrides` is replaced with `vi.fn()` that
  * resolves to `undefined` by default — callers can `.mockResolvedValue(...)` it.
@@ -172,7 +172,7 @@ export function setupClientMock(overrides: ClientMethodOverrides = {}) {
   // Return the factory so vi.mock can be wired externally.
   // Tests should call:
   //   vi.mock('@/api/client', () => ({
-  //     ScavengerClient: vi.fn().mockImplementation(() => mocks),
+  //     GreenTraceClient: vi.fn().mockImplementation(() => mocks),
   //   }))
   return { mocks }
 }

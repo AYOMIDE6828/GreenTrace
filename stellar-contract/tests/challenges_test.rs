@@ -1,14 +1,14 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{
-    ChallengeStatus, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType,
+use stellar_greentrace_contract::{
+    ChallengeStatus, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType,
 };
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     let recycler = Address::generate(env);
     client.initialize_admin(&admin);
@@ -22,7 +22,7 @@ fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
     (client, admin, recycler)
 }
 
-fn create_default_challenge(client: &ScavengerContractClient<'_>, admin: &Address, env: &Env) -> u64 {
+fn create_default_challenge(client: &GreenTraceContractClient<'_>, admin: &Address, env: &Env) -> u64 {
     let now = env.ledger().timestamp();
     let c = client.create_challenge(
         admin,

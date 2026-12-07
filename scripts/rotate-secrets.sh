@@ -16,14 +16,14 @@ Environment (required):
 
 Environment (optional):
   VAULT_ADDR     Vault server address  (default: http://localhost:8200)
-  SECRET_PATH    KV secret path        (default: secret/scavenger)
+  SECRET_PATH    KV secret path        (default: secret/greentrace)
 EOF
   exit 0
 fi
 
 VAULT_ADDR="${VAULT_ADDR:-http://localhost:8200}"
 VAULT_TOKEN="${VAULT_TOKEN:?VAULT_TOKEN must be set}"
-SECRET_PATH="${SECRET_PATH:-secret/scavenger}"
+SECRET_PATH="${SECRET_PATH:-secret/greentrace}"
 
 rotate_secret() {
   local path="$1"
@@ -58,9 +58,9 @@ check_rotation_needed() {
 
 echo "Checking secret ages..."
 
-api_status=$(check_rotation_needed "secret/scavenger/api" 30)
-stellar_status=$(check_rotation_needed "secret/scavenger/stellar" 90)
-db_status=$(check_rotation_needed "secret/scavenger/database" 7)
+api_status=$(check_rotation_needed "secret/greentrace/api" 30)
+stellar_status=$(check_rotation_needed "secret/greentrace/stellar" 90)
+db_status=$(check_rotation_needed "secret/greentrace/database" 7)
 
 echo "  API secrets:      $api_status"
 echo "  Stellar secrets:  $stellar_status"

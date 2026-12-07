@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger implements a multi-level caching strategy to improve performance across the platform.
+GreenTrace implements a multi-level caching strategy to improve performance across the platform.
 
 ## Architecture
 
@@ -16,7 +16,7 @@ Scavenger implements a multi-level caching strategy to improve performance acros
 ### Memory Cache
 
 ```rust
-use scavenger_backend::cache::Cache;
+use greentrace_backend::cache::Cache;
 
 let cache = Cache::new(300); // 5 minutes TTL
 cache.set("key".to_string(), b"value".to_vec());
@@ -26,7 +26,7 @@ let data = cache.get("key");
 ### Distributed Cache
 
 ```rust
-use scavenger_backend::cache::DistributedCache;
+use greentrace_backend::cache::DistributedCache;
 
 let cache = DistributedCache::new(300);
 cache.set("key".to_string(), b"value".to_vec());
@@ -35,7 +35,7 @@ cache.set("key".to_string(), b"value".to_vec());
 ### Cache Warming
 
 ```rust
-use scavenger_backend::cache::{CacheWarmer, Cache};
+use greentrace_backend::cache::{CacheWarmer, Cache};
 use std::sync::Arc;
 
 let cache = Arc::new(Cache::new(300));
@@ -54,7 +54,7 @@ warmer.warm_on_startup().await;
 ### Invalidation
 
 ```rust
-use scavenger_backend::cache::CacheInvalidationManager;
+use greentrace_backend::cache::CacheInvalidationManager;
 
 let manager = CacheInvalidationManager::new();
 manager.subscribe("contract:waste:1".to_string());

@@ -4,7 +4,7 @@
 
 ### What is offline mode?
 
-Offline mode allows you to continue using the Scavenger application even when you don't have an internet connection. Your data is cached locally, and any changes you make are automatically synced when you reconnect.
+Offline mode allows you to continue using the GreenTrace application even when you don't have an internet connection. Your data is cached locally, and any changes you make are automatically synced when you reconnect.
 
 ### How do I know if I'm in offline mode?
 

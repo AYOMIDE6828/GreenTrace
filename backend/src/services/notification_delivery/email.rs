@@ -32,7 +32,7 @@ mod tests {
     fn sender() -> EmailSender {
         EmailSender {
             api_key: "key".to_string(),
-            from_email: "no-reply@scavngr.io".to_string(),
+            from_email: "no-reply@greentrace.example".to_string(),
         }
     }
 

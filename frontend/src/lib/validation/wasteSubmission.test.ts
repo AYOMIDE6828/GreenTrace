@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { WasteType } from '@scavngr/types'
+import { WasteType } from '@greentrace/types'
 import {
   wasteSubmissionSchema,
   wasteTypeFieldSchema,

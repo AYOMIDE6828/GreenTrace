@@ -49,7 +49,7 @@ function intFromEnv(raw: string | undefined, fallback: number): number {
 
 export const config = {
   database: {
-    url: process.env.DATABASE_URL || 'postgresql://localhost/scavenger',
+    url: process.env.DATABASE_URL || 'postgresql://localhost/greentrace',
     maxConnections: intFromEnv(process.env.DB_MAX_CONNECTIONS, 20),
     // DB_MIN_CONNECTIONS was previously only in db/client.ts — centralised here (#1159)
     minConnections: intFromEnv(process.env.DB_MIN_CONNECTIONS, 2),
@@ -99,7 +99,7 @@ export function validateConfig(): void {
       // Non-fatal: allow testnet default, but log a warning. Actual hard fail is CONTRACT_ID.
     }
   }
-  if (!config.database.url || config.database.url === 'postgresql://localhost/scavenger') {
+  if (!config.database.url || config.database.url === 'postgresql://localhost/greentrace') {
     if (!process.env.DATABASE_URL) {
       throw new Error(
         'DATABASE_URL environment variable is required. ' +

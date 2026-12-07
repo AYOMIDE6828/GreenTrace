@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { WasteType as SharedWasteType } from '@scavngr/types'
+import { WasteType as SharedWasteType } from '@greentrace/types'
 import { WasteType as ApiWasteType } from '@/api/types'
 import { wasteTypeSchema, stellarAddressSchema } from './shared'
 
@@ -7,7 +7,7 @@ const numericValues = (enumObj: Record<string, string | number>) =>
   Object.values(enumObj).filter((v): v is number => typeof v === 'number')
 
 describe('wasteTypeSchema', () => {
-  it('accepts every waste type defined by @scavngr/types', () => {
+  it('accepts every waste type defined by @greentrace/types', () => {
     for (const value of numericValues(SharedWasteType)) {
       expect(wasteTypeSchema.safeParse(value).success).toBe(true)
     }

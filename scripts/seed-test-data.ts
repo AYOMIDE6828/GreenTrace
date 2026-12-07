@@ -1,6 +1,6 @@
 #!/usr/bin/env ts-node
 /**
- * Test data seeding script for the Scavngr indexer database.
+ * Test data seeding script for the GreenTrace indexer database.
  *
  * Issue #956 – Add test data seeding scripts.
  *
@@ -33,7 +33,7 @@ import * as fs from 'fs'
 // ---------------------------------------------------------------------------
 
 const DATABASE_URL =
-  process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/scavngr_dev'
+  process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/greentrace_dev'
 
 const DRY_RUN = process.env.DRY_RUN === 'true'
 const CLEAN = process.env.CLEAN === 'true'
@@ -327,7 +327,7 @@ INSERT INTO sync_status (id, last_ledger, updated_at) VALUES (1, 0, NOW())
 // ---------------------------------------------------------------------------
 
 async function seed(): Promise<void> {
-  console.log('🌱  Scavngr test data seeder')
+  console.log('🌱  GreenTrace test data seeder')
   console.log(`   DRY_RUN : ${DRY_RUN}`)
   console.log(`   CLEAN   : ${CLEAN}`)
   console.log(`   DB URL  : ${DATABASE_URL.replace(/:\/\/[^@]+@/, '://<redacted>@')}`)

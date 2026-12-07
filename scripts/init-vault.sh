@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Initialise HashiCorp Vault secrets for the Scavenger project.
+# Initialise HashiCorp Vault secrets for the GreenTrace project.
 #
 # Usage: ./scripts/init-vault.sh [--help]
 
@@ -10,7 +10,7 @@ usage() {
 Usage: $(basename "$0") [--help]
 
 Bootstrap Vault with the KV secrets, policy, and Kubernetes auth role required
-by the Scavenger application.
+by the GreenTrace application.
 
 Environment (required):
   VAULT_TOKEN                HashiCorp Vault root/admin token
@@ -44,13 +44,13 @@ VAULT_ADDR="${VAULT_ADDR:-http://localhost:8200}"
 export VAULT_ADDR
 export VAULT_TOKEN
 
-echo "Initializing Vault secrets for Scavenger..."
+echo "Initializing Vault secrets for GreenTrace..."
 
 # Enable KV v2 secrets engine
 vault secrets enable -version=2 -path=secret kv || true
 
 # Create API secrets
-vault kv put secret/scavenger/api \
+vault kv put secret/greentrace/api \
   contract_id="${CONTRACT_ID}" \
   network="${NETWORK:-TESTNET}" \
   rpc_url="${RPC_URL}" \
@@ -63,7 +63,7 @@ vault kv put secret/scavenger/api \
   firebase_measurement_id="${FIREBASE_MEASUREMENT_ID}"
 
 # Create Stellar secrets
-vault kv put secret/scavenger/stellar \
+vault kv put secret/greentrace/stellar \
   secret_key="${STELLAR_SECRET_KEY}" \
   network="${NETWORK:-TESTNET}"
 
@@ -71,12 +71,12 @@ vault kv put secret/scavenger/stellar \
 vault audit enable file file_path=/vault/logs/audit.log || true
 
 # Create policy for app access
-vault policy write scavenger-policy - <<'POLICY'
-path "secret/data/scavenger/*" {
+vault policy write greentrace-policy - <<'POLICY'
+path "secret/data/greentrace/*" {
   capabilities = ["read", "list"]
 }
 
-path "secret/metadata/scavenger/*" {
+path "secret/metadata/greentrace/*" {
   capabilities = ["list"]
 }
 
@@ -86,10 +86,10 @@ path "auth/token/renew-self" {
 POLICY
 
 # Create Kubernetes auth role
-vault write auth/kubernetes/role/scavenger-app \
-  bound_service_account_names=scavenger \
+vault write auth/kubernetes/role/greentrace-app \
+  bound_service_account_names=greentrace \
   bound_service_account_namespaces=default \
-  policies=scavenger-policy \
+  policies=greentrace-policy \
   ttl=24h
 
 echo "Vault initialization complete!"

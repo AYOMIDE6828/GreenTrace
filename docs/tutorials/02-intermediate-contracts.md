@@ -21,7 +21,7 @@ Extend the `WasteRegistry` contract with:
 
 ## 1. Admin Initialization Pattern
 
-Most Scavenger contracts use a one-time initialization pattern. The admin address is stored in `instance` storage (lives as long as the contract) and can only be set once:
+Most GreenTrace contracts use a one-time initialization pattern. The admin address is stored in `instance` storage (lives as long as the contract) and can only be set once:
 
 ```rust
 use soroban_sdk::{contract, contractimpl, Address, Env, symbol_short};
@@ -182,7 +182,7 @@ stellar contract build
 
 # Upload new WASM (returns hash)
 NEW_HASH=$(stellar contract upload \
-  --wasm target/wasm32-unknown-unknown/release/scavenger_contract.wasm \
+  --wasm target/wasm32-unknown-unknown/release/greentrace_contract.wasm \
   --source dev-key \
   --network testnet)
 

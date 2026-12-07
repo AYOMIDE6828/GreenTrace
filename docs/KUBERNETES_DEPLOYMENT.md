@@ -2,7 +2,7 @@
 
 ## Overview
 
-Production-ready Kubernetes manifests for deploying Scavenger on Kubernetes 1.25+.
+Production-ready Kubernetes manifests for deploying GreenTrace on Kubernetes 1.25+.
 
 ## Components
 
@@ -83,7 +83,7 @@ environment — add or change a patch in the relevant overlay instead.
 
 ```bash
 # Create namespace
-kubectl create namespace scavenger
+kubectl create namespace greentrace
 
 # Apply the overlay for the target environment
 kubectl apply -k k8s/overlays/dev
@@ -93,9 +93,9 @@ kubectl apply -k k8s/overlays/staging
 kubectl apply -k k8s/overlays/prod
 
 # Verify deployment
-kubectl get pods -n scavenger
-kubectl get svc -n scavenger
-kubectl get ingress -n scavenger
+kubectl get pods -n greentrace
+kubectl get svc -n greentrace
+kubectl get ingress -n greentrace
 ```
 
 ### Validate overlays before applying
@@ -115,8 +115,8 @@ kubectl apply -k k8s/overlays/prod --dry-run=client
 ### Deploy with Helm
 
 ```bash
-helm install scavenger ./k8s \
-  --namespace scavenger \
+helm install greentrace ./k8s \
+  --namespace greentrace \
   --values k8s/values.yaml
 ```
 
@@ -134,11 +134,11 @@ ADMIN_KEY: <from-secret>
 ### Secrets
 
 ```bash
-kubectl create secret generic scavenger-secrets \
+kubectl create secret generic greentrace-secrets \
   --from-literal=contract_id=<value> \
   --from-literal=admin_key=<value> \
   --from-literal=token_address=<value> \
-  -n scavenger
+  -n greentrace
 ```
 
 ## Health Checks
@@ -162,7 +162,7 @@ kubectl create secret generic scavenger-secrets \
 ### Manual Scaling
 
 ```bash
-kubectl scale deployment scavenger-contract --replicas=5 -n scavenger
+kubectl scale deployment greentrace-contract --replicas=5 -n greentrace
 ```
 
 ### Auto-scaling
@@ -190,20 +190,20 @@ kubectl scale deployment scavenger-contract --replicas=5 -n scavenger
 ### Check Pod Status
 
 ```bash
-kubectl describe pod <pod-name> -n scavenger
-kubectl logs <pod-name> -n scavenger
+kubectl describe pod <pod-name> -n greentrace
+kubectl logs <pod-name> -n greentrace
 ```
 
 ### Check Events
 
 ```bash
-kubectl get events -n scavenger
+kubectl get events -n greentrace
 ```
 
 ### Port Forwarding
 
 ```bash
-kubectl port-forward svc/scavenger-contract 8080:80 -n scavenger
+kubectl port-forward svc/greentrace-contract 8080:80 -n greentrace
 ```
 
 ## GitOps with ArgoCD
@@ -221,17 +221,17 @@ helm install argocd argo/argo-cd
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: scavenger
+  name: greentrace
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/xoulomon/scavenger
+    repoURL: https://github.com/YOUR-ORG/GreenTrace
     targetRevision: main
     path: k8s/overlays/prod
   destination:
     server: https://kubernetes.default.svc
-    namespace: scavenger
+    namespace: greentrace
   syncPolicy:
     automated:
       prune: true
@@ -244,10 +244,10 @@ spec:
 
 | PVC                           | Size | Used By                    |
 | ----------------------------- | ---- | -------------------------- |
-| `scavenger-postgres-pvc`      | 50Gi | PostgreSQL primary/replica |
-| `scavenger-prometheus-pvc`    | 20Gi | Prometheus TSDB            |
-| `scavenger-grafana-pvc`       | 5Gi  | Grafana dashboards/data    |
-| `scavenger-elasticsearch-pvc` | 30Gi | Elasticsearch log indices  |
+| `greentrace-postgres-pvc`      | 50Gi | PostgreSQL primary/replica |
+| `greentrace-prometheus-pvc`    | 20Gi | Prometheus TSDB            |
+| `greentrace-grafana-pvc`       | 5Gi  | Grafana dashboards/data    |
+| `greentrace-elasticsearch-pvc` | 30Gi | Elasticsearch log indices  |
 
 ```bash
 kubectl apply -f k8s/persistent-volumes.yml
@@ -257,7 +257,7 @@ kubectl apply -f k8s/persistent-volumes.yml
 
 ### Frontend Service
 
-`k8s/deployment.yml` includes a `scavenger-frontend` Deployment and ClusterIP Service. The frontend reads `NEXT_PUBLIC_API_URL` from the `scavenger-config` ConfigMap. The Ingress routes `scavenger.app` traffic to this service.
+`k8s/deployment.yml` includes a `greentrace-frontend` Deployment and ClusterIP Service. The frontend reads `NEXT_PUBLIC_API_URL` from the `greentrace-config` ConfigMap. The Ingress routes `greentrace.example` traffic to this service.
 
 ## Deployment Order
 

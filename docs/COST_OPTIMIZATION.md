@@ -23,7 +23,7 @@ Expected savings: **60–70%** vs on-demand for non-baseline tasks.
 
 ## 3. Budget Alerts
 
-A monthly AWS Budget is created filtered by the `Project=scavenger` tag:
+A monthly AWS Budget is created filtered by the `Project=greentrace` tag:
 
 - **80% actual** → email alert
 - **100% forecasted** → email alert
@@ -49,4 +49,4 @@ This is automatically disabled for `prod` (guarded by `var.environment != "prod"
 
 ## Cost monitoring
 
-Use AWS Cost Explorer with the `Project=scavenger` tag filter to track spend per environment. Enable the **Cost Anomaly Detection** monitor on the same tag for automated anomaly alerts.
+Use AWS Cost Explorer with the `Project=greentrace` tag filter to track spend per environment. Enable the **Cost Anomaly Detection** monitor on the same tag for automated anomaly alerts.

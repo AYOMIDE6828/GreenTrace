@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide documents performance optimization techniques and best practices for the Scavenger platform across frontend, backend, contract, and database layers.
+This guide documents performance optimization techniques and best practices for the GreenTrace platform across frontend, backend, contract, and database layers.
 
 ## Frontend Optimization
 
@@ -437,7 +437,7 @@ function onRenderCallback(
 flamegraph = "0.6"
 
 // Run with profiling
-cargo flamegraph --bin scavenger-backend
+cargo flamegraph --bin greentrace-backend
 ```
 
 ### Contract Profiling
@@ -540,7 +540,7 @@ Total per day: 1M stroops max
 
 ### Overview
 
-Continuous monitoring surfaces regressions before users notice them. The Scavenger platform uses a layered observability stack: **Prometheus** for metrics, **Grafana** for dashboards, and **Loki / structured logging** for log aggregation.
+Continuous monitoring surfaces regressions before users notice them. The GreenTrace platform uses a layered observability stack: **Prometheus** for metrics, **Grafana** for dashboards, and **Loki / structured logging** for log aggregation.
 
 ### Metrics Collection
 
@@ -553,7 +553,7 @@ use actix_web_prom::PrometheusMetricsBuilder;
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    let prometheus = PrometheusMetricsBuilder::new("scavenger_api")
+    let prometheus = PrometheusMetricsBuilder::new("greentrace_api")
         .endpoint("/metrics")
         .build()
         .unwrap();
@@ -677,7 +677,7 @@ Configure Prometheus alerting rules in `docker-compose.monitoring.yml`:
 ```yaml
 # alerts.yml
 groups:
-  - name: scavenger_api
+  - name: greentrace_api
     rules:
       - alert: HighErrorRate
         expr: rate(api_request_total{status=~"5.."}[5m]) > 0.05

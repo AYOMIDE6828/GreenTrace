@@ -1,5 +1,5 @@
 /**
- * @scavngr/sdk – TypeScript SDK for the Scavngr Soroban smart contract.
+ * @greentrace/sdk – TypeScript SDK for the GreenTrace Soroban smart contract.
  *
  * Provides a fully-typed client for all contract functions, pluggable signing
  * strategies (Freighter, secret key), network presets, and a rich error
@@ -8,9 +8,9 @@
  *
  * @example Minimal read-only usage
  * ```ts
- * import { ScavengerClient, Network, resolveNetwork } from '@scavngr/sdk'
+ * import { GreenTraceClient, Network, resolveNetwork } from '@greentrace/sdk'
  *
- * const client = new ScavengerClient({
+ * const client = new GreenTraceClient({
  *   ...resolveNetwork(Network.Testnet),
  *   contractId: 'CC...',
  * })
@@ -19,9 +19,9 @@
  *
  * @example Submit a transaction with Freighter
  * ```ts
- * import { ScavengerClient, FreighterSigningStrategy, Network, WasteType, resolveNetwork } from '@scavngr/sdk'
+ * import { GreenTraceClient, FreighterSigningStrategy, Network, WasteType, resolveNetwork } from '@greentrace/sdk'
  *
- * const client = new ScavengerClient({
+ * const client = new GreenTraceClient({
  *   ...resolveNetwork(Network.Testnet),
  *   contractId: 'CC...',
  * })
@@ -35,13 +35,13 @@
 
 // ── Main client ──────────────────────────────────────────────────────────────
 
-/** The primary entry point. Use `ScavengerClient` to call any contract function. */
-export { ScavengerClient } from './client'
+/** The primary entry point. Use `GreenTraceClient` to call any contract function. */
+export { GreenTraceClient } from './client'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
 /**
- * Base connection options required by `ScavengerClient`.
+ * Base connection options required by `GreenTraceClient`.
  * @see SdkClientOptions for the extended SDK variant with retry/logging options.
  */
 export type { ClientOptions } from './types'
@@ -102,7 +102,7 @@ export type { SdkError } from './errors'
 
 export {
   // Resolve a `Network` preset or a custom `NetworkConfig` into a
-  // `{ rpcUrl, networkPassphrase }` object ready for `ScavengerClient`.
+  // `{ rpcUrl, networkPassphrase }` object ready for `GreenTraceClient`.
   resolveNetwork,
   // Return `true` if the address matches the Stellar base32 public key
   // format (`/^G[A-Z2-7]{55}$/`).

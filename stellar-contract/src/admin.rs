@@ -21,7 +21,7 @@
 //! - `grant_certification`
 //! - any admin-only configuration or emergency action in `lib.rs`
 //!
-//! All state-changing admin operations are implemented on `ScavengerContract`
+//! All state-changing admin operations are implemented on `GreenTraceContract`
 //! in `lib.rs`:
 //! - `initialize_admin`, `get_admin`, `get_admins`, `transfer_admin`
 //! - `add_admin`, `remove_admin`

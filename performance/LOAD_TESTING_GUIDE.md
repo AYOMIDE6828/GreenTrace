@@ -1,6 +1,6 @@
 # Load Testing Guide
 
-Comprehensive load testing suite for the Scavenger platform using k6.
+Comprehensive load testing suite for the GreenTrace platform using k6.
 
 ## Overview
 
@@ -16,7 +16,7 @@ Consolidated testing framework with **5 load profiles**, each optimized for spec
 
 - k6 installed: https://k6.io/docs/getting-started/installation/
 - Node.js 18+
-- Running Scavenger API
+- Running GreenTrace API
 
 ## Installation
 

@@ -316,7 +316,7 @@ impl Incentive {
     }
 }
 
-/// Represents the role of a participant in the Scavenger ecosystem
+/// Represents the role of a participant in the GreenTrace ecosystem
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ParticipantRole {
@@ -1567,7 +1567,7 @@ mod recycling_stats_tests {
     #[test]
     fn test_stats_storage() {
         let env = soroban_sdk::Env::default();
-        let _contract_id = env.register_contract(None, crate::ScavengerContract);
+        let _contract_id = env.register_contract(None, crate::GreenTraceContract);
         let participant = Address::generate(&env);
 
         let stats = RecyclingStats::new(participant.clone());
@@ -1742,7 +1742,7 @@ mod material_tests {
     #[test]
     fn test_material_storage_compatibility() {
         let env = soroban_sdk::Env::default();
-        let _contract_id = env.register_contract(None, crate::ScavengerContract);
+        let _contract_id = env.register_contract(None, crate::GreenTraceContract);
         let submitter = Address::generate(&env);
         let description = String::from_str(&env, "Storage test");
 

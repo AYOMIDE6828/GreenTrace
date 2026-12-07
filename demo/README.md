@@ -1,6 +1,6 @@
-# Scavngr Demo
+# GreenTrace Demo
 
-This directory contains everything needed to run an interactive, end-to-end walkthrough of the Scavngr platform on Stellar testnet. It is intended for developers onboarding to the project, technical evaluators, and anyone presenting the platform to an audience.
+This directory contains everything needed to run an interactive, end-to-end walkthrough of the GreenTrace platform on Stellar testnet. It is intended for developers onboarding to the project, technical evaluators, and anyone presenting the platform to an audience.
 
 ## Files
 

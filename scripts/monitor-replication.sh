@@ -14,14 +14,14 @@ Check PostgreSQL replication status and replica lag.
 Environment:
   PRIMARY_HOST   PostgreSQL primary host  (default: localhost)
   PRIMARY_USER   PostgreSQL user          (default: postgres)
-  PRIMARY_DB     Database name            (default: scavenger)
+  PRIMARY_DB     Database name            (default: greentrace)
 EOF
   exit 0
 fi
 
 PRIMARY_HOST="${PRIMARY_HOST:-localhost}"
 PRIMARY_USER="${PRIMARY_USER:-postgres}"
-PRIMARY_DB="${PRIMARY_DB:-scavenger}"
+PRIMARY_DB="${PRIMARY_DB:-greentrace}"
 
 echo "=== Database Replication Status ==="
 echo ""

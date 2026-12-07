@@ -1,5 +1,5 @@
 /**
- * @fileoverview Shared TypeScript types for the Scavngr ecosystem
+ * @fileoverview Shared TypeScript types for the GreenTrace ecosystem
  *
  * This package consolidates all common types used across frontend, indexer,
  * and SDK packages to ensure consistency and reduce duplication.
@@ -9,7 +9,7 @@
 // Core Enums and Constants
 // ===========================
 
-/** Roles a participant can have in the Scavngr ecosystem */
+/** Roles a participant can have in the GreenTrace ecosystem */
 export enum ParticipantRole {
   Recycler = 0,
   Collector = 1,
@@ -82,7 +82,7 @@ export const CERTIFICATION_MAP: Record<number, keyof typeof CertificationLevel> 
 // Core Data Interfaces
 // ===========================
 
-/** A registered participant in the Scavngr ecosystem */
+/** A registered participant in the GreenTrace ecosystem */
 export interface Participant {
   address: string
   role: ParticipantRole
@@ -179,7 +179,7 @@ export interface NetworkConfig {
   network: StellarNetwork
 }
 
-/** Contract configuration for connecting to Scavngr */
+/** Contract configuration for connecting to GreenTrace */
 export interface ContractConfig {
   contractId: string
   network: StellarNetwork
@@ -209,7 +209,7 @@ export interface ApiResponse<T> {
 // ===========================
 
 /**
- * Canonical dot-notation error codes shared across the entire Scavngr stack.
+ * Canonical dot-notation error codes shared across the entire GreenTrace stack.
  *
  * The backend (Rust/actix-web) emits these as the `code` field of every
  * error response. The indexer (TypeScript) uses these same values so that

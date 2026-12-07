@@ -1,6 +1,6 @@
 # Operations Runbook Library
 
-Comprehensive library of operational procedures for the Scavenger platform.
+Comprehensive library of operational procedures for the GreenTrace platform.
 
 ## Structure
 

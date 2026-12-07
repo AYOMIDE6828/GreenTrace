@@ -2,7 +2,7 @@
 
 ## Overview
 
-This runbook defines backup, recovery, and failover procedures for the Scavenger platform.
+This runbook defines backup, recovery, and failover procedures for the GreenTrace platform.
 
 ### RTO/RPO SLAs
 
@@ -17,13 +17,13 @@ This runbook defines backup, recovery, and failover procedures for the Scavenger
 - **Frequency**: Hourly automated backups
 - **Retention**: 30 days daily, 90 days weekly, 1 year monthly
 - **Storage**: S3 with cross-region replication
-- **Location**: `s3://scavenger-backups/db/`
+- **Location**: `s3://greentrace-backups/db/`
 
 ```bash
 # Automated backup script (runs hourly)
 BACKUP_FILE="postgres_$(date +%Y%m%d_%H%M%S).sql"
 pg_dump -h $DB_HOST -U $DB_USER -F c $DB_NAME | \
-  aws s3 cp - s3://scavenger-backups/db/$BACKUP_FILE
+  aws s3 cp - s3://greentrace-backups/db/$BACKUP_FILE
 ```
 
 ### 1.2 Contract State Backups
@@ -51,7 +51,7 @@ soroban contract invoke \
 
 ```bash
 # Verify backup integrity
-aws s3 ls s3://scavenger-backups/db/ --recursive
+aws s3 ls s3://greentrace-backups/db/ --recursive
 pg_restore -d test_db -v latest_backup.sql
 ```
 
@@ -75,20 +75,20 @@ docker-compose down
 
 # Download backup
 BACKUP_FILE="postgres_20240101_120000.sql"
-aws s3 cp s3://scavenger-backups/db/$BACKUP_FILE .
+aws s3 cp s3://greentrace-backups/db/$BACKUP_FILE .
 
 # Create new database
-createdb scavenger_recovery
+createdb greentrace_recovery
 
 # Restore data
-pg_restore -d scavenger_recovery -v $BACKUP_FILE
+pg_restore -d greentrace_recovery -v $BACKUP_FILE
 
 # Validate
-psql -d scavenger_recovery -c "SELECT COUNT(*) FROM participants;"
+psql -d greentrace_recovery -c "SELECT COUNT(*) FROM participants;"
 
 # Swap databases
-alter database scavenger rename to scavenger_old;
-alter database scavenger_recovery rename to scavenger;
+alter database greentrace rename to greentrace_old;
+alter database greentrace_recovery rename to greentrace;
 
 # Restart services
 docker-compose up -d
@@ -101,7 +101,7 @@ docker-compose up -d
 ```bash
 #!/bin/bash
 # Download state backup
-aws s3 cp s3://scavenger-backups/contract/state_latest.json .
+aws s3 cp s3://greentrace-backups/contract/state_latest.json .
 
 # Re-initialize contract from state
 soroban contract deploy \
@@ -114,7 +114,7 @@ soroban contract deploy \
 ```bash
 # Query backup for specific participant
 pg_restore -l latest_backup.sql | grep "TABLE DATA participant"
-pg_restore -d scavenger -a -e \
+pg_restore -d greentrace -a -e \
   -t participant_data latest_backup.sql \
   --where "participant_id = 'xyz'"
 ```
@@ -247,15 +247,15 @@ After recovery, verify:
 
 ## 9. Backup Location & Access
 
-**Primary Backup Location**: `s3://scavenger-backups/`
+**Primary Backup Location**: `s3://greentrace-backups/`
 
 **Access Requirements**:
 
-- AWS IAM role: `scavenger-backup-recovery`
+- AWS IAM role: `greentrace-backup-recovery`
 - Encryption keys stored in AWS Secrets Manager
 - 2FA required for restore operations
 
 **Recovery Contact**:
 
 - On-call DBA: See PagerDuty
-- Ops team: ops@scavenger.io
+- Ops team: ops@greentrace.example

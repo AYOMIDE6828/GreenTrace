@@ -1,7 +1,7 @@
 {
-    "name": "@scavngr/sdk",
+    "name": "@greentrace/sdk",
     "version": "0.1.0",
-    "description": "TypeScript SDK for interacting with Scavngr Soroban smart contracts on Stellar",
+    "description": "TypeScript SDK for interacting with GreenTrace Soroban smart contracts on Stellar",
     "main": "dist/index.js",
     "module": "dist/index.mjs",
     "types": "dist/index.d.ts",
@@ -32,7 +32,7 @@
         "prepublishOnly": "npm run build"
     },
     "dependencies": {
-        "@scavngr/types": "workspace:*",
+        "@greentrace/types": "workspace:*",
         "@stellar/stellar-sdk": "^12.0.0"
     },
     "peerDependencies": {
@@ -53,7 +53,7 @@
     "keywords": [
         "stellar",
         "soroban",
-        "scavngr",
+        "greentrace",
         "blockchain",
         "smart-contract"
     ],

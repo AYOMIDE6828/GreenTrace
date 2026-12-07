@@ -5,13 +5,13 @@ use soroban_sdk::{
     testutils::{Address as _, Ledger},
     Address, Env, String,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_get_waste_transfer_history_returns_complete_history() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -78,8 +78,8 @@ fn test_get_waste_transfer_history_chronological_order() {
         li.timestamp = 1000;
     });
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -143,8 +143,8 @@ fn test_get_waste_transfer_history_chronological_order() {
 #[test]
 fn test_get_waste_transfer_history_includes_all_details() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let sender = Address::generate(&env);
     let receiver = Address::generate(&env);
@@ -191,8 +191,8 @@ fn test_get_waste_transfer_history_includes_all_details() {
 #[test]
 fn test_get_waste_transfer_history_empty_for_no_transfers() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user = Address::generate(&env);
     let description = String::from_str(&env, "No transfer test");
@@ -220,8 +220,8 @@ fn test_get_waste_transfer_history_empty_for_no_transfers() {
 #[test]
 fn test_get_waste_transfer_history_non_existent_waste() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     // Get history for non-existent waste
     let history = client.get_waste_transfer_history(&999);
@@ -233,8 +233,8 @@ fn test_get_waste_transfer_history_non_existent_waste() {
 #[test]
 fn test_get_waste_transfer_history_multiple_wastes_separate() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -292,8 +292,8 @@ fn test_get_waste_transfer_history_multiple_wastes_separate() {
 #[test]
 fn test_get_waste_transfer_history_immutable() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -336,8 +336,8 @@ fn test_get_waste_transfer_history_immutable() {
 #[test]
 fn test_get_waste_transfer_history_long_chain() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector1 = Address::generate(&env);
@@ -400,8 +400,8 @@ fn test_get_waste_transfer_history_long_chain() {
 #[test]
 fn test_get_waste_transfer_history_with_different_notes() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -453,8 +453,8 @@ fn test_get_waste_transfer_history_with_different_notes() {
 #[test]
 fn test_get_waste_transfer_history_alias_compatibility() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -497,8 +497,8 @@ fn test_get_waste_transfer_history_alias_compatibility() {
 #[test]
 fn test_get_waste_transfer_history_all_waste_types() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -544,8 +544,8 @@ fn test_get_waste_transfer_history_all_waste_types() {
 #[test]
 fn test_get_waste_transfer_history_preserves_order_after_multiple_queries() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);
@@ -600,8 +600,8 @@ fn test_get_waste_transfer_history_preserves_order_after_multiple_queries() {
 #[test]
 fn test_get_waste_transfer_history_no_side_effects() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let user1 = Address::generate(&env);
     let user2 = Address::generate(&env);

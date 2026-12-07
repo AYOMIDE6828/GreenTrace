@@ -7,7 +7,7 @@
  *
  * Usage (Jest):
  * ```ts
- * import { createStellarSdkMock } from '@scavenger/test-mocks';
+ * import { createStellarSdkMock } from '@greentrace/test-mocks';
  *
  * const sdkMock = createStellarSdkMock();
  * jest.mock('@stellar/stellar-sdk', () => sdkMock.getModuleMock());
@@ -15,7 +15,7 @@
  *
  * Usage (Vitest):
  * ```ts
- * import { createStellarSdkMock } from '@scavenger/test-mocks';
+ * import { createStellarSdkMock } from '@greentrace/test-mocks';
  * import { vi } from 'vitest';
  *
  * const sdkMock = createStellarSdkMock({ mockFn: vi.fn });

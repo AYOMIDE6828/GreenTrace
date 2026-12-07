@@ -1,6 +1,6 @@
-# Contributing to Scavenger
+# Contributing to GreenTrace
 
-Thank you for your interest in contributing to Scavenger — a Rust/Soroban smart contract system with a React/TypeScript frontend built on the Stellar blockchain. This document is the single authoritative reference for code style, the PR workflow, testing expectations, commit conventions, community standards, and environment setup.
+Thank you for your interest in contributing to GreenTrace — a Rust/Soroban smart contract system with a React/TypeScript frontend built on the Stellar blockchain. This document is the single authoritative reference for code style, the PR workflow, testing expectations, commit conventions, community standards, and environment setup.
 
 ---
 
@@ -49,8 +49,8 @@ Thank you for your interest in contributing to Scavenger — a Rust/Soroban smar
 
 ```bash
 # 1. Fork the repository on GitHub, then clone your fork
-git clone https://github.com/<your-username>/Scavenger.git
-cd Scavenger
+git clone https://github.com/<your-username>/GreenTrace.git
+cd GreenTrace
 
 # 2. Install Smart Contract dependencies
 cargo build

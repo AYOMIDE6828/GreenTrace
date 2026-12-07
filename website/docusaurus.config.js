@@ -1,15 +1,23 @@
 // @ts-check
+const repository = process.env.GITHUB_REPOSITORY
+const [owner, project] = repository?.split('/') ?? []
+const repositoryUrl = repository && 'https://github.com/' + repository
+const docsDomain = process.env.DOCS_DOMAIN
+const pagesDomain = owner && owner.toLowerCase() + '.github.io'
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Scavngr Docs',
+  title: 'GreenTrace Docs',
   tagline: 'Decentralized Recycling Platform on Stellar',
   favicon: 'img/favicon.ico',
 
-  url: 'https://docs.scavngr.io',
-  baseUrl: '/',
+  url: 'https://' + (docsDomain || pagesDomain || 'docs.greentrace.example'),
+  baseUrl: !docsDomain && project && project.toLowerCase() !== pagesDomain ? '/' + project + '/' : '/',
 
-  organizationName: 'Xoulomon',
-  projectName: 'Scavenger',
+  ...(repository && {
+    organizationName: owner,
+    projectName: project
+  }),
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -26,7 +34,7 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/Xoulomon/Scavenger/edit/main/website/',
+          ...(repositoryUrl && { editUrl: repositoryUrl + '/edit/main/website/' }),
           showLastUpdateTime: true,
           showLastUpdateAuthor: true
         },
@@ -54,9 +62,9 @@ const config = {
         respectPrefersColorScheme: true
       },
       navbar: {
-        title: 'Scavngr',
+        title: 'GreenTrace',
         logo: {
-          alt: 'Scavngr Logo',
+          alt: 'GreenTrace Logo',
           src: 'img/logo.svg'
         },
         items: [
@@ -66,11 +74,7 @@ const config = {
             position: 'left',
             label: 'Docs'
           },
-          {
-            href: 'https://github.com/Xoulomon/Scavenger',
-            label: 'GitHub',
-            position: 'right'
-          }
+          ...(repositoryUrl ? [{ href: repositoryUrl, label: 'GitHub', position: /** @type {const} */ ('right') }] : [])
         ]
       },
       footer: {
@@ -84,24 +88,24 @@ const config = {
               { label: 'Deployment', to: '/docs/deployment/ci-cd' }
             ]
           },
-          {
+          ...(repositoryUrl ? [{
             title: 'Community',
             items: [
-              { label: 'GitHub', href: 'https://github.com/Xoulomon/Scavenger' },
-              { label: 'Discussions', href: 'https://github.com/Xoulomon/Scavenger/discussions' }
+              { label: 'GitHub', href: repositoryUrl },
+              { label: 'Discussions', href: repositoryUrl + '/discussions' }
             ]
-          },
+          }] : []),
           {
             title: 'More',
             items: [{ label: 'Contributing', to: '/docs/contributing/style-guide' }]
           }
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Scavngr. Built with Docusaurus.`
+        copyright: `Copyright © ${new Date().getFullYear()} GreenTrace. Built with Docusaurus.`
       },
       algolia: {
         appId: 'PLACEHOLDER_APP_ID',
         apiKey: 'PLACEHOLDER_SEARCH_KEY',
-        indexName: 'scavngr',
+        indexName: 'greentrace',
         contextualSearch: true
       },
       prism: {

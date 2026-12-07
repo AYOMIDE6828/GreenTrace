@@ -1,5 +1,5 @@
 {
-    "name": "@scavenger/test-mocks",
+    "name": "@greentrace/test-mocks",
     "version": "1.0.0",
     "description": "Shared Stellar RPC mock library for frontend and indexer tests",
     "main": "dist/index.js",
@@ -8,7 +8,6 @@
         "build": "tsc",
         "test": "vitest",
         "test:watch": "vitest --watch",
-        "record": "ts-node scripts/record-fixtures.ts",
         "format": "prettier --write ."
     },
     "devDependencies": {

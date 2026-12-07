@@ -20,7 +20,7 @@ This document describes the database replication setup for high availability and
 kubectl create secret generic postgres-secrets \
   --from-literal=POSTGRES_PASSWORD=<strong-password> \
   --from-literal=REPLICATION_PASSWORD=<strong-replication-password> \
-  -n scavenger
+  -n greentrace
 
 # Apply replication manifests
 kubectl apply -f k8s/postgres-replication.yml
@@ -79,7 +79,7 @@ recovery_target_timeline = 'latest'
 
 ```sql
 CREATE ROLE replication WITH REPLICATION LOGIN PASSWORD 'secure_password';
-GRANT CONNECT ON DATABASE scavenger TO replication;
+GRANT CONNECT ON DATABASE greentrace TO replication;
 ```
 
 ## Connection Pooling
@@ -88,7 +88,7 @@ GRANT CONNECT ON DATABASE scavenger TO replication;
 
 ```ini
 [databases]
-scavenger = host=primary.db.internal port=5432 dbname=scavenger
+greentrace = host=primary.db.internal port=5432 dbname=greentrace
 
 [pgbouncer]
 pool_mode = transaction
@@ -168,9 +168,9 @@ SELECT
 
 ### Read Replica Endpoints
 
-- **Primary**: scavenger-db.c9akciq32.us-east-1.rds.amazonaws.com
-- **Replica 1**: scavenger-db-replica-1.c9akciq32.us-east-1.rds.amazonaws.com
-- **Replica 2**: scavenger-db-replica-2.c9akciq32.us-east-1.rds.amazonaws.com
+- **Primary**: database.greentrace.example
+- **Replica 1**: database-replica-1.greentrace.example
+- **Replica 2**: database-replica-2.greentrace.example
 
 ### Read Distribution
 
@@ -183,12 +183,12 @@ SELECT
 
 ```python
 # Primary for writes
-PRIMARY_DB = "scavenger-db.c9akciq32.us-east-1.rds.amazonaws.com"
+PRIMARY_DB = "database.greentrace.example"
 
 # Replicas for reads
 READ_REPLICAS = [
-  "scavenger-db-replica-1.c9akciq32.us-east-1.rds.amazonaws.com",
-  "scavenger-db-replica-2.c9akciq32.us-east-1.rds.amazonaws.com"
+  "database-replica-1.greentrace.example",
+  "database-replica-2.greentrace.example"
 ]
 
 # Connection pooling

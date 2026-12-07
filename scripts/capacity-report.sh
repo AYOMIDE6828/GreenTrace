@@ -18,7 +18,7 @@ EOF
   exit 0
 fi
 
-echo "=== Scavenger Capacity Report ==="
+echo "=== GreenTrace Capacity Report ==="
 echo "Date: $REPORT_DATE"
 echo "Environment: $ENVIRONMENT"
 echo ""
@@ -72,12 +72,12 @@ generate_section() {
   fi
 }
 
-generate_section "ECS CPU Utilization" "CPUUtilization" "AWS/ECS" "ClusterName" "scavenger-${ENVIRONMENT}" "Average"
-generate_section "ECS Memory Utilization" "MemoryUtilization" "AWS/ECS" "ClusterName" "scavenger-${ENVIRONMENT}" "Average"
-generate_section "ALB Request Count" "RequestCount" "AWS/ApplicationELB" "LoadBalancer" "app/scavenger-${ENVIRONMENT}" "Sum"
-generate_section "ALB Target Response Time" "TargetResponseTime" "AWS/ApplicationELB" "LoadBalancer" "app/scavenger-${ENVIRONMENT}" "Average"
-generate_section "RDS Connections" "DatabaseConnections" "AWS/RDS" "DBInstanceIdentifier" "scavenger-${ENVIRONMENT}" "Average"
-generate_section "RDS Free Storage" "FreeStorageSpace" "AWS/RDS" "DBInstanceIdentifier" "scavenger-${ENVIRONMENT}" "Average"
+generate_section "ECS CPU Utilization" "CPUUtilization" "AWS/ECS" "ClusterName" "greentrace-${ENVIRONMENT}" "Average"
+generate_section "ECS Memory Utilization" "MemoryUtilization" "AWS/ECS" "ClusterName" "greentrace-${ENVIRONMENT}" "Average"
+generate_section "ALB Request Count" "RequestCount" "AWS/ApplicationELB" "LoadBalancer" "app/greentrace-${ENVIRONMENT}" "Sum"
+generate_section "ALB Target Response Time" "TargetResponseTime" "AWS/ApplicationELB" "LoadBalancer" "app/greentrace-${ENVIRONMENT}" "Average"
+generate_section "RDS Connections" "DatabaseConnections" "AWS/RDS" "DBInstanceIdentifier" "greentrace-${ENVIRONMENT}" "Average"
+generate_section "RDS Free Storage" "FreeStorageSpace" "AWS/RDS" "DBInstanceIdentifier" "greentrace-${ENVIRONMENT}" "Average"
 
 cat > "${REPORT_DIR}/capacity-report-${REPORT_DATE}.md" << REPORTEOF
 # Capacity Report - $REPORT_DATE

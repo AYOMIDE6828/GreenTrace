@@ -327,7 +327,7 @@ mod tests {
         NotificationDeliveryService::new(2)
             .register_sender(Arc::new(EmailSender {
                 api_key: "key".to_string(),
-                from_email: "no-reply@scavngr.io".to_string(),
+                from_email: "no-reply@greentrace.example".to_string(),
             }))
             .register_sender(Arc::new(SmsSender {
                 account_sid: "sid".to_string(),
@@ -469,7 +469,7 @@ mod tests {
         // Webhook sender not registered on this service instance.
         let svc = NotificationDeliveryService::new(1).register_sender(Arc::new(EmailSender {
             api_key: "key".to_string(),
-            from_email: "no-reply@scavngr.io".to_string(),
+            from_email: "no-reply@greentrace.example".to_string(),
         }));
         let mut recipients = HashMap::new();
         recipients.insert(Channel::Webhook, "https://example.com/hook".to_string());

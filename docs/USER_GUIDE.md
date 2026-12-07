@@ -1,6 +1,6 @@
-# Scavngr User Guide
+# GreenTrace User Guide
 
-Welcome to Scavngr, the decentralized recycling platform powered by Stellar blockchain. This guide will help you get started and make the most of the platform.
+Welcome to GreenTrace, the decentralized recycling platform powered by Stellar blockchain. This guide will help you get started and make the most of the platform.
 
 ## Table of Contents
 
@@ -37,11 +37,11 @@ Welcome to Scavngr, the decentralized recycling platform powered by Stellar bloc
 3. **Connect Wallet**
    - Install [Freighter Wallet](https://www.freighter.app)
    - Import your account
-   - Approve Scavngr connection
+   - Approve GreenTrace connection
 
 ### First Steps
 
-1. Navigate to Scavngr platform
+1. Navigate to GreenTrace platform
 2. Click "Connect Wallet"
 3. Approve connection in wallet extension
 4. Register as a participant (see role-specific guides below)
@@ -50,7 +50,7 @@ Welcome to Scavngr, the decentralized recycling platform powered by Stellar bloc
 
 ## Role Overview
 
-Scavngr has three participant roles in the recycling supply chain:
+GreenTrace has three participant roles in the recycling supply chain:
 
 ### Recycler
 
@@ -332,8 +332,8 @@ Incentives encourage waste collection for specific materials.
 
 ### General Questions
 
-**Q: What is Scavngr?**
-A: Scavngr is a blockchain-based recycling platform that connects recyclers, collectors, and manufacturers to create a transparent, efficient supply chain with built-in incentives.
+**Q: What is GreenTrace?**
+A: GreenTrace is a blockchain-based recycling platform that connects recyclers, collectors, and manufacturers to create a transparent, efficient supply chain with built-in incentives.
 
 **Q: Do I need cryptocurrency experience?**
 A: No. The platform handles blockchain complexity. You just need a Stellar wallet and XLM for transaction fees.
@@ -484,9 +484,9 @@ A: Yes, but each must be registered separately.
 
 ### Support Channels
 
-- **GitHub Issues**: [Report bugs](https://github.com/Xoulomon/Scavenger/issues)
-- **Documentation**: [Full docs](https://github.com/Xoulomon/Scavenger/docs)
-- **Community**: [GitHub Discussions](https://github.com/Xoulomon/Scavenger/discussions)
+- **GitHub Issues**: [Report bugs](https://github.com/YOUR-ORG/GreenTrace/issues)
+- **Documentation**: [Full docs](https://github.com/YOUR-ORG/GreenTrace/docs)
+- **Community**: [GitHub Discussions](https://github.com/YOUR-ORG/GreenTrace/discussions)
 
 ### Best Practices
 

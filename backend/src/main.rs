@@ -68,7 +68,7 @@ async fn main() -> std::io::Result<()> {
         service = "backend",
         version = env!("CARGO_PKG_VERSION"),
         log_format = %app_config.log_format,
-        "Starting Scavenger Backend Server on 0.0.0.0:8080"
+        "Starting GreenTrace Backend Server on 0.0.0.0:8080"
     );
 
     // Build the DI container (#914) — all services are constructed here.
@@ -334,7 +334,7 @@ async fn main() -> std::io::Result<()> {
             )
             // Transaction Signing (#1090, #1700)
             // sign/multisig/revoke/events/revocations removed — superseded by
-            // packages/scavenger-sdk/src/signing.ts client-side signing.
+            // packages/greentrace-sdk/src/signing.ts client-side signing.
             // Only stateless verify and documentation remain server-side.
             .route("/api/v1/signing/verify", web::post().to(signing_api::verify_signature))
             .route(

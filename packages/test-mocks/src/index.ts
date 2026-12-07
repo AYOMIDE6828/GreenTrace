@@ -1,5 +1,5 @@
 /**
- * @scavenger/test-mocks
+ * @greentrace/test-mocks
  *
  * Shared Stellar RPC mock library for frontend and indexer tests.
  * Provides typed factories and MSW handlers for consistent test data.

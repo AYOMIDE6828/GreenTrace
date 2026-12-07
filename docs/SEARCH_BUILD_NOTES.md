@@ -2,7 +2,7 @@
 
 ## Issue #801 Implementation
 
-This document describes the implementation of advanced search indexing with Elasticsearch for the Scavenger backend.
+This document describes the implementation of advanced search indexing with Elasticsearch for the GreenTrace backend.
 
 ## Implemented Components
 

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
 
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import type { Material, WasteTransfer, WasteType } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
@@ -24,7 +24,7 @@ export function useAllMaterials() {
     queryKey: ['dashboard-materials', address],
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -48,7 +48,7 @@ export function useVerifyMaterial() {
   return useMutation({
     mutationFn: async ({ materialId }: { materialId: bigint }) => {
       if (!address) throw new Error('No wallet connected.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -68,7 +68,7 @@ export function useMaterialTransfers(materialId: number | null) {
     queryKey: ['material-transfers', materialId],
     queryFn: async () => {
       if (materialId === null) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

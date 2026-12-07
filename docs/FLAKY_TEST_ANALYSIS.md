@@ -18,16 +18,16 @@ shared `setup()` helper) before any contract call.
 
 ```rust
 // ✗ Flaky — may panic depending on build flags
-let contract_id = env.register_contract(None, ScavengerContract);
+let contract_id = env.register_contract(None, GreenTraceContract);
 
 // ✓ Stable — always mocks auth
 env.mock_all_auths();
-let contract_id = env.register_contract(None, ScavengerContract);
+let contract_id = env.register_contract(None, GreenTraceContract);
 ```
 
 ---
 
-### 2. Shared `Env` / `ScavengerContractClient` between tests
+### 2. Shared `Env` / `GreenTraceContractClient` between tests
 
 **Symptom:** Tests pass alone, fail when the full suite runs in parallel.
 
@@ -40,7 +40,7 @@ contract instance.
 
 ```rust
 // ✗ Flaky — shared state
-static CLIENT: Lazy<ScavengerContractClient> = ...;
+static CLIENT: Lazy<GreenTraceContractClient> = ...;
 
 // ✓ Stable — isolated per test
 #[test]
@@ -110,7 +110,7 @@ env.ledger().with_mut(|l| l.timestamp = 1_000_000);
 ```bash
 for i in $(seq 10); do
   echo "=== Run $i ==="
-  cargo test -p stellar-scavngr-contract 2>&1 | tail -5
+  cargo test -p stellar-greentrace-contract 2>&1 | tail -5
 done
 ```
 

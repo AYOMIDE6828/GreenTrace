@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The Scavenger contract (`contracts/scavenger/stellar-contract`) has grown from a small single-purpose contract into a multi-feature system covering waste registration, participant management, incentives, verification, auditing, analytics, and upgrade/versioning concerns. As the feature set expanded, two structural questions repeatedly came up during review:
+The GreenTrace contract (`stellar-contract`) has grown from a small single-purpose contract into a multi-feature system covering waste registration, participant management, incentives, verification, auditing, analytics, and upgrade/versioning concerns. As the feature set expanded, two structural questions repeatedly came up during review:
 
 1. **How should the Rust source be organized into modules?** A single large `lib.rs` versus a set of focused modules.
 2. **How should storage keys be laid out?** A flat set of keys versus namespaced keys, and which Soroban key types (instance `Symbol` vs persistent tuple keys) to use for which data.
@@ -109,6 +109,6 @@ The namespace prefix is the contract between a module and its stored data. A mod
 ## References
 
 - ADR 0004 — Storage Key Layout (encoding, length limits, and tiering rationale).
-- `contracts/scavenger/stellar-contract/src/lib.rs` — module declarations and public interface.
-- `contracts/scavenger/stellar-contract/src/storage_keys.rs` — storage key definitions and namespaces.
+- `stellar-contract/src/lib.rs` — module declarations and public interface.
+- `stellar-contract/src/storage_keys.rs` — storage key definitions and namespaces.
 - Issue #1662 — request to record this rationale.

@@ -104,7 +104,7 @@ export const DEFAULT_SERVICES: ServiceHealth[] = [
   {
     id: 'smart-contract',
     name: 'Smart Contract',
-    description: 'Scavngr Soroban contract on Stellar',
+    description: 'GreenTrace Soroban contract on Stellar',
     status: 'operational',
     uptimePercent: 99.99,
     lastChecked: Date.now(),

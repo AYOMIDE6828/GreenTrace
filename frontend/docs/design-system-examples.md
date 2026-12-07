@@ -1,6 +1,6 @@
 # Design System Examples
 
-Concrete, copy-paste examples for common UI scenarios in the Scavngr frontend.
+Concrete, copy-paste examples for common UI scenarios in the GreenTrace frontend.
 
 ---
 

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
 import { useToast } from '@/hooks/useToast'
@@ -48,7 +48,7 @@ export function useDonateToCharity(): UseDonateToCharityResult &
       if (!address) throw new Error('Wallet not connected.')
       if (amount <= 0n) throw new Error('Donation amount must be greater than zero.')
       if (amount > balance) throw new Error('Insufficient balance for this donation.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

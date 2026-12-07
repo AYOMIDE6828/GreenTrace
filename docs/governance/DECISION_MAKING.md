@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Decision-Making Framework
 
-This document describes how decisions are made in the Scavngr project.
+This document describes how decisions are made in the GreenTrace project.
 
 ---
 

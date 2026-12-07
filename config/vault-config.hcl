@@ -6,7 +6,7 @@ auto_auth {
   method {
     type = "kubernetes"
     config = {
-      role = "scavenger-app"
+      role = "greentrace-app"
     }
   }
 
@@ -36,5 +36,5 @@ listener "tcp" {
 template {
   source = "/etc/vault/templates/env.tpl"
   destination = "/app/.env"
-  command = "systemctl restart scavenger"
+  command = "systemctl restart greentrace"
 }

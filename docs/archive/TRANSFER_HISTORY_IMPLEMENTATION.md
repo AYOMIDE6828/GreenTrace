@@ -2,7 +2,7 @@
 
 ## Overview
 
-The waste transfer history system provides an immutable, chronologically-ordered record of all waste ownership transfers in the Scavngr ecosystem. This creates a transparent audit trail for waste materials as they move through the recycling supply chain.
+The waste transfer history system provides an immutable, chronologically-ordered record of all waste ownership transfers in the GreenTrace ecosystem. This creates a transparent audit trail for waste materials as they move through the recycling supply chain.
 
 ## Storage Architecture
 

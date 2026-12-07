@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive Incentive data structure implementation for the Scavenger smart contract. The implementation provides manufacturer incentive programs for recycling specific waste types, with deterministic reward calculations, overflow protection, and proper access control.
+This document describes the comprehensive Incentive data structure implementation for the GreenTrace smart contract. The implementation provides manufacturer incentive programs for recycling specific waste types, with deterministic reward calculations, overflow protection, and proper access control.
 
 ## Data Structure
 
@@ -611,7 +611,7 @@ Potential improvements:
 
 ## Conclusion
 
-The Incentive implementation provides a robust, secure, and efficient foundation for manufacturer incentive programs in the Scavenger ecosystem. It enforces proper access control, maintains accurate reward calculations, and ensures data integrity through deterministic storage and overflow protection.
+The Incentive implementation provides a robust, secure, and efficient foundation for manufacturer incentive programs in the GreenTrace ecosystem. It enforces proper access control, maintains accurate reward calculations, and ensures data integrity through deterministic storage and overflow protection.
 
 ## Documentation Links
 

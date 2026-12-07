@@ -1,8 +1,8 @@
 resource "aws_s3_bucket" "backups" {
-  bucket = "scavenger-backups-${var.environment}-${var.account_id}"
+  bucket = "greentrace-backups-${var.environment}-${var.account_id}"
 
   tags = {
-    Name = "scavenger-backups-${var.environment}"
+    Name = "greentrace-backups-${var.environment}"
   }
 }
 
@@ -50,11 +50,11 @@ resource "aws_s3_bucket_public_access_block" "backups" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "backup_failure" {
-  alarm_name          = "scavenger-backup-failure-${var.environment}"
+  alarm_name          = "greentrace-backup-failure-${var.environment}"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
   metric_name         = "BackupSuccess"
-  namespace           = "Scavenger/Backups"
+  namespace           = "GreenTrace/Backups"
   period              = "86400"
   statistic           = "Sum"
   threshold           = "1"
@@ -63,16 +63,16 @@ resource "aws_cloudwatch_metric_alarm" "backup_failure" {
   alarm_actions       = var.alarm_sns_arns
 
   tags = {
-    Name = "scavenger-backup-failure-${var.environment}"
+    Name = "greentrace-backup-failure-${var.environment}"
   }
 }
 
 resource "aws_cloudwatch_metric_alarm" "backup_verification_failure" {
-  alarm_name          = "scavenger-backup-verify-failure-${var.environment}"
+  alarm_name          = "greentrace-backup-verify-failure-${var.environment}"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
   metric_name         = "BackupVerificationSuccess"
-  namespace           = "Scavenger/Backups"
+  namespace           = "GreenTrace/Backups"
   period              = "86400"
   statistic           = "Sum"
   threshold           = "1"
@@ -81,12 +81,12 @@ resource "aws_cloudwatch_metric_alarm" "backup_verification_failure" {
   alarm_actions       = var.alarm_sns_arns
 
   tags = {
-    Name = "scavenger-backup-verify-failure-${var.environment}"
+    Name = "greentrace-backup-verify-failure-${var.environment}"
   }
 }
 
 resource "aws_cloudwatch_dashboard" "backups" {
-  dashboard_name = "scavenger-backups-${var.environment}"
+  dashboard_name = "greentrace-backups-${var.environment}"
 
   dashboard_body = jsonencode({
     widgets = [
@@ -99,8 +99,8 @@ resource "aws_cloudwatch_dashboard" "backups" {
           period = 86400
           stat   = "Sum"
           metrics = [
-            ["Scavenger/Backups", "BackupSuccess"],
-            ["Scavenger/Backups", "BackupVerificationSuccess"]
+            ["GreenTrace/Backups", "BackupSuccess"],
+            ["GreenTrace/Backups", "BackupVerificationSuccess"]
           ]
         }
       },

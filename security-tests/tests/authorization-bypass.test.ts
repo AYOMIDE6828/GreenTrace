@@ -6,7 +6,7 @@ const API_URL = process.env.API_URL || 'http://localhost:3000/api'
 /**
  * Authorization Bypass Security Tests
  *
- * These tests target authorization bypass vulnerabilities in the Scavenger
+ * These tests target authorization bypass vulnerabilities in the GreenTrace
  * platform. The Soroban smart contract enforces role-based access control
  * through helper functions (only_admin, only_registered, only_manufacturer,
  * only_waste_owner, require_admin) and Stellar's require_auth() for signature

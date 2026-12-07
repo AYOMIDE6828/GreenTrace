@@ -1,17 +1,17 @@
 #![cfg(test)]
 
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
-use stellar_scavngr_contract::{Error, ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{Error, ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 /// Boots a contract with an admin, a stellar-asset token, and the seller and
 /// buyer pre-funded with that token. Seller is also pre-credited with
 /// `seller_credits` carbon credits earned by verifying a plastic material
 /// (1 g plastic = 2.5 g CO2e, so we choose weight accordingly).
-fn setup_marketplace(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) {
+fn setup_marketplace(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address) {
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
 
     let admin = Address::generate(env);
     let token = env.register_stellar_asset_contract_v2(admin.clone()).address();
@@ -281,8 +281,8 @@ fn test_purchase_without_token_address_errors() {
     let env = Env::default();
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
 

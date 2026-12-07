@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive end-to-end (E2E) testing suite for Scavngr, covering all major user workflows and system interactions.
+This document describes the comprehensive end-to-end (E2E) testing suite for GreenTrace, covering all major user workflows and system interactions.
 
 ---
 

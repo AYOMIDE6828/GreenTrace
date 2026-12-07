@@ -1,6 +1,6 @@
 # Testing Guide
 
-Comprehensive testing strategy, guidelines, and best practices for Scavenger.
+Comprehensive testing strategy, guidelines, and best practices for GreenTrace.
 
 ## Table of Contents
 
@@ -17,7 +17,7 @@ Comprehensive testing strategy, guidelines, and best practices for Scavenger.
 
 ### Overview
 
-Scavenger uses a multi-layered testing approach:
+GreenTrace uses a multi-layered testing approach:
 
 1. **Unit Tests** — Test individual functions in isolation
 2. **Integration Tests** — Test component interactions

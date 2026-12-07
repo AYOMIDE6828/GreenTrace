@@ -4,7 +4,7 @@
 
 **Relates to:** #1153 — Standardise error type naming between `backend/src/errors` and `indexer/src/errors`
 
-Every service in the Scavngr stack (backend, indexer) emits errors in a single JSON envelope:
+Every service in the GreenTrace stack (backend, indexer) emits errors in a single JSON envelope:
 
 ```json
 {

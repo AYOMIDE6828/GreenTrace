@@ -6,7 +6,7 @@
 
 ## Overview
 
-This document defines the canonical schema for all events emitted by the Scavenger Stellar contract. Off-chain indexers and consumers **must not** rely on positional data fields beyond what is documented here.
+This document defines the canonical schema for all events emitted by the GreenTrace Stellar contract. Off-chain indexers and consumers **must not** rely on positional data fields beyond what is documented here.
 
 When payload shapes change, the `EVENT_SCHEMA_VERSION` constant (in `event_builder.rs`) is incremented, and a schema migration event should be emitted during contract upgrade.
 

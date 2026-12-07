@@ -2,7 +2,7 @@
 // PURPOSE: This file is a CONTRIBUTING.md compliance test fixture.
 //
 // This standalone Vitest project exists solely to verify that
-// /workspaces/Scavenger/CONTRIBUTING.md contains all required sections,
+// /workspaces/GreenTrace/CONTRIBUTING.md contains all required sections,
 // conventions, and wording mandated by the project's contribution guidelines.
 //
 // This test fixture is located in tests/contributing-guidelines/ for clarity

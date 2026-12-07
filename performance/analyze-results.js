@@ -16,7 +16,7 @@ function analyze() {
 
   const results = fs.readdirSync(REPORTS_DIR).filter((f) => f.endsWith('-results.json'))
 
-  let report = '# 🚀 Scavenger Performance Test Report\n\n'
+  let report = '# 🚀 GreenTrace Performance Test Report\n\n'
   report += `**Date:** ${new Date().toLocaleString()}\n`
   report += `**Environment:** ${process.env.BASE_URL || 'Localhost'}\n\n`
 

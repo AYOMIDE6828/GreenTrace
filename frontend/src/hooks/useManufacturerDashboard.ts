@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { Material, Incentive, WasteType } from '@/api/types'
 import { getNetworkPassphrase } from '@/lib/stellar'
 
@@ -24,7 +24,7 @@ export function useManufacturerDashboard() {
 
   const getClient = useCallback(
     () =>
-      new ScavengerClient({
+      new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: getNetworkPassphrase(config.network),
         contractId: config.contractId

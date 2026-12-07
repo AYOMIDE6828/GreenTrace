@@ -3,18 +3,18 @@
 /// Comprehensive migration tests to validate the smart contract upgrade process,
 /// including data integrity, WASM mechanism verification, and state preservation.
 use soroban_sdk::{symbol_short, testutils::Address as _, vec, Address, Env, String};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup_contract(env: &Env) -> (ScavengerContractClient, Address) {
+fn setup_contract(env: &Env) -> (GreenTraceContractClient, Address) {
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     (client, admin)
 }
 
-fn setup_with_participants(env: &Env, count: usize) -> (ScavengerContractClient, Address, Vec<Address>) {
+fn setup_with_participants(env: &Env, count: usize) -> (GreenTraceContractClient, Address, Vec<Address>) {
     let (client, admin) = setup_contract(env);
     let mut participants = vec![env];
 
@@ -152,10 +152,10 @@ fn test_upgrade_preserves_participant_statistics() {
 #[test]
 fn test_upgrade_contract_code_deployment() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
+    let contract_id = env.register_contract(None, GreenTraceContract);
 
     // Verify contract is deployed and callable
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let admin = Address::generate(&env);
 
     // This should succeed, proving code was deployed
@@ -496,8 +496,8 @@ fn test_contract_version_information_accessible() {
 // can still read and process that state after the V1→V2 version transition.
 // A separate test asserts that check_version_transition rejects any downgrade.
 
-use stellar_scavngr_contract::upgrade::{ProxyState, UpgradeProposal, UpgradeStatus};
-use stellar_scavngr_contract::versioning::{check_version_transition, ApiVersion};
+use stellar_greentrace_contract::upgrade::{ProxyState, UpgradeProposal, UpgradeStatus};
+use stellar_greentrace_contract::versioning::{check_version_transition, ApiVersion};
 
 // ── Migration fixture: V1 state survives V1→V2 upgrade ──────────────────────
 

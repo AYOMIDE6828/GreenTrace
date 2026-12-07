@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavngrContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContractClient, WasteType};
 
 #[test]
 fn regression_test_participant_deregistration() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let participant = Address::generate(&env);
@@ -25,8 +25,8 @@ fn regression_test_participant_deregistration() {
 #[test]
 fn regression_test_waste_confirmation_workflow() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -53,8 +53,8 @@ fn regression_test_waste_confirmation_workflow() {
 #[test]
 fn regression_test_incentive_budget_exhaustion() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -77,8 +77,8 @@ fn regression_test_incentive_budget_exhaustion() {
 #[test]
 fn regression_test_role_update() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let participant = Address::generate(&env);
@@ -95,8 +95,8 @@ fn regression_test_role_update() {
 #[test]
 fn regression_test_waste_transfer_history() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -140,8 +140,8 @@ fn regression_test_waste_transfer_history() {
 #[test]
 fn regression_test_deactivated_waste_cannot_transfer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -168,8 +168,8 @@ fn regression_test_deactivated_waste_cannot_transfer() {
 #[test]
 fn regression_test_percentage_validation() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
 
@@ -184,8 +184,8 @@ fn regression_test_percentage_validation() {
 #[test]
 fn regression_test_participant_stats_accuracy() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);

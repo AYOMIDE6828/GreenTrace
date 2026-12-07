@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Scavenger platform is deployed across multiple AWS regions to ensure high availability and disaster recovery. This document describes the architecture, failover mechanisms, and operational procedures.
+The GreenTrace platform is deployed across multiple AWS regions to ensure high availability and disaster recovery. This document describes the architecture, failover mechanisms, and operational procedures.
 
 ## Architecture Diagram
 

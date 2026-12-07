@@ -4,16 +4,16 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, String,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ========== Test Setup Helpers ==========
 
-fn create_test_contract(env: &Env) -> ScavengerContractClient<'_> {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    ScavengerContractClient::new(env, &contract_id)
+fn create_test_contract(env: &Env) -> GreenTraceContractClient<'_> {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    GreenTraceContractClient::new(env, &contract_id)
 }
 
-fn setup_test_environment(env: &Env) -> (ScavengerContractClient<'_>, Address) {
+fn setup_test_environment(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
     env.mock_all_auths();
     let client = create_test_contract(env);
     let recycler = Address::generate(env);

@@ -51,7 +51,7 @@ let incentive_id = test_helpers::create_test_incentive(&client, &manufacturer, W
 #![cfg(test)]
 mod test_helpers;
 use soroban_sdk::Env;
-use stellar_scavngr_contract::WasteType;
+use stellar_greentrace_contract::WasteType;
 
 #[test]
 fn test_full_flow() {

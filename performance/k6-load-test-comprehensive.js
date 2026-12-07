@@ -73,7 +73,7 @@ export const options = {
   ext: {
     loadimpact: {
       projectID: 3356643,
-      name: 'Scavenger Load Test'
+      name: 'GreenTrace Load Test'
     }
   }
 }

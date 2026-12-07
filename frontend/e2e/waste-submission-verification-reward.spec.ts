@@ -3,7 +3,7 @@
  * Waste Submission → Verification → Reward Distribution
  *
  * This file is the CANONICAL smoke test for the full happy-path supply chain
- * flow on the Scavngr platform.  It covers:
+ * flow on the GreenTrace platform.  It covers:
  *
  *   1. Wallet connection + recycler registration (seeded via mocks)
  *   2. Waste submission   → POST /api/waste/submit
@@ -198,7 +198,7 @@ test.describe('[Canonical Smoke] Waste Submission → Verification → Reward', 
     await dismissNotifications(page)
 
     // Confirm app has loaded (title check).
-    await expect(page).toHaveTitle(/Scavngr/i)
+    await expect(page).toHaveTitle(/GreenTrace/i)
 
     // ── Step 2: Navigate to waste submission page ────────────────────────────
     const wasteSubmissionPage = new WasteSubmissionPage(page)
@@ -387,7 +387,7 @@ test.describe('Step 1 — Wallet Connection & Registration', () => {
   test('app loads and title matches after wallet seed', async ({ page }) => {
     await page.goto(BASE_URL)
     await waitForAppReady(page)
-    await expect(page).toHaveTitle(/Scavngr/i)
+    await expect(page).toHaveTitle(/GreenTrace/i)
   })
 
   test('authenticated routes do not redirect to login after auth seed', async ({ page }) => {

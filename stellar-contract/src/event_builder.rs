@@ -1,6 +1,6 @@
 //! # Event Emission Utilities — Issue #814 / #1107
 //!
-//! Reusable event helpers and formatting utilities for the Scavngr Soroban
+//! Reusable event helpers and formatting utilities for the GreenTrace Soroban
 //! contract.  All helpers are `no_std` / WASM-safe.
 //!
 //! ## Design rationale — Issue #1107

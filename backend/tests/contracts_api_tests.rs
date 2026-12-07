@@ -1,7 +1,7 @@
 //! Comprehensive integration tests for the contracts API module
 //! Tests for waste queries, participant queries, filtering, sorting, and pagination
 
-use scavenger_backend::api::contracts::{
+use greentrace_backend::api::contracts::{
     ContractInfoResponse, ContractStatsResponse, ParticipantQueryParams, ParticipantResponse, WasteQueryParams,
     WasteResponse,
 };

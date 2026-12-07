@@ -17,7 +17,7 @@
     "annotations": {
         "list": []
     },
-    "description": "Scavenger Platform Overview Dashboard",
+    "description": "GreenTrace Platform Overview Dashboard",
     "editable": true,
     "fiscalYearStartMonth": 0,
     "graphTooltip": 1,
@@ -220,12 +220,12 @@
     ],
     "refresh": "30s",
     "schemaVersion": 38,
-    "tags": ["scavenger", "overview"],
+    "tags": ["greentrace", "overview"],
     "templating": { "list": [] },
     "time": { "from": "now-3h", "to": "now" },
     "timepicker": {},
     "timezone": "UTC",
-    "title": "Scavenger Overview",
-    "uid": "scavenger-overview",
+    "title": "GreenTrace Overview",
+    "uid": "greentrace-overview",
     "version": 1
 }

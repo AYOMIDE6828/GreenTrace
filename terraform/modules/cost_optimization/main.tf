@@ -9,7 +9,7 @@ resource "aws_appautoscaling_target" "ecs" {
 }
 
 resource "aws_appautoscaling_policy" "cpu" {
-  name               = "scavenger-cpu-scaling-${var.environment}"
+  name               = "greentrace-cpu-scaling-${var.environment}"
   policy_type        = "TargetTrackingScaling"
   resource_id        = aws_appautoscaling_target.ecs.resource_id
   scalable_dimension = aws_appautoscaling_target.ecs.scalable_dimension
@@ -27,7 +27,7 @@ resource "aws_appautoscaling_policy" "cpu" {
 }
 
 resource "aws_appautoscaling_policy" "memory" {
-  name               = "scavenger-memory-scaling-${var.environment}"
+  name               = "greentrace-memory-scaling-${var.environment}"
   policy_type        = "TargetTrackingScaling"
   resource_id        = aws_appautoscaling_target.ecs.resource_id
   scalable_dimension = aws_appautoscaling_target.ecs.scalable_dimension
@@ -47,7 +47,7 @@ resource "aws_appautoscaling_policy" "memory" {
 # ── Spot capacity provider ────────────────────────────────────────────────────
 
 resource "aws_ecs_capacity_provider" "spot" {
-  name = "scavenger-spot-${var.environment}"
+  name = "greentrace-spot-${var.environment}"
 
   auto_scaling_group_provider {
     auto_scaling_group_arn         = var.spot_asg_arn
@@ -83,7 +83,7 @@ resource "aws_ecs_cluster_capacity_providers" "this" {
 # ── Budget alerts ─────────────────────────────────────────────────────────────
 
 resource "aws_budgets_budget" "monthly" {
-  name         = "scavenger-monthly-${var.environment}"
+  name         = "greentrace-monthly-${var.environment}"
   budget_type  = "COST"
   limit_amount = var.monthly_budget_usd
   limit_unit   = "USD"
@@ -91,7 +91,7 @@ resource "aws_budgets_budget" "monthly" {
 
   cost_filter {
     name   = "TagKeyValue"
-    values = ["user:Project$scavenger"]
+    values = ["user:Project$greentrace"]
   }
 
   notification {
@@ -115,9 +115,9 @@ resource "aws_budgets_budget" "monthly" {
 
 resource "aws_organizations_policy" "tagging" {
   count       = var.enable_org_tagging_policy ? 1 : 0
-  name        = "scavenger-required-tags"
+  name        = "greentrace-required-tags"
   type        = "TAG_POLICY"
-  description = "Enforce required tags on Scavenger resources"
+  description = "Enforce required tags on GreenTrace resources"
 
   content = jsonencode({
     tags = {
@@ -133,7 +133,7 @@ resource "aws_organizations_policy" "tagging" {
       Project = {
         tag_key = { "@@assign" = "Project" }
         tag_value = {
-          "@@assign" = ["scavenger"]
+          "@@assign" = ["greentrace"]
         }
         enforced_for = {
           "@@assign" = ["ec2:instance", "rds:db", "ecs:cluster", "ecs:service"]
@@ -147,7 +147,7 @@ resource "aws_organizations_policy" "tagging" {
 
 resource "aws_cloudwatch_event_rule" "rds_stop" {
   count               = var.environment != "prod" ? 1 : 0
-  name                = "scavenger-rds-stop-${var.environment}"
+  name                = "greentrace-rds-stop-${var.environment}"
   description         = "Stop RDS at night to save costs"
   schedule_expression = "cron(0 20 * * ? *)" # 8 PM UTC
 }
@@ -165,7 +165,7 @@ resource "aws_cloudwatch_event_target" "rds_stop" {
 
 resource "aws_cloudwatch_event_rule" "rds_start" {
   count               = var.environment != "prod" ? 1 : 0
-  name                = "scavenger-rds-start-${var.environment}"
+  name                = "greentrace-rds-start-${var.environment}"
   description         = "Start RDS in the morning"
   schedule_expression = "cron(0 7 * * ? *)" # 7 AM UTC
 }
@@ -183,14 +183,15 @@ resource "aws_cloudwatch_event_target" "rds_start" {
 
 # ── Cost anomaly detection ────────────────────────────────────────────────────
 
+# Preserve existing Terraform state addresses for these resources.
 resource "aws_ce_anomaly_monitor" "scavenger" {
-  name              = "scavenger-anomaly-monitor"
+  name              = "greentrace-anomaly-monitor"
   monitor_type      = "DIMENSIONAL"
   monitor_dimension = "SERVICE"
 }
 
 resource "aws_ce_anomaly_subscription" "scavenger" {
-  name      = "scavenger-anomaly-alerts"
+  name      = "greentrace-anomaly-alerts"
   frequency = "DAILY"
 
   monitor_arn_list = [aws_ce_anomaly_monitor.scavenger.arn]
@@ -212,7 +213,7 @@ resource "aws_ce_anomaly_subscription" "scavenger" {
 # ── Cost monitoring dashboard ─────────────────────────────────────────────────
 
 resource "aws_cloudwatch_dashboard" "cost" {
-  dashboard_name = "scavenger-cost-${var.environment}"
+  dashboard_name = "greentrace-cost-${var.environment}"
 
   dashboard_body = jsonencode({
     widgets = [

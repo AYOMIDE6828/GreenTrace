@@ -3,13 +3,13 @@ use soroban_sdk::{
     testutils::{Address as _, Events},
     Address, Env, IntoVal, String, Vec,
 };
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 #[test]
 fn test_valid_transfer_recycler_to_collector() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -36,8 +36,8 @@ fn test_valid_transfer_recycler_to_collector() {
 #[test]
 fn test_valid_transfer_recycler_to_manufacturer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -63,8 +63,8 @@ fn test_valid_transfer_recycler_to_manufacturer() {
 #[test]
 fn test_valid_transfer_collector_to_manufacturer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -100,8 +100,8 @@ fn test_valid_transfer_collector_to_manufacturer() {
 #[should_panic(expected = "Error(Contract, #27)")]
 fn test_invalid_transfer_collector_to_recycler() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -140,8 +140,8 @@ fn test_invalid_transfer_collector_to_recycler() {
 #[should_panic(expected = "Error(Contract, #27)")]
 fn test_invalid_transfer_manufacturer_to_collector() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -174,8 +174,8 @@ fn test_invalid_transfer_manufacturer_to_collector() {
 #[should_panic(expected = "Caller is not the owner of this waste item")]
 fn test_non_owner_transfer_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -201,8 +201,8 @@ fn test_non_owner_transfer_fails() {
 #[should_panic(expected = "Participant not found")]
 fn test_transfer_from_unregistered_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let unregistered = Address::generate(&env);
@@ -232,8 +232,8 @@ fn test_transfer_from_unregistered_fails() {
 #[should_panic(expected = "Participant not found")]
 fn test_transfer_to_unregistered_fails() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let unregistered = Address::generate(&env);
@@ -254,8 +254,8 @@ fn test_transfer_to_unregistered_fails() {
 #[test]
 fn test_transfer_history_updates() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -295,8 +295,8 @@ fn test_transfer_history_updates() {
 #[test]
 fn test_ownership_updates_after_transfer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);
@@ -325,8 +325,8 @@ fn test_ownership_updates_after_transfer() {
 #[test]
 fn test_transfer_event_emission() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let recycler = Address::generate(&env);
     let collector = Address::generate(&env);

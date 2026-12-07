@@ -1,10 +1,10 @@
-# @scavngr/types
+# @greentrace/types
 
-Shared TypeScript types for the Scavngr ecosystem.
+Shared TypeScript types for the GreenTrace ecosystem.
 
 ## Overview
 
-This package provides a centralized collection of TypeScript types, interfaces, and enums used across all Scavngr packages including:
+This package provides a centralized collection of TypeScript types, interfaces, and enums used across all GreenTrace packages including:
 
 - Frontend React application
 - Indexer service
@@ -14,13 +14,13 @@ This package provides a centralized collection of TypeScript types, interfaces, 
 ## Installation
 
 ```bash
-npm install @scavngr/types
+npm install @greentrace/types
 ```
 
 ## Usage
 
 ```typescript
-import { ParticipantRole, WasteType, Participant, Waste, ApiResponse } from '@scavngr/types'
+import { ParticipantRole, WasteType, Participant, Waste, ApiResponse } from '@greentrace/types'
 
 // Use the shared types in your application
 const participant: Participant = {

@@ -25,21 +25,21 @@
 
 #![cfg(test)]
 
-use crate::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use crate::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
 
 // ── shared setup ─────────────────────────────────────────────────────────────
 
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address) {
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address) {
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
     let admin = Address::generate(env);
     env.mock_all_auths();
     client.initialize_admin(&admin);
     (client, admin)
 }
 
-fn setup_with_recycler(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
+fn setup_with_recycler(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
     let (client, admin) = setup(env);
     let recycler = Address::generate(env);
     client.register_participant(
@@ -52,7 +52,7 @@ fn setup_with_recycler(env: &Env) -> (ScavengerContractClient<'_>, Address, Addr
     (client, admin, recycler)
 }
 
-fn setup_with_two_participants(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address) {
+fn setup_with_two_participants(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address) {
     let (client, admin, recycler) = setup_with_recycler(env);
     let collector = Address::generate(env);
     client.register_participant(
@@ -65,7 +65,7 @@ fn setup_with_two_participants(env: &Env) -> (ScavengerContractClient<'_>, Addre
     (client, admin, recycler, collector)
 }
 
-fn setup_with_manufacturer(env: &Env) -> (ScavengerContractClient<'_>, Address, Address) {
+fn setup_with_manufacturer(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address) {
     let (client, admin) = setup(env);
     let mfr = Address::generate(env);
     client.register_participant(

@@ -6,7 +6,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-  ScavengerWsClient,
+  GreenTraceWsClient,
   type WsErrorCode,
   type WsErrorFrame,
   type ServerMessage
@@ -62,12 +62,12 @@ function makeErrorFrame(code: WsErrorCode, message = 'test error'): WsErrorFrame
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
-describe('ScavengerWsClient', () => {
+describe('GreenTraceWsClient', () => {
   let mockWs: MockWebSocket
 
   beforeEach(() => {
     mockWs = new MockWebSocket()
-    // Patch global WebSocket so ScavengerWsClient uses our mock.
+    // Patch global WebSocket so GreenTraceWsClient uses our mock.
     vi.stubGlobal(
       'WebSocket',
       vi.fn(() => mockWs)
@@ -75,7 +75,7 @@ describe('ScavengerWsClient', () => {
   })
 
   it('sends Authenticate message on open', () => {
-    const client = new ScavengerWsClient({
+    const client = new GreenTraceWsClient({
       url: 'ws://localhost:8080/ws',
       token: 'my-test-token'
     })
@@ -90,7 +90,7 @@ describe('ScavengerWsClient', () => {
 
   it('calls onOpen callback after auth message sent', () => {
     const onOpen = vi.fn()
-    const client = new ScavengerWsClient({
+    const client = new GreenTraceWsClient({
       url: 'ws://localhost:8080/ws',
       token: 'tok',
       onOpen
@@ -104,7 +104,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes auth.token_required error frame to onError', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('auth.token_required'))
@@ -115,7 +115,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes auth.invalid_token error frame to onError', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('auth.invalid_token'))
@@ -126,7 +126,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes server.shutting_down error frame to onError', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('server.shutting_down'))
@@ -137,7 +137,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes server.heartbeat_timeout error frame to onError', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('server.heartbeat_timeout'))
@@ -148,7 +148,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes message.parse_error error frame to onError', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('message.parse_error'))
@@ -159,7 +159,7 @@ describe('ScavengerWsClient', () => {
 
   it('does not call onMessage for error frames', () => {
     const onMessage = vi.fn()
-    const client = new ScavengerWsClient({
+    const client = new GreenTraceWsClient({
       url: 'ws://x',
       token: 't',
       onMessage
@@ -174,7 +174,7 @@ describe('ScavengerWsClient', () => {
 
   it('error payload includes message string', () => {
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onError })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage(makeErrorFrame('channel.not_found', "channel 'events' not found"))
@@ -187,7 +187,7 @@ describe('ScavengerWsClient', () => {
 
   it('routes non-error messages to onMessage', () => {
     const onMessage = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onMessage })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onMessage })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage({ type: 'AuthSuccess' })
@@ -199,7 +199,7 @@ describe('ScavengerWsClient', () => {
 
   it('handles subscribed confirmation message', () => {
     const onMessage = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onMessage })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onMessage })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerMessage({ type: 'subscribed', channel: 'waste:updates' })
@@ -212,7 +212,7 @@ describe('ScavengerWsClient', () => {
 
   it('calls onClose when server closes connection', () => {
     const onClose = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onClose })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onClose })
     client.connect()
     mockWs.triggerOpen()
     mockWs.triggerClose({ code: 1000 })
@@ -221,7 +221,7 @@ describe('ScavengerWsClient', () => {
   })
 
   it('disconnect closes the socket', () => {
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't' })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't' })
     client.connect()
     client.disconnect()
 
@@ -231,7 +231,7 @@ describe('ScavengerWsClient', () => {
   // ── subscribe / unsubscribe ────────────────────────────────────────────────
 
   it('subscribe sends Subscribe message', () => {
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't' })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't' })
     client.connect()
     mockWs.triggerOpen()
     // Reset spy so we only see the subscribe call.
@@ -246,7 +246,7 @@ describe('ScavengerWsClient', () => {
   })
 
   it('unsubscribe sends Unsubscribe message', () => {
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't' })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't' })
     client.connect()
     mockWs.triggerOpen()
     mockWs.send.mockClear()
@@ -263,7 +263,7 @@ describe('ScavengerWsClient', () => {
   it('silently ignores non-JSON frames', () => {
     const onMessage = vi.fn()
     const onError = vi.fn()
-    const client = new ScavengerWsClient({ url: 'ws://x', token: 't', onMessage, onError })
+    const client = new GreenTraceWsClient({ url: 'ws://x', token: 't', onMessage, onError })
     client.connect()
     mockWs.triggerOpen()
 

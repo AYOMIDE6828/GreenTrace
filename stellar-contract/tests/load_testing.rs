@@ -1,13 +1,13 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavngrContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContractClient, WasteType};
 
 #[test]
 fn load_test_batch_waste_submission() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -28,8 +28,8 @@ fn load_test_batch_waste_submission() {
 #[test]
 fn load_test_concurrent_transfers() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -63,8 +63,8 @@ fn load_test_concurrent_transfers() {
 #[test]
 fn load_test_multiple_incentives() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let manufacturer = Address::generate(&env);
@@ -105,8 +105,8 @@ fn load_test_multiple_incentives() {
 #[test]
 fn load_test_query_performance() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);
@@ -132,8 +132,8 @@ fn load_test_query_performance() {
 #[test]
 fn load_test_high_volume_transfers() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, stellar_scavngr_contract::ScavngrContract);
-    let client = ScavngrContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, stellar_greentrace_contract::GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let admin = Address::generate(&env);
     let recycler = Address::generate(&env);

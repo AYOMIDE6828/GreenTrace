@@ -1,11 +1,11 @@
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::ScavngrContract;
+use stellar_greentrace_contract::GreenTraceContract;
 
 #[test]
 fn test_unauthorized_admin_operations() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let unauthorized = Address::random(&env);
@@ -23,8 +23,8 @@ fn test_unauthorized_admin_operations() {
 #[test]
 fn test_reentrancy_protection() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let participant = Address::random(&env);
@@ -44,8 +44,8 @@ fn test_reentrancy_protection() {
 #[test]
 fn test_input_validation_injection() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let participant = Address::random(&env);
@@ -63,8 +63,8 @@ fn test_input_validation_injection() {
 #[test]
 fn test_integer_overflow_protection() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let participant = Address::random(&env);
@@ -83,8 +83,8 @@ fn test_integer_overflow_protection() {
 #[test]
 fn test_access_control_waste_transfer() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let owner = Address::random(&env);
@@ -108,8 +108,8 @@ fn test_access_control_waste_transfer() {
 #[test]
 fn test_state_consistency_after_failed_operation() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin = Address::random(&env);
     let participant = Address::random(&env);
@@ -136,8 +136,8 @@ fn test_state_consistency_after_failed_operation() {
 #[test]
 fn test_double_initialization_prevention() {
     let env = Env::default();
-    let contract_id = env.register_contract(None, ScavngrContract);
-    let client = ScavngrContract::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContract::new(&env, &contract_id);
 
     let admin1 = Address::random(&env);
     let admin2 = Address::random(&env);

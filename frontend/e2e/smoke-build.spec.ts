@@ -67,7 +67,7 @@ test.describe('Smoke: Build health', () => {
 test.describe('Smoke: Core routing', () => {
   test('landing page has correct title', async ({ page }) => {
     await page.goto('/')
-    await expect(page).toHaveTitle(/Scavngr/i)
+    await expect(page).toHaveTitle(/GreenTrace/i)
   })
 
   test('landing page renders hero heading', async ({ page }) => {

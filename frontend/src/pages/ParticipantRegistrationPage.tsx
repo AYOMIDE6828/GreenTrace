@@ -43,7 +43,7 @@ export function ParticipantRegistrationPage() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <Recycle className="h-6 w-6 text-primary" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold sm:text-3xl">Join Scavngr</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Join GreenTrace</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Connected as{' '}
             <span className="font-mono text-xs">{f.address ? formatAddress(f.address) : ''}</span>

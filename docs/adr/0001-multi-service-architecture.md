@@ -3,11 +3,11 @@
 - **Status:** Proposed
 - **Date:** <today>
 - **Deciders:** <maintainer names>
-- **Issue:** [#1322](https://github.com/Xoulomon/Scavenger/issues/1322)
+- **Issue:** upstream issue #1322
 
 ## Context
 
-The Scavenger repository spans five services: `stellar-contract`,
+The GreenTrace repository spans five services: `stellar-contract`,
 `indexer`, `backend`, `frontend`, and `mobile`. Before this ADR, no
 document explained **why** the services are split this way or how data
 flows between them.

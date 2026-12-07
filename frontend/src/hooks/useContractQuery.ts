@@ -2,7 +2,7 @@
  * Consolidated contract-query module.
  *
  * This module is the single home for the TanStack Query wrappers that wire the
- * `ScavengerClient` into a consistent query/mutation pattern used across the app.
+ * `GreenTraceClient` into a consistent query/mutation pattern used across the app.
  * It merges the former `useContractQuery.ts` and `useContractQueries.ts` files
  * (see #1693) and documents the contract each hook exposes.
  *
@@ -30,7 +30,7 @@ import {
   type QueryKey
 } from '@tanstack/react-query'
 import { useApi } from './useApi'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { ContractError } from '@/api/types'
 import { cacheKeys } from '@/lib/queryKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
@@ -38,10 +38,10 @@ import { queryCachePolicy } from '@/lib/queryClient'
 // ── Query ─────────────────────────────────────────────────────────────────────
 
 /**
- * A read-only contract call. Receives the shared `ScavengerClient` and returns
+ * A read-only contract call. Receives the shared `GreenTraceClient` and returns
  * the resolved data.
  */
-type ContractQueryFn<T> = (client: ScavengerClient) => Promise<T>
+type ContractQueryFn<T> = (client: GreenTraceClient) => Promise<T>
 
 /**
  * `useContractQuery` — generic read-only contract call.
@@ -70,11 +70,11 @@ export function useContractQuery<T>(
 // ── Mutation ──────────────────────────────────────────────────────────────────
 
 /**
- * A mutating contract call. Receives the shared `ScavengerClient` plus the
+ * A mutating contract call. Receives the shared `GreenTraceClient` plus the
  * caller-supplied variables and returns the mutation result.
  */
 type ContractMutationFn<TVariables, TData> = (
-  client: ScavengerClient,
+  client: GreenTraceClient,
   variables: TVariables
 ) => Promise<TData>
 

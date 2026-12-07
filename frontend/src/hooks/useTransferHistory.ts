@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { WasteTransfer } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
@@ -12,7 +12,7 @@ export function useTransferHistory(wasteId: number | bigint | undefined) {
   const { data, isLoading, isError } = useQuery<WasteTransfer[]>({
     queryKey: cacheKeys.transferHistory(wasteId?.toString()),
     queryFn: async () => {
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

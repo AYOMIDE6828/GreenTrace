@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger operates three distinct environments with specific configurations:
+GreenTrace operates three distinct environments with specific configurations:
 
 - **Development**: Local/containerized for feature development
 - **Staging**: QA environment mirroring production
@@ -60,7 +60,7 @@ Production (blue-green deployment)
 ./scripts/rollback-prod.sh
 
 # Or manual rollback
-kubectl patch service scavenger-backend -n prod \
+kubectl patch service greentrace-backend -n prod \
   -p '{"spec":{"selector":{"version":"blue"}}}'
 ```
 
@@ -112,7 +112,7 @@ All environments have automated health checks every 5 minutes:
 
 ```bash
 # Manual check
-curl http://scavenger-backend-{env}.internal:8080/health
+curl http://greentrace-backend-{env}.internal:8080/health
 
 # Expected response
 {
@@ -240,7 +240,7 @@ ENABLE_PROFILING=true|false
 # Backend
 DATABASE_MAX_CONNECTIONS=20|50|100
 REDIS_URL=redis://...
-S3_BUCKET=scavenger-{env}
+S3_BUCKET=greentrace-{env}
 
 # Indexer
 SOROBAN_NETWORK=standalone|testnet|mainnet
@@ -330,20 +330,20 @@ git checkout frontend/.env.example
 
 ```bash
 # Check logs
-kubectl logs -f deployment/scavenger-backend -n {env}
+kubectl logs -f deployment/greentrace-backend -n {env}
 
 # Check environment variables
-kubectl describe pod -n {env} scavenger-backend-xxx
+kubectl describe pod -n {env} greentrace-backend-xxx
 
 # Verify secrets loaded
-kubectl exec -it pod/scavenger-backend-xxx -- env | grep DB_
+kubectl exec -it pod/greentrace-backend-xxx -- env | grep DB_
 ```
 
 ### Database Connection Issues
 
 ```bash
 # Test connectivity
-psql -h db-{env}.internal -U user -d scavenger
+psql -h db-{env}.internal -U user -d greentrace
 
 # Check replication status
 SELECT * FROM pg_stat_replication;
@@ -362,7 +362,7 @@ kubectl get hpa -n {env}
 kubectl describe hpa backend-hpa-{env} -n {env}
 
 # Manual scaling
-kubectl scale deployment scavenger-backend --replicas=5 -n {env}
+kubectl scale deployment greentrace-backend --replicas=5 -n {env}
 ```
 
 ## Disaster Recovery

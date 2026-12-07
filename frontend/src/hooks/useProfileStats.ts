@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { ParticipantStats, Waste } from '@/api/types'
 import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
@@ -18,7 +18,7 @@ export function useProfileStats() {
     queryKey: cacheKeys.participantStats(address),
     queryFn: async () => {
       if (!address) return null
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -37,7 +37,7 @@ export function useProfileStats() {
     queryKey: cacheKeys.participantWastes(address),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

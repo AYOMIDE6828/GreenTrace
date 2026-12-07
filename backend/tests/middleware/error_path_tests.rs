@@ -3,8 +3,8 @@
 //! Covers error paths of the request-protection middleware (validation).
 //! Written for issue #1764; test execution is skipped in this session.
 
-use scavenger_backend::errors::types::AppError;
-use scavenger_backend::middleware::validation::{issues_to_error, ValidationIssue};
+use greentrace_backend::errors::types::AppError;
+use greentrace_backend::middleware::validation::{issues_to_error, ValidationIssue};
 
 #[test]
 fn issues_to_error_returns_validation_error_for_issue_list() {

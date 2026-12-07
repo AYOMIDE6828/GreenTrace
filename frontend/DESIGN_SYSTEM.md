@@ -1,6 +1,6 @@
-# Scavngr Design System
+# GreenTrace Design System
 
-A token-driven design system built on Tailwind CSS and Radix UI primitives, optimised for the Scavngr recycling platform.
+A token-driven design system built on Tailwind CSS and Radix UI primitives, optimised for the GreenTrace recycling platform.
 
 ---
 

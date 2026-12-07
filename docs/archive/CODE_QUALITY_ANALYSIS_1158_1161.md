@@ -36,25 +36,25 @@ This document identifies code quality improvements and dead code removal items f
 
 ---
 
-### 2. Duplicate Frontend Directory — `Scavenger/frontend/` ✅ COMPLETED
+### 2. Duplicate Frontend Directory — `GreenTrace/frontend/` ✅ COMPLETED
 
 **Status:** COMPLETED
 **Issue:** #1161
 **Details:**
 
-- Scavenger/frontend/ was a test fixture directory mistaken for the main frontend
+- GreenTrace/frontend/ was a test fixture directory mistaken for the main frontend
 - This caused confusion in the project structure
 - Action Taken:
   - Tests moved to: `tests/contributing-guidelines/`
-  - Scavenger/frontend/ marked as deprecated with relocation notice
+  - GreenTrace/frontend/ marked as deprecated with relocation notice
   - References updated to point to canonical `frontend/` (React app)
 - Verification:
   - `tests/contributing-guidelines/README.md` updated with new location
-  - `Scavenger/frontend/README.md` now contains deprecation notice and migration guide
+  - `GreenTrace/frontend/README.md` now contains deprecation notice and migration guide
 
 **Migration Impact:**
 
-- Old test command: `cd Scavenger/frontend && npm test`
+- Old test command: `cd GreenTrace/frontend && npm test`
 - New test command: `cd tests/contributing-guidelines && npm test`
 - Both locations point to the same test suite via documentation
 
@@ -205,7 +205,7 @@ For each dead code removal:
 **Verified Changes (via filesystem inspection):**
 
 - ✅ `src/utils/errors.ts` contains `@deprecated` re-export shim → `/packages/shared/src/errors.ts`
-- ✅ `Scavenger/frontend/README.md` contains deprecation notice with migration guide
+- ✅ `GreenTrace/frontend/README.md` contains deprecation notice with migration guide
 - ✅ `tests/contributing-guidelines/` directory relocated with package.json, README, and source files
 - ✅ Canonical `packages/shared/src/errors.ts` exists and is in use
 - ✅ All referenced documentation files exist and contain expected content

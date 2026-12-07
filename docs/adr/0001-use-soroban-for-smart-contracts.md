@@ -10,7 +10,7 @@
 
 ## Context
 
-Scavngr tracks recyclable material through a supply chain and pays rewards for
+GreenTrace tracks recyclable material through a supply chain and pays rewards for
 verified handoffs. The chain of custody and the reward arithmetic have to be
 tamper-evident, which puts them on-chain.
 

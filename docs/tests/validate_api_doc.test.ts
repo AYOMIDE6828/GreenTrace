@@ -39,7 +39,7 @@ function readContractSource(): string {
 }
 
 /**
- * Extract all public function names from inside `#[contractimpl] impl ScavengerContract`.
+ * Extract all public function names from inside `#[contractimpl] impl GreenTraceContract`.
  * Returns an array of function name strings.
  */
 function extractPublicFunctions(source: string): string[] {
@@ -142,7 +142,7 @@ beforeAll(() => {
 
 describe('Unit tests — document structure', () => {
   it('document starts with the correct top-level heading', () => {
-    expect(doc.startsWith('# Scavenger Contract API Reference')).toBe(true)
+    expect(doc.startsWith('# GreenTrace Contract API Reference')).toBe(true)
   })
 
   it('contains all 8 required function group sections', () => {

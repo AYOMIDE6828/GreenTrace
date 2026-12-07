@@ -22,6 +22,6 @@ autoscaling_target_cpu   = 70
 tags = {
   Environment = "prod"
   ManagedBy   = "Terraform"
-  Project     = "Scavenger"
+  Project     = "GreenTrace"
   CostCenter  = "Platform"
 }

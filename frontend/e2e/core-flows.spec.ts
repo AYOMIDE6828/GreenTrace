@@ -38,7 +38,7 @@ test.describe('Flow 1 — Wallet Connection', () => {
     await page.goto(BASE_URL)
     await waitForAppReady(page)
 
-    await expect(page).toHaveTitle(/Scavngr/i)
+    await expect(page).toHaveTitle(/GreenTrace/i)
   })
 
   test('landing page renders the main navigation or hero content', async ({ page }) => {

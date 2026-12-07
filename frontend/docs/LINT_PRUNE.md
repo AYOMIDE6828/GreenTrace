@@ -1,6 +1,6 @@
 # Unused export check (`lint:prune`)
 
-`pnpm --filter scavngr-frontend lint:prune` runs `ts-prune` (pinned to `0.10.3` in `devDependencies`).
+`pnpm --filter greentrace-frontend lint:prune` runs `ts-prune` (pinned to `0.10.3` in `devDependencies`).
 
 ## Known false positives (ignored by the script)
 

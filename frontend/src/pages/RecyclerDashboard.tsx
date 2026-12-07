@@ -10,12 +10,12 @@ import { TransferWasteModal } from '@/components/modals/TransferWasteModal'
 import { useAuth } from '@/context/AuthContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useResource } from '@/hooks/useResource'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { Material, Incentive, ParticipantStats, WasteType } from '@/api/types'
 import { config } from '@/config'
 import { networkConfig } from '@/lib/stellar'
 
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: networkConfig.rpcUrl,
   networkPassphrase: networkConfig.networkPassphrase,
   contractId: config.contractId

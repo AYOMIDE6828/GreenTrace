@@ -23,24 +23,24 @@ vi.mock('@/lib/stellar', () => ({
   networkConfig: { networkPassphrase: 'Test SDF Network ; September 2015' }
 }))
 
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-// ScavengerClient speaks Soroban RPC (not REST) so MSW cannot intercept its
+// ── Centralised GreenTraceClient mock (#1546) ──────────────────────────────────
+// GreenTraceClient speaks Soroban RPC (not REST) so MSW cannot intercept its
 // requests.  Instead we use a shared mock factory defined in test-utils so
-// every test file that needs a ScavengerClient mock gets the same shape.
-import { createMockClient } from '@/test-utils/mockScavengerClient'
+// every test file that needs a GreenTraceClient mock gets the same shape.
+import { createMockClient } from '@/test-utils/mockGreenTraceClient'
 
 const mockGetParticipant = vi.fn()
 const mockSubmitMaterial = vi.fn()
 
 vi.mock('@/api/client', () => ({
-  ScavengerClient: vi
+  GreenTraceClient: vi
     .fn()
     .mockImplementation(() =>
       createMockClient({ getParticipant: mockGetParticipant, submitMaterial: mockSubmitMaterial })
     )
 }))
 
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useApi } from './useApi'
 import { useContractQuery, useContractMutation } from './useContractQuery'
 
@@ -57,9 +57,9 @@ function makeWrapper() {
 describe('useApi', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('constructs a ScavengerClient with config values', () => {
+  it('constructs a GreenTraceClient with config values', () => {
     const { result } = renderHook(() => useApi(), { wrapper: makeWrapper() })
-    expect(ScavengerClient).toHaveBeenCalledWith({
+    expect(GreenTraceClient).toHaveBeenCalledWith({
       contractId: 'CTEST123',
       rpcUrl: 'https://soroban-testnet.stellar.org',
       networkPassphrase: 'Test SDF Network ; September 2015'

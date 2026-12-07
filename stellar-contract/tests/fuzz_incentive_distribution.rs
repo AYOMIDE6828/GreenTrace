@@ -24,19 +24,19 @@
 
 use proptest::prelude::*;
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── Test helpers ─────────────────────────────────────────────────────────────
 
-fn setup(env: &Env) -> ScavengerContractClient<'_> {
+fn setup(env: &Env) -> GreenTraceContractClient<'_> {
     env.mock_all_auths();
-    let client = ScavengerContractClient::new(env, &env.register_contract(None, ScavengerContract));
+    let client = GreenTraceContractClient::new(env, &env.register_contract(None, GreenTraceContract));
     let admin = Address::generate(env);
     client.initialize_admin(&admin);
     client
 }
 
-fn register(client: &ScavengerContractClient<'_>, env: &Env, role: ParticipantRole) -> Address {
+fn register(client: &GreenTraceContractClient<'_>, env: &Env, role: ParticipantRole) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &role, &symbol_short!("fuzz"), &0i128, &0i128);
     addr

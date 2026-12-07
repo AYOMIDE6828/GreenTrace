@@ -15,16 +15,16 @@ Since Soroban contracts target `no_std`/WASM, proptest generates randomized inpu
 
 ```bash
 # Run comprehensive fuzzing suite
-cargo test --package stellar-scavngr-contract --test fuzz_comprehensive -- --nocapture
+cargo test --package stellar-greentrace-contract --test fuzz_comprehensive -- --nocapture
 
 # Run with extended cases (default: 32-128 per test)
-PROPTEST_CASES=5000 cargo test --package stellar-scavngr-contract --test fuzz_comprehensive
+PROPTEST_CASES=5000 cargo test --package stellar-greentrace-contract --test fuzz_comprehensive
 
 # Run all fuzz tests (comprehensive + existing)
-cargo test --package stellar-scavngr-contract fuzz_ -- --nocapture
+cargo test --package stellar-greentrace-contract fuzz_ -- --nocapture
 
 # Run regression tests
-cargo test --package stellar-scavngr-contract --test fuzz_regression
+cargo test --package stellar-greentrace-contract --test fuzz_regression
 ```
 
 ### Cargo-Fuzz (Deserialization)

@@ -1,7 +1,7 @@
 //! Ownership: the cipher primitives and key handling for the backend. Services use these; a single
 //! ciphertext format header is a follow-up.
 
-//! Shared cryptographic primitives for the Scavenger backend
+//! Shared cryptographic primitives for the GreenTrace backend
 //! 
 //! This module consolidates all cryptographic operations into a single
 //! source of truth to prevent drift between encryption and verification logic.

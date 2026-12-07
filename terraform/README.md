@@ -8,7 +8,7 @@
 
 ## Overview
 
-This directory contains Terraform configurations for deploying the Scavenger platform on AWS.
+This directory contains Terraform configurations for deploying the GreenTrace platform on AWS.
 
 ## Structure
 

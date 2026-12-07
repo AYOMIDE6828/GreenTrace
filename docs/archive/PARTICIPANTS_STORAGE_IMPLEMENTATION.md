@@ -2,7 +2,7 @@
 
 ## Overview
 
-The participants storage system provides a robust map-based storage solution for managing participant records in the Scavngr smart contract. It ensures data integrity, prevents duplicate registrations, and provides efficient access to participant information.
+The participants storage system provides a robust map-based storage solution for managing participant records in the GreenTrace smart contract. It ensures data integrity, prevents duplicate registrations, and provides efficient access to participant information.
 
 ## Storage Architecture
 

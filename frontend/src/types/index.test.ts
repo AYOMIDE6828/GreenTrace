@@ -10,7 +10,7 @@ import {
 
 // ---------------------------------------------------------------------------
 // Issue #1309 — these tests validate the canonical type definitions from
-// @scavngr/types, re-exported through this module.
+// @greentrace/types, re-exported through this module.
 //
 // WasteType is a numeric enum (matching the Stellar contract's on-chain
 // representation):  Paper=0, PetPlastic=1, Plastic=2, Metal=3, Glass=4,
@@ -28,7 +28,7 @@ describe('Type Definitions', () => {
 
   it('should define WasteType enum correctly (numeric, mirrors on-chain contract)', () => {
     // Canonical numeric values — must match the Soroban contract's WasteType
-    // enum and @scavngr/types. Strings like 'plastic' are NOT valid values.
+    // enum and @greentrace/types. Strings like 'plastic' are NOT valid values.
     expect(WasteType.Paper).toBe(0)
     expect(WasteType.PetPlastic).toBe(1)
     expect(WasteType.Plastic).toBe(2)

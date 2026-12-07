@@ -6,7 +6,7 @@
 
 #### #1734 — Reach 90% coverage on contract modules
 
-- Linked `contracts/scavenger/src/test_reward_fuzz.rs` into
+- Linked `contracts/greentrace/src/test_reward_fuzz.rs` into
   `stellar-contract/src/lib.rs` as `mod test_reward_fuzz_coverage` via `#[path]`
   directive, making it the final missing test module. All seven coverage-targeted
   test files (`test_coverage`, `test_edge_cases`, `test_emergency_stop`,
@@ -23,11 +23,11 @@
   upgrade contracts.
 - `versioning` module promoted from `mod` to `pub mod`; re-exported
   `ApiVersion`, `VersionInfo`, and `check_version_transition` at the crate root.
-- Added public `get_contract_version() -> u32` accessor on `ScavengerContract`
+- Added public `get_contract_version() -> u32` accessor on `GreenTraceContract`
   that reads the `CONTRACT_VERSION` key (returns `0` for pre-upgrade contracts
   that never wrote the key, preserving backwards compatibility).
 - Updated `test_contract_version_stored_on_initialize` in
-  `contracts/scavenger/src/test_upgrade.rs` to assert `get_contract_version() == 2`
+  `contracts/greentrace/src/test_upgrade.rs` to assert `get_contract_version() == 2`
   instead of the former placeholder comment.
 - No breaking ABI changes. `get_contract_version` is a new read-only entrypoint;
   existing callers are unaffected.
@@ -77,7 +77,7 @@
 
 #### #1733 — Property-based tests for reward/payout math
 
-- Extended `contracts/scavenger/src/test_reward_fuzz.rs` with additional
+- Extended `contracts/greentrace/src/test_reward_fuzz.rs` with additional
   invariants: `total_distributed >= 0`, zero-weight sub-kilogram invariant,
   and a `fuzz_payout_monotone` test that verifies reward scales with weight.
 

@@ -2,18 +2,18 @@
 
 > Decision record: [ADR-0013](../docs/adr/0013-contract-module-layout.md).
 
-This document outlines the architectural design, module layout, dependencies, and responsibilities for the Scavenger smart contract located in `stellar-contract/src`.
+This document outlines the architectural design, module layout, dependencies, and responsibilities for the GreenTrace smart contract located in `stellar-contract/src`.
 
 ---
 
 ## 1. High-Level Architecture Overview
 
-The Scavenger smart contract on Stellar Soroban implements a decentralized circular-economy waste management, tracking, verification, and incentive platform. The codebase is organized into layered modules separating core types, validation logic, storage optimizations, event emission, domain workflows, and dispatch logic.
+The GreenTrace smart contract on Stellar Soroban implements a decentralized circular-economy waste management, tracking, verification, and incentive platform. The codebase is organized into layered modules separating core types, validation logic, storage optimizations, event emission, domain workflows, and dispatch logic.
 
 ```mermaid
 graph TD
     subgraph Dispatch_and_Entry ["Contract Entry Point"]
-        LIB["lib.rs<br/>(ScavengerContract Dispatcher)"]
+        LIB["lib.rs<br/>(GreenTraceContract Dispatcher)"]
     end
 
     subgraph Domain_Management_Facades ["Domain Management Facades (Issue #925)"]
@@ -96,23 +96,23 @@ Every source file in `stellar-contract/src/` is categorized below with its one-p
 
 ### 2.1 Core Entry & Dispatch
 
-#### [`lib.rs`](file:///workspaces/Scavenger/stellar-contract/src/lib.rs)
+#### [`lib.rs`](file:///workspaces/GreenTrace/stellar-contract/src/lib.rs)
 
-Acts as the central entry point and public interface for the `ScavengerContract`. It defines the contract implementation using Soroban SDK macros (`#[contract]`, `#[contractimpl]`), configures instance and persistent storage key prefixes, implements all externally-callable contract methods, enforces authorization checks, and orchestrates calls across domain helpers, validation logic, storage layers, and event emitters.
+Acts as the central entry point and public interface for the `GreenTraceContract`. It defines the contract implementation using Soroban SDK macros (`#[contract]`, `#[contractimpl]`), configures instance and persistent storage key prefixes, implements all externally-callable contract methods, enforces authorization checks, and orchestrates calls across domain helpers, validation logic, storage layers, and event emitters.
 
 ---
 
 ### 2.2 Core Data Types & Error Definitions
 
-#### [`errors.rs`](file:///workspaces/Scavenger/stellar-contract/src/errors.rs)
+#### [`errors.rs`](file:///workspaces/GreenTrace/stellar-contract/src/errors.rs)
 
 Serves as the single source of truth for all typed contract error codes (`#[contracterror] pub enum Error`). It maps numeric `u32` error codes to distinct variants (such as `Unauthorized`, `WasteNotFound`, `InvalidWeight`, and `InsufficientBudget`) used uniformly by all sub-modules, dispatch handlers, and client integration harnesses.
 
-#### [`types.rs`](file:///workspaces/Scavenger/stellar-contract/src/types.rs)
+#### [`types.rs`](file:///workspaces/GreenTrace/stellar-contract/src/types.rs)
 
-Defines the core data structures, records, and enum representations for the Scavenger ecosystem, including `Waste`, `Participant`, `ParticipantRole`, `Incentive`, `WasteGrade`, `MaterialComposition`, `CarbonListing`, and `Auction`. It also contains mathematical utility functions such as `calculate_impact_score` and `calculate_carbon_credits`.
+Defines the core data structures, records, and enum representations for the GreenTrace ecosystem, including `Waste`, `Participant`, `ParticipantRole`, `Incentive`, `WasteGrade`, `MaterialComposition`, `CarbonListing`, and `Auction`. It also contains mathematical utility functions such as `calculate_impact_score` and `calculate_carbon_credits`.
 
-#### [`type_utils.rs`](file:///workspaces/Scavenger/stellar-contract/src/type_utils.rs)
+#### [`type_utils.rs`](file:///workspaces/GreenTrace/stellar-contract/src/type_utils.rs)
 
 Provides low-level type optimization utilities and memory footprint estimators for Soroban WASM. It implements `TypeSizes` for XDR serialized size calculations, `PackedFlags` for bit-packing multiple boolean properties into a single `u32`, and `CompressedCoords` for compacting GPS coordinates into a `u64` to minimize on-chain storage costs.
 
@@ -120,23 +120,23 @@ Provides low-level type optimization utilities and memory footprint estimators f
 
 ### 2.3 Domain Helpers & Validation
 
-#### [`validation.rs`](file:///workspaces/Scavenger/stellar-contract/src/validation.rs)
+#### [`validation.rs`](file:///workspaces/GreenTrace/stellar-contract/src/validation.rs)
 
 Consolidates reusable input validation rules and parameter constraints across contract endpoints. It provides boundary guards for GPS coordinates (`validate_coordinates`), waste weights (`validate_weight`), revenue/incentive share percentages (`validate_percentage`), string memo lengths, and distinct address checks.
 
-#### [`participant.rs`](file:///workspaces/Scavenger/stellar-contract/src/participant.rs)
+#### [`participant.rs`](file:///workspaces/GreenTrace/stellar-contract/src/participant.rs)
 
 Encapsulates domain logic and business rules for participant records. It provides helper functions for role checks (`can_submit_waste`), GPS coordinate validation, and mathematical derivations of participant reputation tiers (`tier_from_tokens`) and certification levels (`certification_from_weight`) based on lifetime waste processing volumes.
 
-#### [`waste.rs`](file:///workspaces/Scavenger/stellar-contract/src/waste.rs)
+#### [`waste.rs`](file:///workspaces/GreenTrace/stellar-contract/src/waste.rs)
 
 Implements business rules and state transition guards for waste batches. It enforces status requirements (`require_active`, `require_not_frozen`, `require_not_expired`, `require_confirmed`), checks allowable transfer routes between roles (Recycler → Collector → Manufacturer), and validates individual item submission weights.
 
-#### [`incentive.rs`](file:///workspaces/Scavenger/stellar-contract/src/incentive.rs)
+#### [`incentive.rs`](file:///workspaces/GreenTrace/stellar-contract/src/incentive.rs)
 
 Manages the domain calculations and constraints for manufacturer incentive programs. It handles creation parameter validation (budget and reward rates), schedule validity checks (`starts_at` and `ends_at` time window enforcement), tiered/flat reward calculations, and in-place budget exhaustion handling during reward claims.
 
-#### [`verification.rs`](file:///workspaces/Scavenger/stellar-contract/src/verification.rs)
+#### [`verification.rs`](file:///workspaces/GreenTrace/stellar-contract/src/verification.rs)
 
 Defines data structures and lifecycle state machines for waste verification. It models `VerificationState` (Pending, InProgress, Verified, Failed, Expired), records verifier identities, physical inspection timestamps, test results, and structured workflows for third-party auditing of waste submissions.
 
@@ -144,11 +144,11 @@ Defines data structures and lifecycle state machines for waste verification. It 
 
 ### 2.4 Domain Management Facades (Issue #925)
 
-#### [`admin.rs`](file:///workspaces/Scavenger/stellar-contract/src/admin.rs)
+#### [`admin.rs`](file:///workspaces/GreenTrace/stellar-contract/src/admin.rs)
 
 Provides a domain-scoped facade and type re-exports for administrative capabilities. It documents and groups contract operations related to contract initialization, multi-admin management, pause/unpause safety switches, multisig proposal execution, and global configuration parameter adjustments.
 
-#### [`participant_mgmt.rs`](file:///workspaces/Scavenger/stellar-contract/src/participant_mgmt.rs)
+#### [`participant_mgmt.rs`](file:///workspaces/GreenTrace/stellar-contract/src/participant_mgmt.rs)
 
 Exposes domain-scoped re-exports for participant types and documents client-facing endpoints for participant registration, profile and location updates, role management, certification tracking, recycling challenges, milestones, and leaderboard ranking queries.
 
@@ -156,11 +156,11 @@ Exposes domain-scoped re-exports for participant types and documents client-faci
 
 `waste.rs` owns the waste business rules and also re-exports waste data models for domain-scoped imports. `waste_mgmt.rs` was removed in issue #1509; persistence lives exclusively in `waste_storage.rs`.
 
-#### [`incentive_mgmt.rs`](file:///workspaces/Scavenger/stellar-contract/src/incentive_mgmt.rs)
+#### [`incentive_mgmt.rs`](file:///workspaces/GreenTrace/stellar-contract/src/incentive_mgmt.rs)
 
 Exposes domain-scoped re-exports for incentive structures and outlines contract methods for creating, updating, scheduling, querying, and distributing manufacturer incentive reward programs.
 
-#### [`transfer_mgmt.rs`](file:///workspaces/Scavenger/stellar-contract/src/transfer_mgmt.rs)
+#### [`transfer_mgmt.rs`](file:///workspaces/GreenTrace/stellar-contract/src/transfer_mgmt.rs)
 
 Exposes domain-scoped re-exports and documents the multi-signature approval and lifecycle workflows for waste transfers, including transfer initiation, recipient acceptance/rejection, high-value transfer thresholds, and expiration deadline sweeps.
 
@@ -168,27 +168,27 @@ Exposes domain-scoped re-exports and documents the multi-signature approval and 
 
 ### 2.5 Storage, Caching & Performance Optimization
 
-#### [`storage_utils.rs`](file:///workspaces/Scavenger/stellar-contract/src/storage_utils.rs)
+#### [`storage_utils.rs`](file:///workspaces/GreenTrace/stellar-contract/src/storage_utils.rs)
 
 Implements Soroban Time-To-Live (TTL) state extension helpers to safeguard against ledger archival. It provides `bump_instance` to extend instance storage for 30 days (~518,400 ledgers) on every invocation and `bump_persistent` to extend individual persistent entities for 90 days (~1,555,200 ledgers).
 
-#### [`participant_storage.rs`](file:///workspaces/Scavenger/stellar-contract/src/participant_storage.rs)
+#### [`participant_storage.rs`](file:///workspaces/GreenTrace/stellar-contract/src/participant_storage.rs)
 
 Consolidates all low-level participant persistent storage read, write, and index operations into a single module. It maintains the participant index (`PART_IDX`), manages pagination and lookup caching, and enforces consistent key layout patterns across the codebase.
 
-#### [`storage_optimizer.rs`](file:///workspaces/Scavenger/stellar-contract/src/storage_optimizer.rs)
+#### [`storage_optimizer.rs`](file:///workspaces/GreenTrace/stellar-contract/src/storage_optimizer.rs)
 
 Implements optimization patterns for temporary and persistent storage access. It provides an in-memory/temporary storage cache (`StorageCache`) with custom TTLs to prevent redundant reads during complex transactions, and secondary lookup indexes (`StorageIndex`) for efficient key mappings.
 
-#### [`batch_optimizer.rs`](file:///workspaces/Scavenger/stellar-contract/src/batch_optimizer.rs)
+#### [`batch_optimizer.rs`](file:///workspaces/GreenTrace/stellar-contract/src/batch_optimizer.rs)
 
 Provides gas-optimized batch execution utilities (`BatchConfig`, `BatchResult`, `BatchParticipantUpdate`, `BatchWasteTransfer`) that group multiple participant balance updates and waste transfers into consolidated read-modify-write cycles to minimize storage operations and transaction fees.
 
-#### [`query_optimizer.rs`](file:///workspaces/Scavenger/stellar-contract/src/query_optimizer.rs)
+#### [`query_optimizer.rs`](file:///workspaces/GreenTrace/stellar-contract/src/query_optimizer.rs)
 
 Implements a rule-based query optimization engine and cost estimator (`QueryPlan`, `QueryOptimizer`). It analyzes query types (such as leaderboard, transfer history, and filtered waste lookups) and generates optimized execution strategies using caching and secondary index hints.
 
-#### [`benchmark_regression.rs`](file:///workspaces/Scavenger/stellar-contract/src/benchmark_regression.rs)
+#### [`benchmark_regression.rs`](file:///workspaces/GreenTrace/stellar-contract/src/benchmark_regression.rs)
 
 Establishes an on-chain performance baseline tracking and regression detection framework (`MetricType`, `BenchmarkResult`, `BaselineMetrics`). It monitors gas consumption, storage read/write counts, and execution latencies to flag performance regressions when contract functions exceed established baseline thresholds.
 
@@ -196,19 +196,19 @@ Establishes an on-chain performance baseline tracking and regression detection f
 
 ### 2.6 Events, Audit & Search Services
 
-#### [`events.rs`](file:///workspaces/Scavenger/stellar-contract/src/events.rs)
+#### [`events.rs`](file:///workspaces/GreenTrace/stellar-contract/src/events.rs)
 
 Defines topic symbols and standardized helper functions for publishing contract events (e.g., `emit_waste_registered`, `emit_waste_transferred`, `emit_participant_registered`, `emit_tokens_rewarded`). It formats payloads into tuples conforming to Soroban's event size and symbol limits.
 
-#### [`event_builder.rs`](file:///workspaces/Scavenger/stellar-contract/src/event_builder.rs)
+#### [`event_builder.rs`](file:///workspaces/GreenTrace/stellar-contract/src/event_builder.rs)
 
 Implements a fluent builder pattern (`EventBuilder`) for composing and publishing structured Soroban contract events. It defines logical event categories (`EventCategory`), formatters, and filtering utilities to facilitate consumption by off-chain indexers and telemetry pipelines.
 
-#### [`audit_log.rs`](file:///workspaces/Scavenger/stellar-contract/src/audit_log.rs)
+#### [`audit_log.rs`](file:///workspaces/GreenTrace/stellar-contract/src/audit_log.rs)
 
 Provides an event-driven audit logging service (`AuditLogService`, `AuditLog`, `AuditLogFilter`) for sensitive administrative and state operations. By emitting audit entries as contract events instead of storing expanding vectors in persistent storage, it eliminates persistent storage rent and gas costs while keeping actions indexable off-chain.
 
-#### [`search.rs`](file:///workspaces/Scavenger/stellar-contract/src/search.rs)
+#### [`search.rs`](file:///workspaces/GreenTrace/stellar-contract/src/search.rs)
 
 Implements an on-chain keyword indexing and relevance search engine (`SearchService`, `SearchResult`, `SearchQuery`). It enables entity indexing and substring relevance matching directly on-chain for lightweight entity discovery.
 
@@ -216,19 +216,19 @@ Implements an on-chain keyword indexing and relevance search engine (`SearchServ
 
 ### 2.7 Security, Cryptography & Upgrades
 
-#### [`key_rotation.rs`](file:///workspaces/Scavenger/stellar-contract/src/key_rotation.rs)
+#### [`key_rotation.rs`](file:///workspaces/GreenTrace/stellar-contract/src/key_rotation.rs)
 
 Provides versioned cryptographic key storage and rotation for arbitrary 32-byte opaque secrets (e.g., webhook signing keys, API key hashes, ZKP public keys). It supports admin-controlled rotation, versioned queries, and archival lifecycles (`KeyPurpose`, `KeyRecord`, `KeyStatus`).
 
-#### [`zkp.rs`](file:///workspaces/Scavenger/stellar-contract/src/zkp.rs)
+#### [`zkp.rs`](file:///workspaces/GreenTrace/stellar-contract/src/zkp.rs)
 
 Implements a hash-based commitment and reveal scheme (`compute_commitment`, `store_commitment`, `verify_commitment`) using Soroban's native `env.crypto().sha256()` host function. This provides privacy-preserving proof-of-knowledge primitives for off-chain claims without requiring heavyweight zero-knowledge proving systems in WASM.
 
-#### [`upgrade.rs`](file:///workspaces/Scavenger/stellar-contract/src/upgrade.rs)
+#### [`upgrade.rs`](file:///workspaces/GreenTrace/stellar-contract/src/upgrade.rs)
 
 Defines data structures and state machines for smart contract code upgrades and migrations (`UpgradeProposal`, `UpgradeStatus`, `ProxyState`, `UpgradeHistory`), supporting admin-proposed WASM hash replacements and migration audit records.
 
-#### [`versioning.rs`](file:///workspaces/Scavenger/stellar-contract/src/versioning.rs)
+#### [`versioning.rs`](file:///workspaces/GreenTrace/stellar-contract/src/versioning.rs)
 
 Maintains contract API versioning metadata (`ApiVersion`, `VersionInfo`, `get_version_info`), tracking currently active and deprecated API versions (such as v1 vs v2) and emitting appropriate migration messages.
 
@@ -236,15 +236,15 @@ Maintains contract API versioning metadata (`ApiVersion`, `VersionInfo`, `get_ve
 
 ### 2.8 Analytics & Explorer Integration
 
-#### [`analytics.rs`](file:///workspaces/Scavenger/stellar-contract/src/analytics.rs)
+#### [`analytics.rs`](file:///workspaces/GreenTrace/stellar-contract/src/analytics.rs)
 
 Defines structured multi-dimensional analytics reports (`AnalyticsReport`, `AnalyticsEngine`, `AnalyticsDataPoint`, `ReportType`, `CustomQuery`, `AggregationType`) for tracking participant activity, waste processing throughput, incentive efficiency, supply chain bottlenecks, and environmental impact metrics.
 
-#### [`contract_analytics.rs`](file:///workspaces/Scavenger/stellar-contract/src/contract_analytics.rs)
+#### [`contract_analytics.rs`](file:///workspaces/GreenTrace/stellar-contract/src/contract_analytics.rs)
 
 Provides lightweight in-memory and state aggregation helper methods for mutating `GlobalMetrics` and `RecyclingStats` records (e.g., incrementing grade counters, recording waste activations/deactivations, and accumulating tokens and carbon credits).
 
-#### [`explorer.rs`](file:///workspaces/Scavenger/stellar-contract/src/explorer.rs)
+#### [`explorer.rs`](file:///workspaces/GreenTrace/stellar-contract/src/explorer.rs)
 
 Defines blockchain explorer integration models (`TransactionTracker`, `TransactionType`, `TransactionStatus`, `ExplorerConfig`) for recording transaction hashes, initiator addresses, statuses, and formatted Stellar Expert URLs.
 
@@ -252,15 +252,15 @@ Defines blockchain explorer integration models (`TransactionTracker`, `Transacti
 
 ### 2.9 Internal Test Modules
 
-#### [`test_expiration.rs`](file:///workspaces/Scavenger/stellar-contract/src/test_expiration.rs)
+#### [`test_expiration.rs`](file:///workspaces/GreenTrace/stellar-contract/src/test_expiration.rs)
 
 Internal test suite validating waste expiration timestamps, TTL boundaries, and automatic expiration deactivation logic.
 
-#### [`test_grading.rs`](file:///workspaces/Scavenger/stellar-contract/src/test_grading.rs)
+#### [`test_grading.rs`](file:///workspaces/GreenTrace/stellar-contract/src/test_grading.rs)
 
 Internal test suite validating waste quality grade assessments (Grades A, B, C, D), scoring matrices, and historical grade transitions.
 
-#### [`test_transfer_path_validation.rs`](file:///workspaces/Scavenger/stellar-contract/src/test_transfer_path_validation.rs)
+#### [`test_transfer_path_validation.rs`](file:///workspaces/GreenTrace/stellar-contract/src/test_transfer_path_validation.rs)
 
 Internal test suite verifying permitted and prohibited transfer paths across participant roles (Recycler, Collector, Manufacturer) and multi-step transfer routes.
 

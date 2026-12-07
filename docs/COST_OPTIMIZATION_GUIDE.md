@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides strategies and best practices for optimizing costs across the Scavenger platform infrastructure.
+This guide provides strategies and best practices for optimizing costs across the GreenTrace platform infrastructure.
 
 ## Cost Monitoring
 
@@ -77,7 +77,7 @@ Run `./scripts/cost.sh --help` for full usage details.
 
 Resources are tagged for cost allocation:
 
-- `Project=scavenger` - Identify project costs
+- `Project=greentrace` - Identify project costs
 - `Environment={dev,staging,prod}` - Track environment costs
 - `CostCenter={Platform,Engineering}` - Allocate to cost centers
 - `Team={backend,frontend,devops}` - Track team spending

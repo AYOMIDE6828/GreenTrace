@@ -1,6 +1,6 @@
 # Secret Management
 
-Scavenger uses HashiCorp Vault for secure secret management with automatic rotation and audit logging.
+GreenTrace uses HashiCorp Vault for secure secret management with automatic rotation and audit logging.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ Rotation intervals per secret type:
 Apply rotation policy:
 
 ```bash
-vault policy write scavenger-rotation config/vault-rotation-policy.hcl
+vault policy write greentrace-rotation config/vault-rotation-policy.hcl
 ```
 
 Check which secrets need rotation:
@@ -83,7 +83,7 @@ The agent config is in `config/vault-config.hcl`. Templates that render `.env`-s
 
 ## Access Control
 
-Secrets are accessed via Kubernetes service account authentication. The `scavenger` service account is bound to the `scavenger-app` Vault role, which grants read-only access to `secret/data/scavenger/*`.
+Secrets are accessed via Kubernetes service account authentication. The `greentrace` service account is bound to the `greentrace-app` Vault role, which grants read-only access to `secret/data/greentrace/*`.
 
 ## Audit Logging
 

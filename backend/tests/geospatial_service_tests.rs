@@ -1,4 +1,4 @@
-use scavenger_backend::services::geospatial::*;
+use greentrace_backend::services::geospatial::*;
 use std::collections::HashMap;
 
 #[test]

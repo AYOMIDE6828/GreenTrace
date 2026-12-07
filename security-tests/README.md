@@ -1,6 +1,6 @@
 # Security Testing Suite
 
-Comprehensive security testing suite for the Scavenger platform using OWASP ZAP and custom security tests.
+Comprehensive security testing suite for the GreenTrace platform using OWASP ZAP and custom security tests.
 
 ## Overview
 

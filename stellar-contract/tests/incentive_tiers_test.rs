@@ -1,18 +1,18 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env, Vec};
-use stellar_scavngr_contract::{IncentiveTier, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{IncentiveTier, GreenTraceContract, GreenTraceContractClient, WasteType};
 
-fn setup() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(&env, &contract_id);
 
     let manufacturer = Address::generate(&env);
     client.register_participant(
         &manufacturer,
-        &stellar_scavngr_contract::ParticipantRole::Manufacturer,
+        &stellar_greentrace_contract::ParticipantRole::Manufacturer,
         &soroban_sdk::symbol_short!("mfr"),
         &0,
         &0,
@@ -161,7 +161,7 @@ fn test_only_creator_can_set_tiers() {
     let other = Address::generate(&env);
     client.register_participant(
         &other,
-        &stellar_scavngr_contract::ParticipantRole::Manufacturer,
+        &stellar_greentrace_contract::ParticipantRole::Manufacturer,
         &soroban_sdk::symbol_short!("other"),
         &0,
         &0,

@@ -1,15 +1,15 @@
-# @scavngr/sdk
+# @greentrace/sdk
 
-Official TypeScript SDK for interacting with Scavngr Soroban smart contracts on the Stellar network.
+Official TypeScript SDK for interacting with GreenTrace Soroban smart contracts on the Stellar network.
 
 ## Installation
 
 ```bash
-npm install @scavngr/sdk @stellar/stellar-sdk
+npm install @greentrace/sdk @stellar/stellar-sdk
 # or
-yarn add @scavngr/sdk @stellar/stellar-sdk
+yarn add @greentrace/sdk @stellar/stellar-sdk
 # or
-pnpm add @scavngr/sdk @stellar/stellar-sdk
+pnpm add @greentrace/sdk @stellar/stellar-sdk
 ```
 
 Optional peer dependency for browser wallet support:
@@ -24,19 +24,19 @@ npm install @stellar/freighter-api
 
 ```ts
 import {
-  ScavengerClient,
+  GreenTraceClient,
   Network,
   resolveNetwork,
   Role,
   WasteType,
   FreighterSigningStrategy
-} from '@scavngr/sdk'
+} from '@greentrace/sdk'
 
 // 1. Initialize network configuration
 const network = resolveNetwork(Network.Testnet)
 
 // 2. Instantiate the client
-const client = new ScavengerClient({
+const client = new GreenTraceClient({
   rpcUrl: network.rpcUrl,
   networkPassphrase: network.networkPassphrase,
   contractId: 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZLKE...'
@@ -77,12 +77,12 @@ main().catch(console.error)
 
 ## Client Setup & Configuration
 
-### `ScavengerClient`
+### `GreenTraceClient`
 
 The primary class for contract interaction.
 
 ```ts
-import { ScavengerClient, type ClientOptions } from '@scavngr/sdk'
+import { GreenTraceClient, type ClientOptions } from '@greentrace/sdk'
 
 const options: ClientOptions = {
   rpcUrl: 'https://soroban-testnet.stellar.org',
@@ -92,7 +92,7 @@ const options: ClientOptions = {
   pollIntervalMs: 1500 // Optional: polling interval in ms (default: 1500)
 }
 
-const client = new ScavengerClient(options)
+const client = new GreenTraceClient(options)
 ```
 
 ---
@@ -104,18 +104,18 @@ Mutating transactions (state-changing methods) require a signing strategy or pri
 ### Browser (Freighter)
 
 ```ts
-import { ScavengerClient, FreighterSigningStrategy } from '@scavngr/sdk'
+import { GreenTraceClient, FreighterSigningStrategy } from '@greentrace/sdk'
 
-const client = new ScavengerClient({ ... })
+const client = new GreenTraceClient({ ... })
 client.setSigningStrategy(new FreighterSigningStrategy())
 ```
 
 ### Server / Node.js (Secret Key)
 
 ```ts
-import { ScavengerClient, SecretKeySigningStrategy } from '@scavngr/sdk'
+import { GreenTraceClient, SecretKeySigningStrategy } from '@greentrace/sdk'
 
-const client = new ScavengerClient({ ... })
+const client = new GreenTraceClient({ ... })
 client.setSigningStrategy(new SecretKeySigningStrategy('SDEMO...SECRETKEY'))
 ```
 
@@ -124,7 +124,7 @@ client.setSigningStrategy(new SecretKeySigningStrategy('SDEMO...SECRETKEY'))
 Implement the `SigningStrategy` interface for custom hardware or MPC wallets:
 
 ```ts
-import type { SigningStrategy } from '@scavngr/sdk'
+import type { SigningStrategy } from '@greentrace/sdk'
 
 class MyCustomSigner implements SigningStrategy {
   name = 'CustomSigner'
@@ -148,7 +148,7 @@ client.setSigningStrategy(new MyCustomSigner())
 Registers a participant in the recycling ecosystem.
 
 ```ts
-import { Role } from '@scavngr/sdk'
+import { Role } from '@greentrace/sdk'
 
 const participant = await client.registerParticipant(
   'GABC...1234',
@@ -208,7 +208,7 @@ const isRegistered = await client.isParticipantRegistered('GABC...1234')
 Submits a single waste material record.
 
 ```ts
-import { WasteType } from '@scavngr/sdk'
+import { WasteType } from '@greentrace/sdk'
 
 const material = await client.submitMaterial(
   'GABC...1234',
@@ -360,7 +360,7 @@ import {
   getAvailableNetworks,
   getNetworkLabel,
   Network
-} from '@scavngr/sdk'
+} from '@greentrace/sdk'
 
 // 1. Resolve network presets
 const testnetConfig = resolveNetwork(Network.Testnet)
@@ -394,14 +394,14 @@ The SDK provides specific typed error classes derived from `Error`:
 
 ```ts
 import {
-  ScavengerClient,
+  GreenTraceClient,
   ContractError,
   TransactionError,
   SigningError,
   NetworkError,
   TimeoutError,
   type SdkError
-} from '@scavngr/sdk'
+} from '@greentrace/sdk'
 
 try {
   await client.submitMaterial(submitter, WasteType.Plastic, 500n, 0n, 0n, submitter)

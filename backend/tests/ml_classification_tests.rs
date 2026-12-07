@@ -1,4 +1,4 @@
-use scavenger_backend::services::ml_classification::*;
+use greentrace_backend::services::ml_classification::*;
 use std::sync::Arc;
 
 #[tokio::test]

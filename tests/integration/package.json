@@ -1,7 +1,7 @@
 {
-    "name": "scavenger-integration-tests",
+    "name": "greentrace-integration-tests",
     "version": "1.0.0",
-    "description": "Integration tests for Scavenger platform",
+    "description": "Integration tests for GreenTrace platform",
     "private": true,
     "scripts": {
         "test": "vitest run",

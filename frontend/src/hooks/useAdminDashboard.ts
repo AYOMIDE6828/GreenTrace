@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
+import { GreenTraceClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'
 import type { GlobalMetrics, Incentive } from '@/api/types'
@@ -9,7 +9,7 @@ import { cacheKeys } from '@/lib/cacheKeys'
 function useAdminClient() {
   const { config } = useContract()
   return () =>
-    new ScavengerClient({
+    new GreenTraceClient({
       rpcUrl: config.rpcUrl,
       networkPassphrase: networkConfig.networkPassphrase,
       contractId: config.contractId

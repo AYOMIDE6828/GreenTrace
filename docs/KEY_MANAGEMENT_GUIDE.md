@@ -1,6 +1,6 @@
 # Key Management Guide
 
-_Issue #817 — Scavngr Soroban Contract_
+_Issue #817 — GreenTrace Soroban Contract_
 
 ## Overview
 

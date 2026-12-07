@@ -111,7 +111,7 @@ function _useAllMaterials() {
     queryKey: cacheKeys.dashboardMaterials(address),
     queryFn: async () => {
       if (!address) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -135,7 +135,7 @@ function _useVerifyMaterial() {
   return useMutation({
     mutationFn: async ({ materialId }: { materialId: bigint }) => {
       if (!address) throw new Error('No wallet connected.')
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId
@@ -155,7 +155,7 @@ function useMaterialTransfers(materialId: number | null) {
     queryKey: cacheKeys.materialTransfers(materialId),
     queryFn: async () => {
       if (materialId === null) return []
-      const client = new ScavengerClient({
+      const client = new GreenTraceClient({
         rpcUrl: config.rpcUrl,
         networkPassphrase: networkConfig.networkPassphrase,
         contractId: config.contractId

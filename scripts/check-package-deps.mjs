@@ -6,8 +6,9 @@
  *
  * Rules:
  *   types          -> (nothing)
+ *   test-mocks     -> (nothing)
  *   shared         -> types
- *   scavenger-sdk  -> types, shared
+ *   greentrace-sdk  -> types, shared
  *
  * Any cycle is a violation.
  */
@@ -18,9 +19,10 @@ import { join, resolve } from 'node:path'
 const ROOT = resolve(process.cwd(), 'packages')
 
 const ALLOWED_DEPS = {
-  '@scavenger/types': [],
-  '@scavenger/shared': ['@scavenger/types'],
-  '@scavenger/sdk': ['@scavenger/types', '@scavenger/shared']
+  '@greentrace/types': [],
+  '@greentrace/test-mocks': [],
+  '@greentrace/shared': ['@greentrace/types'],
+  '@greentrace/sdk': ['@greentrace/types', '@greentrace/shared']
 }
 
 if (!existsSync(ROOT)) {
@@ -39,7 +41,7 @@ function loadPackages() {
       ...(pkg.dependencies || {}),
       ...(pkg.devDependencies || {})
     }
-    const internal = Object.keys(deps).filter((name) => name.startsWith('@scavenger/'))
+    const internal = Object.keys(deps).filter((name) => name.startsWith('@greentrace/'))
     result.set(pkg.name, { dir: entry.name, internal })
   }
   return result

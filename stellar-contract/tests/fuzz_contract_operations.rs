@@ -1,6 +1,6 @@
 use proptest::prelude::*;
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::ScavngrContract;
+use stellar_greentrace_contract::GreenTraceContract;
 
 proptest! {
     #[test]
@@ -10,8 +10,8 @@ proptest! {
         lon in -180i32..180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, ScavngrContract);
-        let client = ScavngrContract::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContract::new(&env, &contract_id);
 
         let admin = Address::random(&env);
         let participant = Address::random(&env);
@@ -33,8 +33,8 @@ proptest! {
         lon in -180i32..180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, ScavngrContract);
-        let client = ScavngrContract::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContract::new(&env, &contract_id);
 
         let admin = Address::random(&env);
         let participant = Address::random(&env);
@@ -57,8 +57,8 @@ proptest! {
         lon in -180i32..180i32,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, ScavngrContract);
-        let client = ScavngrContract::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContract::new(&env, &contract_id);
 
         let admin = Address::random(&env);
         let from = Address::random(&env);
@@ -82,8 +82,8 @@ proptest! {
         budget in 1u128..u128::MAX,
     ) {
         let env = Env::default();
-        let contract_id = env.register_contract(None, ScavngrContract);
-        let client = ScavngrContract::new(&env, &contract_id);
+        let contract_id = env.register_contract(None, GreenTraceContract);
+        let client = GreenTraceContract::new(&env, &contract_id);
 
         let admin = Address::random(&env);
         let manufacturer = Address::random(&env);

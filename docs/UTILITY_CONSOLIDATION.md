@@ -27,7 +27,7 @@ This directory can be deleted entirely once no files import from it.
 | `validation.ts`       | `isValidEthereumAddress`, `isValidStellarAddress`, `isValidWasteType`, `clampNumber`, `parsePositiveInt` | Available for all TS workspaces              |
 | `config.ts`           | `AppConfig`, `loadConfig`, `validateContractConfig`                                                      | Frontend-oriented (uses `import.meta.env`)   |
 | `errors.ts` (**new**) | All error utilities from old `src/utils/errors.ts`                                                       | `__tests__/utils/errors.test.ts`             |
-| `index.ts`            | Re-exports all of the above                                                                              | Single entrypoint for `@scavngr/shared`      |
+| `index.ts`            | Re-exports all of the above                                                                              | Single entrypoint for `@greentrace/shared`      |
 
 ---
 
@@ -44,7 +44,7 @@ This directory can be deleted entirely once no files import from it.
 
 | Location               | Purpose                                                                                                                                                    |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/shared/src/` | **Canonical shared utilities** for any JS/TS workspace (frontend, indexer, mobile, tests). Import via `@scavngr/shared` or direct path during development. |
+| `packages/shared/src/` | **Canonical shared utilities** for any JS/TS workspace (frontend, indexer, mobile, tests). Import via `@greentrace/shared` or direct path during development. |
 | `src/utils/`           | **Deprecated / to be deleted.** Contains only the re-export shim for `errors.ts`. Should be removed in the next cleanup PR once zero files import from it. |
 
 No utility logic should ever be added to `src/utils/` going forward — place it in `packages/shared/src/` instead.

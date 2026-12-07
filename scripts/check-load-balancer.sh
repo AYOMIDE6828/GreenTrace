@@ -12,7 +12,7 @@ Usage: $(basename "$0") [--help]
 Check the health of the ALB and its target groups, then report CloudWatch metrics.
 
 Environment:
-  ALB_NAME     Name of the Application Load Balancer (default: scavenger-alb)
+  ALB_NAME     Name of the Application Load Balancer (default: greentrace-alb)
   AWS_REGION   AWS region                             (default: us-east-1)
 EOF
   exit 0
@@ -22,7 +22,7 @@ if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   usage
 fi
 
-ALB_NAME="${ALB_NAME:-scavenger-alb}"
+ALB_NAME="${ALB_NAME:-greentrace-alb}"
 REGION="${AWS_REGION:-us-east-1}"
 
 echo "=== Load Balancer Health Check ==="

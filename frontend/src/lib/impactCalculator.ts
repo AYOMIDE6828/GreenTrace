@@ -112,6 +112,6 @@ export function buildShareText(impact: ImpactResult, equivalents: Equivalents): 
     `equivalent to ${equivalents.carKm} km not driven, ` +
     `${impact.treesEquivalent} trees worth of absorption, ` +
     `and ${impact.waterLitres} litres of water! ` +
-    `#Scavngr #Recycling #GreenImpact`
+    `#GreenTrace #Recycling #GreenImpact`
   )
 }

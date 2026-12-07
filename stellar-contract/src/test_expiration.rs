@@ -14,29 +14,29 @@
 //! - Zero TTL means no expiry
 
 use crate::types::{ParticipantRole, WasteType};
-use crate::{ScavengerContract, ScavengerContractClient};
+use crate::{GreenTraceContract, GreenTraceContractClient};
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env};
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 /// Creates a fresh environment, registers the contract, and initialises an admin.
-fn setup_with_admin() -> (Env, ScavengerContractClient<'static>, Address) {
+fn setup_with_admin() -> (Env, GreenTraceContractClient<'static>, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, ScavengerContract {});
-    let client = ScavengerContractClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract {});
+    let client = GreenTraceContractClient::new(&env, &contract_id);
     let admin = Address::generate(&env);
     client.initialize_admin(&admin);
     (env, client, admin)
 }
 
-fn register_recycler(client: &ScavengerContractClient, env: &Env) -> Address {
+fn register_recycler(client: &GreenTraceContractClient, env: &Env) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &ParticipantRole::Recycler, &symbol_short!("recycler"), &0, &0);
     addr
 }
 
-fn register_collector(client: &ScavengerContractClient, env: &Env) -> Address {
+fn register_collector(client: &GreenTraceContractClient, env: &Env) -> Address {
     let addr = Address::generate(env);
     client.register_participant(&addr, &ParticipantRole::Collector, &symbol_short!("collector"), &0, &0);
     addr

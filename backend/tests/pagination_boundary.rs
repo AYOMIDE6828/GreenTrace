@@ -23,7 +23,7 @@
 //! - `IMPLEMENTATION_SUMMARY_RATE_LIMIT.md` (burst window) lacks a deterministic test
 
 mod tests {
-    use scavenger_backend::{
+    use greentrace_backend::{
         api::pagination::{paginate, paginate_from_cursor},
         services::api::ApiBuilder,
         validation::validate_pagination,

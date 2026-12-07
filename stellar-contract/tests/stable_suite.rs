@@ -10,7 +10,7 @@
 //!    flags) and failed otherwise.
 //!
 //! 2. **Shared global state** — Rust test runner executes tests in parallel by
-//!    default. Tests that reuse a single `Env` or `ScavengerContractClient`
+//!    default. Tests that reuse a single `Env` or `GreenTraceContractClient`
 //!    across threads race with each other. Fix: each test owns its own
 //!    `Env::default()`.
 //!
@@ -34,19 +34,19 @@
 #![cfg(test)]
 
 use soroban_sdk::{testutils::Address as _, Address, Env};
-use stellar_scavngr_contract::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
+use stellar_greentrace_contract::{ParticipantRole, GreenTraceContract, GreenTraceContractClient, WasteType};
 
 // ── Shared setup (pure fn — returns a fresh client, no shared state) ──────────
 
 /// Returns a fresh, fully-initialised client with one participant of each role.
 /// Each call produces completely independent state.
-fn setup(env: &Env) -> (ScavengerContractClient<'_>, Address, Address, Address, Address) {
+fn setup(env: &Env) -> (GreenTraceContractClient<'_>, Address, Address, Address, Address) {
     // mock_all_auths MUST come before any contract call that calls require_auth.
     // Forgetting this is the #1 source of intermittent failures.
     env.mock_all_auths();
 
-    let contract_id = env.register_contract(None, ScavengerContract);
-    let client = ScavengerContractClient::new(env, &contract_id);
+    let contract_id = env.register_contract(None, GreenTraceContract);
+    let client = GreenTraceContractClient::new(env, &contract_id);
 
     let admin = Address::generate(env);
     let recycler = Address::generate(env);

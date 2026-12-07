@@ -37,6 +37,8 @@ jobs:
         working-directory: website
 
       - name: Build documentation
+        env:
+          DOCS_DOMAIN: ${{ vars.DOCS_DOMAIN }}
         run: npm run build
         working-directory: website
 
@@ -66,6 +68,8 @@ jobs:
         working-directory: website
 
       - name: Build documentation
+        env:
+          DOCS_DOMAIN: ${{ vars.DOCS_DOMAIN }}
         run: npm run build
         working-directory: website
 
@@ -74,4 +78,4 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./website/build
-          cname: docs.scavngr.io
+          cname: ${{ vars.DOCS_DOMAIN }}

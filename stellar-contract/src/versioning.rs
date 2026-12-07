@@ -1,7 +1,7 @@
 //! # Versioning Module
 //!
 //! This module implements a project-specific integer-based versioning scheme for
-//! the Scavenger contract API. It is **not** SemVer — versions are monotonically
+//! the GreenTrace contract API. It is **not** SemVer — versions are monotonically
 //! increasing `u32` integers starting from 1.
 //!
 //! ## Versioning Scheme

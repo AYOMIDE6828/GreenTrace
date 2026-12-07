@@ -193,11 +193,11 @@ jobs:
       matrix:
         image:
           - context: frontend
-            tag: scavngr-frontend
+            tag: greentrace-frontend
           - context: backend
-            tag: scavngr-backend
+            tag: greentrace-backend
           - context: indexer
-            tag: scavngr-indexer
+            tag: greentrace-indexer
     steps:
       - uses: actions/checkout@v4
 

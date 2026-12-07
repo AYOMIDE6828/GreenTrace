@@ -5,7 +5,7 @@ locals {
 resource "aws_ecr_repository" "this" {
   for_each = toset(local.repos)
 
-  name                 = "scavenger/${each.key}"
+  name                 = "greentrace/${each.key}"
   image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {
@@ -18,7 +18,7 @@ resource "aws_ecr_repository" "this" {
   }
 
   tags = {
-    Name = "scavenger-${each.key}"
+    Name = "greentrace-${each.key}"
   }
 }
 
@@ -30,7 +30,7 @@ resource "aws_kms_key" "ecr" {
 }
 
 resource "aws_kms_alias" "ecr" {
-  name          = "alias/scavenger-ecr-${var.environment}"
+  name          = "alias/greentrace-ecr-${var.environment}"
   target_key_id = aws_kms_key.ecr.key_id
 }
 
@@ -107,7 +107,7 @@ resource "aws_ecr_repository_policy" "this" {
 
 # Enable ECR image scanning findings notifications via EventBridge
 resource "aws_cloudwatch_event_rule" "ecr_scan" {
-  name        = "scavenger-ecr-scan-findings-${var.environment}"
+  name        = "greentrace-ecr-scan-findings-${var.environment}"
   description = "Trigger on ECR image scan findings"
 
   event_pattern = jsonencode({

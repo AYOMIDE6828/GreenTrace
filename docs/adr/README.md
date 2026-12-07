@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This is Scavngr's decision log. It records the architectural choices the project has
+This is GreenTrace's decision log. It records the architectural choices the project has
 made, why they were made, and what they cost — so that a change which quietly
 contradicts one is visible as such in review.
 

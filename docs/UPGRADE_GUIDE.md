@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide documents the safe upgrade process for the Scavenger smart contract, including data migration, backward compatibility, and rollback procedures.
+This guide documents the safe upgrade process for the GreenTrace smart contract, including data migration, backward compatibility, and rollback procedures.
 
 ## Upgrade Process
 
@@ -23,11 +23,11 @@ cargo build --target wasm32-unknown-unknown --release
 
 # 2. Optimize WASM
 soroban contract optimize \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.wasm
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.wasm
 
 # 3. Deploy to testnet first
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source testnet-deployer \
   --network testnet
 
@@ -36,7 +36,7 @@ cargo test --test contract_upgrade_test
 
 # 5. Deploy to mainnet
 soroban contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/stellar_scavngr_contract.optimized.wasm \
+  --wasm target/wasm32-unknown-unknown/release/stellar_greentrace_contract.optimized.wasm \
   --source mainnet-deployer \
   --network mainnet
 ```

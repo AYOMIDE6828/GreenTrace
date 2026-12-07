@@ -1,8 +1,8 @@
 {
-    "title": "Scavenger Cost Monitoring",
+    "title": "GreenTrace Cost Monitoring",
     "version": 1,
-    "description": "Cost monitoring dashboard for Scavenger platform",
-    "tags": ["scavenger", "cost", "aws"],
+    "description": "Cost monitoring dashboard for GreenTrace platform",
+    "tags": ["greentrace", "cost", "aws"],
     "timezone": "utc",
     "panels": [
         {

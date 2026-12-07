@@ -1,4 +1,4 @@
-//! Consolidated grading logic for the Scavngr contract.
+//! Consolidated grading logic for the GreenTrace contract.
 //!
 //! This module consolidates all grading-related logic that was previously
 //! scattered across `types.rs` (WasteGrade/WasteType methods) and `lib.rs`

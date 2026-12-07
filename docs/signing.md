@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scavenger implements comprehensive transaction signature verification for blockchain operations.
+GreenTrace implements comprehensive transaction signature verification for blockchain operations.
 
 ## Features
 
@@ -17,7 +17,7 @@ Scavenger implements comprehensive transaction signature verification for blockc
 ### Sign Transaction
 
 ```rust
-use scavenger_backend::security::TransactionSigningService;
+use greentrace_backend::security::TransactionSigningService;
 
 let service = TransactionSigningService::default();
 let signature = service.sign("tx-123", "signer-1", b"transaction data");
